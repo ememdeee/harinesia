@@ -66,7 +66,7 @@
     sudahKlikBeli = true;
     try { sessionStorage.setItem('harinesia-klik-beli', '1'); } catch (err) { /* mode privat */ } // buat survei kalau balik lagi
     var tombol = t.closest('.site-header') ? 'header' : t.closest('.buybar') ? 'bar-bawah' : t.closest('[data-kupon]') ? 'popup-kupon'
-      : t.closest('.hero') ? 'hero' : t.closest('#harga') ? 'harga' : t.closest('.closing') ? 'penutup' : 'lainnya';
+      : t.closest('.hero') ? 'hero' : t.closest('#harga') ? 'harga' : t.closest('.closing') ? 'penutup' : t.closest('#testimoni') ? 'testimoni' : 'lainnya';
     var terkirim = catat('klik-beli', { tombol: tombol });
     // link ke checkout di tab yang sama: tunggu event-nya kekirim dulu (maks. 0,4 detik), baru pindah halaman
     if (!terkirim || t.hasAttribute('data-pending') || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || t.target === '_blank') return;

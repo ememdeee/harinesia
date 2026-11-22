@@ -380,13 +380,26 @@ ${sv.pilihan.map((x) => `      <button type="button" data-alasan="${polos(x, ctx
   <button class="survei-tutup" type="button" data-survei-tutup aria-label="${polos(sv.labelTutup, ctx)}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
 </aside>`;
 
-  return `${B.head(ctx, d.meta)}
+  // ---------- urutan section ----------
+  // Halaman uji testimoni (ctx.testi = 1/2/3) menyisipkan section testimoni; /panduan/ asli tidak terpengaruh.
+  const susunan = [secHero, secTebak, secContoh, secResep, secIsi, secKurikulum, secSiapa, secTentang, secHarga, secFaq, secPenutup];
+  if (ctx.testi) {
+    const secTesti = require("../testimoni")(ctx, ctx.testi);
+    const setelah = { 1: secHero, 2: secContoh, 3: secTentang }[ctx.testi];
+    susunan.splice(susunan.indexOf(setelah) + 1, 0, secTesti);
+    if (ctx.testi === 3) {
+      const i = susunan.indexOf(secHarga);
+      susunan[i] = secHarga.replace(/(\n\s*<a class="btn btn--buy btn--lg btn--block")/, `\n          ${require("../testimoni").kutipanHarga(ctx)}$1`);
+    }
+  }
+
+  const halaman = `${B.head(ctx, d.meta)}
 
 ${B.header(ctx, d.menu, B.tombolBeli(ctx, "btn btn--buy btn--sm header-buy"), "Bagian halaman")}
 
 <main id="isi-halaman">
 
-  ${[secHero, secTebak, secContoh, secResep, secIsi, secKurikulum, secSiapa, secTentang, secHarga, secFaq, secPenutup].join("\n\n  ")}
+  ${susunan.join("\n\n  ")}
 
 </main>
 
@@ -416,4 +429,7 @@ ${surveiBelumBeli}
 </body>
 </html>
 `;
+  return ctx.testi
+    ? halaman.replace("</head>", `<link rel="stylesheet" href="${ctx.base}assets/css/testi.css">\n</head>`)
+    : halaman;
 };

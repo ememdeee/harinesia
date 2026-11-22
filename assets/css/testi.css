@@ -1,0 +1,153 @@
+/* =========================================================
+   Section testimoni pembeli (khusus halaman uji /panduan-testi-v1..v3/)
+   Pakai variabel & gaya dari style.css: garis navy tebal, bayangan keras.
+   ========================================================= */
+
+.testi-note { max-width: 720px; margin-inline: auto; text-align: center; }
+/* v2 latarnya sama dengan section sesudahnya, jadi dikasih garis pembatas navy seperti section lain */
+.testi--v2 { border-bottom: var(--bw) solid var(--ink); }
+.testi .section-head--center + * { margin-top: 0; }
+
+/* ---------- identitas pembeli ---------- */
+.tperson { display: flex; align-items: center; gap: 12px; }
+.tavatar {
+  width: 56px; height: 56px; flex: none; border-radius: 50%;
+  border: var(--bw) solid var(--ink); background: var(--paper);
+}
+.tname { font-weight: 800; font-size: 1.0625rem; line-height: 1.25; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.tverif {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 0.6875rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 2px 8px; border-radius: 999px; background: var(--mint); color: #0b6b37; border: 2px solid var(--ink);
+}
+.tverif svg { width: 13px; height: 13px; fill: #e0163b; }
+.thandle { display: block; font-size: 0.875rem; color: var(--ink-soft); text-decoration: none; }
+.thandle:hover { color: var(--accent); text-decoration: underline; }
+
+/* ---------- kutipan ---------- */
+.tquote { position: relative; margin: 0; }
+.tquote p { font-size: 1.0625rem; font-weight: 600; line-height: 1.55; }
+.tquote p::before { content: "“"; font-weight: 800; color: var(--accent); margin-right: 1px; }
+.tquote p::after { content: "”"; font-weight: 800; color: var(--accent); }
+.tquote footer { margin-top: 10px; font-size: 0.875rem; color: var(--ink-soft); }
+.tquote footer::before { content: "— "; }
+.tquote--big p { font-size: clamp(1.2rem, 3.6vw, 1.5rem); line-height: 1.4; font-weight: 800; }
+
+.tstat {
+  align-self: flex-start; display: inline-flex; align-items: baseline; gap: 6px;
+  padding: 6px 12px; border-radius: 999px; font-size: 0.875rem; font-weight: 600;
+  background: var(--yellow-soft); border: 2px solid var(--ink);
+}
+.tstat b { font-size: 1rem; }
+
+/* ---------- thumbnail video ---------- */
+.tvids { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.tvids--4 { grid-template-columns: repeat(4, 1fr); }
+.tvid {
+  position: relative; display: block; aspect-ratio: 9 / 16; overflow: hidden;
+  border: var(--bw) solid var(--ink); border-radius: 14px; background: var(--night-2);
+  box-shadow: 3px 3px 0 var(--ink); transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.tvid img { width: 100%; height: 100%; object-fit: cover; }
+.tvid-views {
+  position: absolute; left: 6px; bottom: 6px; display: inline-flex; align-items: center; gap: 3px;
+  font-size: 0.75rem; font-weight: 800; line-height: 1; padding: 4px 7px 4px 5px;
+  background: var(--accent); color: #fff; border: 2px solid var(--ink); border-radius: 999px;
+}
+.tvid-views svg { width: 11px; height: 11px; fill: #fff; }
+@media (hover: hover) {
+  .tvid:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+}
+
+/* ---------- v1: dua kartu ---------- */
+.tgrid { display: grid; gap: 20px; }
+.tcard {
+  display: flex; flex-direction: column; gap: 16px; padding: 22px;
+  background: var(--paper); border: var(--bw) solid var(--ink); border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+}
+.testi--v1 .tcard:nth-child(1) { background: var(--yellow-soft); }
+.testi--v1 .tcard:nth-child(2) { background: var(--sky); }
+.testi--v1 .tvid { background: var(--paper); }
+@media (min-width: 860px) {
+  .tgrid { grid-template-columns: 1fr 1fr; gap: 28px; }
+  .testi--v1 .tcard:nth-child(1) { transform: rotate(-0.6deg); }
+  .testi--v1 .tcard:nth-child(2) { transform: rotate(0.6deg); }
+}
+
+/* ---------- v2: studi kasus ---------- */
+.tcase { display: grid; gap: 32px; align-items: center; }
+.tproof { position: relative; margin: 0 auto; width: min(100%, 250px); }
+.tproof-phone {
+  padding: 10px; border-radius: 34px; background: var(--ink);
+  box-shadow: 7px 7px 0 var(--accent-soft); transform: rotate(-2deg);
+}
+.tproof-phone img { border-radius: 24px; width: 100%; }
+.tproof-label {
+  position: absolute; right: -12px; top: -14px; max-width: 170px;
+  padding: 8px 12px; font-size: 0.8125rem; font-weight: 800; line-height: 1.25; text-align: center;
+  background: var(--yellow); border: var(--bw) solid var(--ink); border-radius: 12px;
+  box-shadow: var(--shadow); transform: rotate(4deg);
+}
+.tcase-body { display: flex; flex-direction: column; gap: 18px; }
+.tcase-role { font-size: 0.9375rem; color: var(--ink-soft); margin-top: -8px; }
+.tbig { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tbig li {
+  padding: 14px 16px; border: var(--bw) solid var(--ink); border-radius: var(--radius-sm);
+  background: var(--paper); box-shadow: var(--shadow);
+}
+.tbig li:first-child { background: var(--accent); color: #fff; }
+.tbig b { display: block; font-size: clamp(1.75rem, 6vw, 2.5rem); line-height: 1.05; }
+.tbig span { display: block; margin-top: 4px; font-size: 0.875rem; font-weight: 600; }
+.tcard--row { margin-top: 40px; }
+.tcard--row .tag { align-self: flex-start; margin-bottom: 4px; }
+.tcard-row-text { display: flex; flex-direction: column; gap: 14px; }
+.testi-cta { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 40px; text-align: center; }
+.testi-cta p { font-size: 0.9375rem; color: var(--ink-soft); }
+@media (min-width: 900px) {
+  .tcase { grid-template-columns: 320px 1fr; gap: 56px; }
+  .tproof { width: 100%; }
+  .tcard--row { flex-direction: row; align-items: center; gap: 32px; padding: 28px; }
+  .tcard-row-text { flex: 1.3; }
+  .tcard--row .tvids { flex: 1; }
+}
+
+/* ---------- v3: chat WhatsApp ---------- */
+.tchats { display: grid; gap: 24px; max-width: 980px; margin-inline: auto; }
+.tchat {
+  display: flex; flex-direction: column; overflow: hidden;
+  border: var(--bw) solid var(--ink); border-radius: var(--radius); background: var(--paper);
+  box-shadow: var(--shadow-lg);
+}
+.tchat-top { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: #075e54; color: #fff; border-bottom: var(--bw) solid var(--ink); }
+.tchat-top img { width: 40px; height: 40px; border-radius: 50%; background: #fff; }
+.tchat-name { font-weight: 800; line-height: 1.2; }
+.tchat-sub { font-size: 0.75rem; opacity: 0.85; }
+.tchat-body {
+  display: flex; flex-direction: column; gap: 8px; padding: 16px 14px 18px;
+  background: #ece5dd radial-gradient(rgba(15, 26, 48, 0.06) 1px, transparent 1px) 0 0 / 14px 14px;
+}
+.tchat-day {
+  align-self: center; font-size: 0.6875rem; font-weight: 600; padding: 3px 10px;
+  background: #e1f2fb; border-radius: 8px; color: var(--ink-soft);
+}
+.tbubble {
+  position: relative; align-self: flex-start; max-width: 88%; margin: 0;
+  padding: 8px 12px; font-size: 0.9375rem; line-height: 1.45;
+  background: #fff; border-radius: 4px 12px 12px 12px; box-shadow: 0 1px 0 rgba(0, 0, 0, 0.12);
+}
+p.tbubble + p.tbubble { margin-top: 0; border-radius: 12px; }
+.tchat-vids { padding: 16px 14px 18px; border-top: var(--bw) solid var(--ink); }
+.tchat-label { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 10px; font-size: 0.8125rem; font-weight: 800; }
+.tchat-label a { font-weight: 600; color: var(--accent); text-decoration: none; }
+@media (min-width: 860px) {
+  .tchats { grid-template-columns: 1fr 1fr; gap: 28px; }
+}
+
+/* kutipan kecil di kartu harga */
+.tprice { display: flex; gap: 10px; align-items: flex-start; margin: -6px 0 18px; padding: 12px; border-radius: var(--radius-sm); background: var(--yellow-soft); border: 2px solid var(--ink); }
+.tprice img { width: 36px; height: 36px; flex: none; border-radius: 50%; border: 2px solid var(--ink); background: #fff; }
+.tprice blockquote { margin: 0; }
+.tprice p { font-weight: 800; line-height: 1.35; }
+.tprice figcaption { margin-top: 2px; font-size: 0.8125rem; color: var(--ink-soft); }
+.tprice a { color: var(--accent); }

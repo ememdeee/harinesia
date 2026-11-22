@@ -112,6 +112,18 @@ Dua-duanya memakai mekanisme yang sama (waktu muncul, cek email, Google Sheet ta
 
 Di `data/produk.json`: ubah `terjual` (mis. `47` → `52`) sesuai pesanan di Lynk.id, lalu `node build.js` dan push. Muncul di hero, kartu harga, dan bar bawah HP. `kuota` = 100, `terjual: ""` menyembunyikan counter. Kalau slot habis, ganti `harga` / `hargaNormal` dan kosongkan `hemat`, `catatanPromo`, `catatanUrgensi`, `terjual`.
 
+### Testimoni pembeli (Panduan)
+
+Teks, angka views, dan daftar video ada di `data/testimoni.json`; gambar di `assets/img/testi/`; gaya di `assets/css/testi.css`. Ada 3 desain:
+
+| Versi | Posisi | Halaman uji (noindex) |
+|---|---|---|
+| 1 · dua kartu | setelah hero | `/panduan-testi-v1/` |
+| 2 · studi kasus + screenshot (**dipakai sekarang**) | setelah Contoh | `/panduan-testi-v2/` |
+| 3 · gaya chat WhatsApp + kutipan di kartu harga | sebelum Harga | `/panduan-testi-v3/` |
+
+Ganti versi di `/panduan/`: ubah `testi: 2` di baris `panduan` pada `build.js` (hapus `testi` buat tanpa testimoni), lalu `node build.js`. Angka views ditulis manual, jadi update sesekali dan ganti tanggal di `dicek`.
+
 ### Popup kupon 15% (Panduan)
 
 > Sedang dimatikan selama harga perkenalan. Nyalakan lewat `popup.aktif = "kupon"`.

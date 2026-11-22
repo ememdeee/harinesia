@@ -1,0 +1,68 @@
+{
+  "_cara_edit": "Testimoni pembeli untuk halaman uji /panduan-testi-v1/, -v2/, -v3/. Sumber asli: D:/Work-or-ticket/motion-video/testimonial. Kutipan = kata-kata pembeli sendiri (ejaan boleh dirapikan, isi jangan diubah). Angka views dicek manual di channel, tulis tanggal ceknya di 'dicek'. Gambar di assets/img/testi/.",
+  "dicek": "22 Nov 2026",
+  "orang": [
+    {
+      "id": "paisal",
+      "nama": "Paisal",
+      "peran": "Penghulu, bikin konten soal nikah & keluarga",
+      "channel": "Catatan Naib Muda",
+      "handle": "@naibmuda",
+      "url": "https://www.youtube.com/@naibmuda/shorts",
+      "avatar": "av-naib.jpg",
+      "subscriber": "2,16 rb subscriber",
+      "kutipan": "Saya udh coba pakenya kurang lebih 5 harian. Lumayan, sudah ada yang tembus 100ribuan view.",
+      "kutipanChat": ["Sebelumnya saya ucapkan terimakasih mas. Saya udh coba pakenya kurang lebih 5 harian.", "Lumayan, sudah ada yang tembus 100ribuan view."],
+      "sorotan": { "angka": "177 rb", "teks": "views di satu video" },
+      "sorotanKedua": { "angka": "±5 hari", "teks": "sejak mulai pakai panduan" },
+      "bukti": "naib-bukti-channel.jpg",
+      "video": [
+        { "youtube": "B_cEOQuB_l0", "gambar": "naib-sepupu", "views": "177 rb", "judul": "Menikah dengan sepupu, boleh?" },
+        { "youtube": "-_H5sE3dZVw", "gambar": "naib-mahar", "views": "16 rb", "judul": "Mahar hafalan Al-Qur'an, sah?" },
+        { "youtube": "RBlJBKGvWbg", "gambar": "naib-wali", "views": "5,9 rb", "judul": "Ayah menolak, bisa wali hakim?" },
+        { "youtube": "3Anl8B3fimU", "gambar": "naib-poligami", "views": "3,6 rb", "judul": "Poligami boleh, kenapa harus izin pengadilan?" }
+      ]
+    },
+    {
+      "id": "bayu",
+      "nama": "Bayu",
+      "peran": "Pemula, channel baru soal fakta sehari-hari",
+      "channel": "Jadi Tahu",
+      "handle": "@Jd_tahu",
+      "url": "https://www.youtube.com/@Jd_tahu/shorts",
+      "avatar": "av-jd.jpg",
+      "subscriber": "channel baru",
+      "kutipan": "Panduannya jelas dan mudah diterapkan, sekali coba langsung berhasil, apalagi ada contact person yang bisa dihubungi kalau ada kendala.",
+      "kutipanPendek": "Sekali coba langsung berhasil.",
+      "kutipanChat": ["Panduannya jelas dan mudah diterapkan, sekali coba langsung berhasil", "apalagi ada contact person yang bisa dihubungi kalau ada kendala"],
+      "sorotan": { "angka": "1 rb+", "teks": "views di kebanyakan videonya" },
+      "video": [
+        { "youtube": "FH1PoWw47q0", "gambar": "jd-menguap", "views": "1,3 rb", "judul": "Kenapa menguap bisa nular?" },
+        { "youtube": "SmIdnK7y81I", "gambar": "jd-nyamuk", "views": "1,1 rb", "judul": "Kenapa cuma nyamuk betina yang menggigit?" },
+        { "youtube": "mM6tMWC9C50", "gambar": "jd-kesemutan", "views": "1,1 rb", "judul": "Kenapa kaki kesemutan habis duduk lama?" }
+      ]
+    }
+  ],
+  "v1": {
+    "tag": "Kata pembeli",
+    "judul": "Pembeli pertama udah ==tembus 177 rb== views.",
+    "lead": "Dua orang ini beli panduannya bulan ini. Ini kata mereka, dan ini video yang mereka bikin sendiri pakai cara yang sama."
+  },
+  "v2": {
+    "tag": "Hasil pembeli",
+    "judul": "Ini bukan video Harinesia. Ini bikinan ==pembelinya==.",
+    "lead": "Paisal itu penghulu, bukan animator. Lima hari setelah mulai pakai panduan ini, satu videonya ditonton lebih dari seratus ribu kali.",
+    "labelBukti": "Screenshot asli yang dikirim Paisal",
+    "judulKedua": "Channel baru juga bisa",
+    "tombol": "Mau bikin yang kayak gini",
+    "bawahTombol": "Pakai panduan yang sama persis dengan mereka."
+  },
+  "v3": {
+    "tag": "Chat dari pembeli",
+    "judul": "Chat yang masuk ==minggu ini==.",
+    "lead": "Pesan WhatsApp dari pembeli, kami tulis ulang apa adanya. Di bawahnya video yang mereka bikin.",
+    "labelVideo": "Video bikinan {nama}",
+    "labelHarga": "Pembeli bilang"
+  },
+  "catatan": "Kutipan ditulis sendiri oleh pembeli lewat WhatsApp dan dimuat dengan izin mereka. Angka views dicek langsung di YouTube, {dicek}. Hasil tiap orang beda-beda, tergantung topik, konsistensi, dan algoritma."
+}

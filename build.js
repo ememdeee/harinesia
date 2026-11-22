@@ -9,7 +9,12 @@ const ROOT = __dirname;
 const SRC = path.join(ROOT, 'src');
 const HALAMAN = [
   { nama: 'beranda', data: 'beranda.json', keluar: 'index.html', base: '', beranda: './', jalur: '' },
-  { nama: 'panduan', data: 'panduan.json', keluar: 'panduan/index.html', base: '../', beranda: '../', jalur: 'panduan/' },
+  // testi: versi section testimoni yang dipakai di halaman asli (1/2/3, atau hapus buat tanpa testimoni)
+  { nama: 'panduan', data: 'panduan.json', keluar: 'panduan/index.html', base: '../', beranda: '../', jalur: 'panduan/', testi: 2 },
+  // halaman uji testimoni (A/B): panduan + section testimoni di posisi berbeda. Nggak diindex Google.
+  { nama: 'panduan', data: 'panduan.json', keluar: 'panduan-testi-v1/index.html', base: '../', beranda: '../', jalur: 'panduan-testi-v1/', noindex: true, testi: 1 },
+  { nama: 'panduan', data: 'panduan.json', keluar: 'panduan-testi-v2/index.html', base: '../', beranda: '../', jalur: 'panduan-testi-v2/', noindex: true, testi: 2 },
+  { nama: 'panduan', data: 'panduan.json', keluar: 'panduan-testi-v3/index.html', base: '../', beranda: '../', jalur: 'panduan-testi-v3/', noindex: true, testi: 3 },
   { nama: 'privasi', template: 'legal', data: 'privasi.json', keluar: 'privasi/index.html', base: '../', beranda: '../', jalur: 'privasi/' },
   { nama: 'syarat', template: 'legal', data: 'syarat.json', keluar: 'syarat/index.html', base: '../', beranda: '../', jalur: 'syarat/' },
   { nama: '404', data: null, keluar: '404.html', base: '/', beranda: '/', jalur: '404.html' },
@@ -43,6 +48,8 @@ function build() {
       data: h.data ? bacaJson(h.data) : null,
       base: h.base, beranda: h.beranda, jalur: h.jalur, halaman: h.nama,
       noindex: h.noindex,
+      testi: h.testi,
+      testimoni: h.testi ? bacaJson('testimoni.json') : null,
     };
     const out = require(`./src/halaman/${h.template || h.nama}`)(ctx);
     const file = path.join(ROOT, h.keluar);
