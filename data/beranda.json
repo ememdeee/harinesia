@@ -60,43 +60,43 @@
     "tag": "Video",
     "judul": "Pernah kepikiran yang kayak gini?",
     "lead": "Ketuk salah satu buat nonton di TikTok.",
-    "_video": "gambar = nama file di assets/img tanpa awalan v- dan akhiran -360.webp. url = link video TikTok, views = views TikTok (per statistik.tanggal di situs.json). Kalau url kosong, link pakai youtube = ID Shorts.",
+    "_video": "ATURAN WAJIB: hanya animasi baru (No 69 ke atas / tayang mulai 5 Nov 2026), animasi lama jangan dipasang. 6 video animasi baru dengan views TikTok terbesar, urut dari terbesar. gambar = nama file di assets/img tanpa awalan v- dan akhiran -360.webp. url = link video TikTok, views = views TikTok (per statistik.tanggal di situs.json). Kalau url kosong, link pakai youtube = ID Shorts.",
     "video": [
+      {
+        "url": "https://www.tiktok.com/@harinesia/video/7704893261764136199",
+        "gambar": "smartwatch",
+        "views": "3,3 jt",
+        "judul": "Kok smartwatch bisa tahu kamu tidur nyenyak atau nggak?"
+      },
       {
         "url": "https://www.tiktok.com/@harinesia/video/7707495402085387527",
         "gambar": "ayam",
-        "views": "1,4 jt",
-        "judul": "Kenapa yang kaya makin kaya, yang miskin makin miskin? Cerita 1 ayam."
+        "views": "1,7 jt",
+        "judul": "Semua orang dapat satu ayam. Kenapa ujungnya ada yang kaya, ada yang miskin?"
+      },
+      {
+        "url": "https://www.tiktok.com/@harinesia/video/7708656644409969926",
+        "gambar": "siput",
+        "views": "1,7 jt",
+        "judul": "Dikejar siput abadi yang jalannya cuma 1 meter per jam. Bisa kabur?"
+      },
+      {
+        "url": "https://www.tiktok.com/@harinesia/video/7708342963746704648",
+        "gambar": "kotoran",
+        "views": "931 rb",
+        "judul": "Kotoran yang kamu tahan perginya ke mana?"
       },
       {
         "url": "https://www.tiktok.com/@harinesia/video/7705628510320184584",
         "gambar": "blower",
-        "views": "607 rb",
+        "views": "644 rb",
         "judul": "Blower kencang di atas pintu toko itu sebenarnya buat apa?"
       },
       {
-        "url": "https://www.tiktok.com/@harinesia/video/7706406089998355720",
-        "gambar": "kaki-6",
-        "views": "425 rb",
-        "judul": "Putar kaki kanan, gambar angka 6… kok kakimu balik arah sendiri?"
-      },
-      {
-        "url": "https://www.tiktok.com/@harinesia/video/7706183905753402632",
-        "gambar": "pusar",
-        "views": "396 rb",
-        "judul": "Kenapa kita punya pusar? Ternyata itu bekas luka."
-      },
-      {
-        "url": "https://www.tiktok.com/@harinesia/video/7705104170034023681",
-        "gambar": "kucing-mandi",
-        "views": "174 rb",
-        "judul": "Kenapa kucingmu nangis di depan pintu pas kamu mandi?"
-      },
-      {
-        "url": "https://www.tiktok.com/@harinesia/video/7704574537098120466",
-        "gambar": "macet-hantu",
-        "views": "110 rb",
-        "judul": "Nggak ada kecelakaan, kok tol bisa tiba-tiba macet lalu lancar lagi?"
+        "url": "https://www.tiktok.com/@harinesia/video/7709482024012123398",
+        "gambar": "uang",
+        "views": "520 rb",
+        "judul": "Uang Rp2.000 di dompetmu bisa laku mahal? Cek nomor serinya."
       }
     ],
     "tombol": [

@@ -52,6 +52,8 @@ Lalu `node build.js`. Semua tombol beli (header, hero, kartu harga, penutup, bar
 
 ### Tambah atau ganti video
 
+> **ATURAN WAJIB: di web cuma boleh animasi baru.** Artinya video kalender No 69 ke atas (tayang mulai 5 Nov 2026, rig karakter baru). Animasi lama (No 68 ke bawah) jangan dipasang, berapa pun views-nya. Section Contoh (Panduan) berisi 8 video dan Home berisi 6 video, semuanya animasi baru dengan views TikTok terbesar, urut dari yang terbesar. Susun ulang tiap update stat.
+
 Di `panduan.json` (bagian `contoh.video`) atau `beranda.json` (bagian `video.video`):
 
 ```json
@@ -209,7 +211,7 @@ python -m http.server 8765      # atau Live Server di VS Code
 
 ## Angka yang perlu dicek berkala
 
-Angka akun di `data/situs.json` → `statistik` (likes & jumlah video TikTok, views Short terbanyak), plus `views` di tiap video. Semua per **27 Oktober 2026**. Ubah juga `statistik.tanggal` saat memperbarui.
+Angka akun di `data/situs.json` → `statistik` (likes & jumlah video TikTok, views Short terbanyak), plus `views` di tiap video. Semua per **22 November 2026**. Ubah juga `statistik.tanggal` saat memperbarui.
 
 ## Sebelum pindah ke domain final
 
