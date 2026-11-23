@@ -108,6 +108,7 @@ ${d.langkah.map((l) => `          <li>${h(l)}</li>`).join("\n")}
 ${B.footer(ctx, [
   { label: "Beranda", href: ke },
   { label: "Panduan", href: `${ke}panduan/` },
+  { label: "Afiliasi", href: `${ke}afiliasi/` },
 ])}
 
 </body>

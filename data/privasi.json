@@ -6,7 +6,7 @@
   },
   "tag": "Privasi",
   "judul": "Kebijakan Privasi",
-  "berlaku": "16 November 2026",
+  "berlaku": "22 November 2026",
   "pengantar": "Halaman ini ngejelasin data apa yang kami (Harinesia) simpan waktu kamu buka situs ini atau beli **{produk.nama}**, buat apa data itu dipakai, dan apa aja hakmu. Singkatnya: kami cuma nyimpen yang perlu buat ngirim akses dan bantu kalau ada kendala, dan kami nggak pernah jual datamu.",
   "bagian": [
     {
@@ -16,7 +16,8 @@
         "Buat tahu bagian mana yang dibaca dan pengunjung datang dari mana, kami pakai statistik Umami yang anonim dan tanpa cookie. Yang tercatat cuma hal umum: halaman yang dibuka, asal kunjungan (mis. TikTok atau Instagram), jenis perangkat, negara, bagian yang dibaca, dan tombol yang diklik. Nggak ada nama, email, atau alamat IP yang disimpan. Datanya ada di server Umami di Uni Eropa.",
         "Kami juga pakai Google Analytics (lewat Google Tag Manager) buat statistik yang sama. Google Analytics menyimpan cookie di browser kamu supaya kunjungan dari perangkat yang sama bisa dikenali, dan datanya diolah Google sesuai kebijakan privasinya. Kalau nggak mau ikut dihitung, kamu bisa blokir cookie di pengaturan browser atau pasang add-on penolakan Google Analytics.",
         "Di halaman panduan kadang muncul satu pertanyaan singkat soal kenapa belum beli. Jawabannya anonim, tanpa nama atau email, dan disimpan di Google Sheets.",
-        "Satu-satunya formulir yang minta data pribadi ada di halaman panduan: kalau mau kupon diskon, kamu bisa ngisi nama dan email. Data itu kami simpan di Google Sheets (layanan Google). Sebelum dikirim, bagian email setelah @ (mis. gmail.com) dicek ke layanan DNS publik Google buat memastikan emailnya bisa nerima pesan. Browser kamu juga nyimpen catatan kecil supaya popup kupon dan pertanyaan survei nggak muncul berulang-ulang, plus asal kunjunganmu selama tab-nya masih kebuka. Catatan itu cuma ada di perangkatmu dan nggak dikirim ke mana-mana.",
+        "Ada dua formulir yang minta data pribadi. Pertama, di halaman panduan: kalau mau kupon diskon, kamu bisa ngisi nama dan email. Kedua, di halaman afiliasi: kalau mau jadi affiliator, kamu ngisi nama, email, nomor WhatsApp, dan (kalau mau) website atau akun sosialmu, dipakai buat ngaktifin akun afiliasimu dan ngabarin lewat WhatsApp. Kalau kamu sudah jadi affiliator, mengecek link-mu di halaman itu cuma butuh email. Data dari kedua formulir itu kami simpan di Google Sheets (layanan Google). Sebelum dikirim, bagian email setelah @ (mis. gmail.com) dicek ke layanan DNS publik Google buat memastikan emailnya bisa nerima pesan. Browser kamu juga nyimpen catatan kecil supaya popup kupon dan pertanyaan survei nggak muncul berulang-ulang, plus asal kunjunganmu selama tab-nya masih kebuka. Catatan itu cuma ada di perangkatmu dan nggak dikirim ke mana-mana.",
+        "Kalau kamu masuk lewat link afiliasi (alamat yang ada ?uid=...), situs ini nyimpen nomor affiliator itu di satu cookie milik situs ini selama 30 hari, supaya komisinya tercatat atas nama affiliator yang tepat waktu kamu beli. Isinya cuma nomor affiliator, tanpa data tentang kamu, dan nggak dipakai buat iklan atau dilacak ke situs lain. Kamu bisa menghapusnya kapan aja lewat pengaturan browser.",
         "Seperti situs lain pada umumnya, layanan hosting yang menyajikan halaman ini bisa mencatat data teknis sementara, misalnya alamat IP dan jenis browser, buat menjaga situs tetap aman dan jalan normal."
       ]
     },
@@ -39,7 +40,8 @@
         "Ngirim akses ke {produk.nama} dan ngirim ulang kalau link-nya hilang.",
         "Ngebantu kalau ada kendala akses, file, atau pembayaran.",
         "Ngabarin kalau ada pembaruan materi buat produk yang sudah kamu beli. Kamu bisa minta berhenti dikirimin kabar kapan aja.",
-        "Kalau kamu daftar lewat formulir kupon: ngasih kode kuponnya, dan ngirim kabar soal video, materi, dan promo Harinesia. Kamu bisa minta berhenti kapan aja."
+        "Kalau kamu daftar lewat formulir kupon: ngasih kode kuponnya, dan ngirim kabar soal video, materi, dan promo Harinesia. Kamu bisa minta berhenti kapan aja.",
+        "Kalau kamu daftar jadi affiliator: ngaktifin akun afiliasimu, ngehubungi kamu lewat WhatsApp, dan ngurus komisi dari penjualan lewat link-mu."
       ],
       "isi": []
     },
@@ -54,7 +56,8 @@
       "judul": "Berapa lama disimpan",
       "isi": [
         "Data pembeli kami simpan selama masih dibutuhkan buat ngurus akses dan bantuan. Catatan transaksi disimpan selama diwajibkan aturan yang berlaku. Setelah itu, datanya dihapus.",
-        "Nama dan email dari formulir kupon kami simpan sampai kamu minta berhenti dikirimin kabar atau minta datanya dihapus."
+        "Nama dan email dari formulir kupon kami simpan sampai kamu minta berhenti dikirimin kabar atau minta datanya dihapus.",
+        "Data pendaftaran afiliasi kami simpan selama kamu masih jadi affiliator, dan dihapus kalau kamu minta."
       ]
     },
     {

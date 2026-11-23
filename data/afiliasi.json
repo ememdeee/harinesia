@@ -1,0 +1,65 @@
+{
+  "_cara_edit": "Halaman /afiliasi/: daftar jadi affiliator, atau (kalau sudah aktif) lihat UID dan link-nya. Datanya disimpan di Google Sheet tab Afiliasi lewat Apps Script (alat/apps-script-afiliasi.gs). Komisi dan link checkout diatur di Lynk.id; UID dan Status diisi manual di Sheet. Setelah edit: node build.js.",
+  "meta": {
+    "judul": "Jadi affiliator Harinesia · komisi 30%",
+    "deskripsi": "Bagikan {produk.nama} dan dapat komisi 30% dari setiap penjualan lewat linkmu. Daftar atau ambil link afiliasimu di sini."
+  },
+  "tag": "Program afiliasi",
+  "judul": "Jadi affiliator ==Harinesia==",
+  "lead": "Bagikan **{produk.nama}** ke audiensmu dan dapat **komisi 30%** dari setiap penjualan lewat linkmu. Mau bagikan link ke website ini atau langsung ke Lynk.id, dua-duanya tercatat atas namamu.",
+
+  "tabDaftar": "Daftar afiliasi",
+  "tabMasuk": "Sudah punya akun",
+  "labelTab": "Pilih: daftar atau sudah punya akun",
+
+  "judulDaftar": "Daftar jadi affiliator",
+  "leadDaftar": "Isi data di bawah. Setelah masuk, kami hubungi lewat WhatsApp buat aktifin akunmu, biasanya dalam 1–3 hari kerja.",
+  "labelNama": "Nama",
+  "labelEmail": "Email",
+  "bantuEmail": "Pakai email yang sama kalau nanti daftar di Lynk.id.",
+  "labelWa": "Nomor WhatsApp aktif",
+  "bantuWa": "Contoh: 0812 3456 7890",
+  "judulChannel": "Channel kamu (boleh dikosongin semua)",
+  "labelWebsite": "Website",
+  "labelInstagram": "Instagram",
+  "labelTiktok": "TikTok",
+  "labelYoutube": "YouTube",
+  "phWebsite": "https://websitemu.com",
+  "phInstagram": "@usernamemu",
+  "phTiktok": "@usernamemu",
+  "phYoutube": "https://youtube.com/@channelmu",
+  "tombolDaftar": "Daftar sekarang",
+
+  "suksesDaftarJudul": "Pendaftaranmu masuk!",
+  "suksesDaftar": "Kami hubungi kamu lewat WhatsApp dalam 1–3 hari kerja. Setelah akunmu aktif, ambil link-mu lewat **Sudah punya akun**.",
+  "sudahTerdaftar": "Email ini sudah terdaftar, jadi nggak perlu daftar lagi. Kalau akunmu sudah aktif, pilih **Sudah punya akun** buat lihat link-mu. Kalau belum, tunggu kami hubungi lewat WhatsApp.",
+
+  "judulMasuk": "Ambil link afiliasimu",
+  "leadMasuk": "Masukkan email yang kamu pakai waktu daftar. UID dan link-mu muncul di sini.",
+  "tombolCek": "Tampilkan link-ku",
+
+  "hasilHalo": "Halo, %NAMA%!",
+  "labelStatus": "Status",
+  "labelUid": "UID kamu",
+  "judulLink": "Link yang bisa kamu bagikan",
+  "catatanLink": "Link ke website ini otomatis nyimpan UID-mu selama 30 hari, jadi komisimu aman walau pembeli baru checkout besoknya.",
+  "linkWeb": "Link website (disarankan)",
+  "linkProduk": "Link produk di Lynk.id",
+  "linkCheckout": "Link checkout Lynk.id",
+  "tombolSalin": "Salin",
+  "tersalin": "Tersalin!",
+
+  "belumAktifBaru": "Pendaftaranmu sudah kami terima dan lagi menunggu giliran dicek. Kami akan menghubungimu lewat WhatsApp dalam 1–3 hari kerja, jadi pastikan nomormu aktif. Begitu akunmu aktif, link-mu muncul di sini.",
+  "belumAktifDihubungi": "Tim kami sudah menghubungimu lewat WhatsApp. Selesaikan langkah aktivasinya di sana, dan begitu akunmu aktif, link-mu langsung muncul di sini.",
+  "nonaktif": "Akun afiliasi ini sedang nggak aktif. Hubungi kami kalau ada yang perlu ditanyakan.",
+  "tidakAda": "Email ini belum terdaftar. Cek lagi penulisannya, atau daftar dulu.",
+  "tombolKeDaftar": "Daftar sekarang",
+  "tombolKeMasuk": "Sudah punya akun? Ambil link",
+
+  "loading": "Bentar…",
+  "errorNama": "Isi namamu dulu.",
+  "errorEmail": "Emailnya belum bener. Coba cek lagi.",
+  "errorWa": "Nomor WhatsApp belum bener. Pakai nomor HP Indonesia, contoh 0812 3456 7890.",
+  "errorSibuk": "Lagi banyak yang coba. Tunggu semenit, terus coba lagi.",
+  "errorKirim": "Gagal nyambung. Cek koneksi, terus coba lagi."
+}

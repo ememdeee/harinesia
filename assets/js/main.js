@@ -58,6 +58,53 @@
     antreStatistik = [];
   });
 
+  // ================= afiliasi =================
+  // Affiliator membagikan link web ini dengan ?uid=<UID Lynk.id mereka>. UID-nya disimpan 30 hari
+  // (cookie milik situs sendiri, cadangan sessionStorage), dan semua link checkout diganti dari
+  //   https://lynk.id/harinesia/<produk>/checkout  ->  https://lynk.id/a/<UID>/<produk>/checkout
+  // supaya komisinya tercatat atas nama affiliator itu. Yang terakhir klik menang (last-click).
+  // Tanpa UID, link nggak berubah sama sekali.
+  var UID_POLA = /^\d{6,15}$/;
+  var KUNCI_AFF = 'harinesia-aff';
+  var HARI_AFF = 30;
+  var uidAff = (function () {
+    var simpan = function (uid) {
+      var berhasil = false;
+      try {
+        document.cookie = KUNCI_AFF + '=' + uid + '; max-age=' + HARI_AFF * 86400 + '; path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
+        berhasil = new RegExp('(?:^|; )' + KUNCI_AFF + '=' + uid + '(?:;|$)').test(document.cookie);
+      } catch (e) { /* cookie diblokir */ }
+      try { sessionStorage.setItem(KUNCI_AFF, uid); berhasil = true; } catch (e) { /* mode privat */ }
+      return berhasil;
+    };
+    var baca = function () {
+      var m = new RegExp('(?:^|; )' + KUNCI_AFF + '=(\\d{6,15})(?:;|$)').exec(document.cookie || '');
+      if (m) return m[1];
+      try { var s = sessionStorage.getItem(KUNCI_AFF); if (UID_POLA.test(s || '')) return s; } catch (e) { /* mode privat */ }
+      return '';
+    };
+    var q = /[?&]uid=([^&#]*)/.exec(location.search);
+    var dariUrl = q && UID_POLA.test(q[1]) ? q[1] : '';
+    if (dariUrl && simpan(dariUrl)) {
+      // buang ?uid= dari alamat, biar kalau linknya disalin pembeli, UID affiliator nggak ikut kebagi
+      try {
+        var u = new URL(location.href);
+        u.searchParams.delete('uid');
+        history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+      } catch (e) { /* biarin */ }
+    }
+    return { uid: dariUrl || baca(), baru: !!dariUrl };
+  })();
+  // Toko di Lynk.id: lynk.id/harinesia/...; kalau sudah /a/<UID>/... dibiarkan
+  var linkAff = function (href, uid) {
+    var m = /^(https:\/\/lynk\.id\/)harinesia\/(.+)$/.exec(href || '');
+    return m && UID_POLA.test(uid || '') ? m[1] + 'a/' + uid + '/' + m[2] : href;
+  };
+  if (uidAff.uid) {
+    each(document.querySelectorAll('a[href^="https://lynk.id/harinesia/"]'), function (a) { a.href = linkAff(a.getAttribute('href'), uidAff.uid); });
+    if (uidAff.baru) catat('kunjungan-affiliate', { affiliator: uidAff.uid });
+  }
+
   // klik "Beli sekarang", plus dari tombol yang mana
   var sudahKlikBeli = false;
   document.addEventListener('click', function (e) {
@@ -65,9 +112,12 @@
     if (!t) return;
     sudahKlikBeli = true;
     try { sessionStorage.setItem('harinesia-klik-beli', '1'); } catch (err) { /* mode privat */ } // buat survei kalau balik lagi
+    if (uidAff.uid) t.href = linkAff(t.getAttribute('href'), uidAff.uid); // jaga-jaga kalau tombolnya baru muncul setelah halaman dimuat
     var tombol = t.closest('.site-header') ? 'header' : t.closest('.buybar') ? 'bar-bawah' : t.closest('[data-kupon]') ? 'popup-kupon'
       : t.closest('.hero') ? 'hero' : t.closest('#harga') ? 'harga' : t.closest('.closing') ? 'penutup' : t.closest('#testimoni') ? 'testimoni' : 'lainnya';
-    var terkirim = catat('klik-beli', { tombol: tombol });
+    var dataKlik = { tombol: tombol };
+    if (uidAff.uid) dataKlik.affiliator = uidAff.uid;
+    var terkirim = catat('klik-beli', dataKlik);
     // link ke checkout di tab yang sama: tunggu event-nya kekirim dulu (maks. 0,4 detik), baru pindah halaman
     if (!terkirim || t.hasAttribute('data-pending') || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || t.target === '_blank') return;
     e.preventDefault();
@@ -311,6 +361,186 @@
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(teks).then(selesai, cadangan);
     else cadangan();
   };
+
+  // --- halaman /afiliasi/: SATU form yang tampil (daftar, atau sudah punya akun), ganti lewat tombol di atasnya ---
+  // Data disimpan/dicek di Google Sheet (tab Afiliasi) lewat Apps Script. Hasil cek cuma nama, status, dan UID;
+  // link-nya dirangkai di sini dari link beli di situs.json, dengan aturan yang sama dengan penggantian link di atas.
+  var aff = document.querySelector('[data-afiliasi]');
+  if (aff) {
+    var ad = aff.dataset, at = {};
+    try { at = JSON.parse(ad.teks || '{}'); } catch (e) { /* teks kosong */ }
+    var EMAIL_AFF = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    var tabAff = aff.querySelectorAll('[data-aff-tab]');
+    var panelAff = aff.querySelectorAll('[data-aff-panel]');
+    var pilihTab = function (nama, fokus) {
+      each(tabAff, function (b) {
+        var on = b.getAttribute('data-aff-tab') === nama;
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+        b.tabIndex = on ? 0 : -1;
+        if (on && fokus === 'tab') b.focus();
+      });
+      each(panelAff, function (p) { p.hidden = p.getAttribute('data-aff-panel') !== nama; });
+      if (fokus === 'isi') {
+        var pertama = aff.querySelector('[data-aff-panel="' + nama + '"] input:not(.kupon-jebakan)');
+        if (pertama) pertama.focus();
+      }
+    };
+    each(tabAff, function (b, i) {
+      b.addEventListener('click', function () { pilihTab(b.getAttribute('data-aff-tab')); });
+      b.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        e.preventDefault();
+        pilihTab(tabAff[(i + 1) % tabAff.length].getAttribute('data-aff-tab'), 'tab');
+      });
+    });
+    each(aff.querySelectorAll('[data-aff-ke]'), function (b) {
+      b.addEventListener('click', function () { pilihTab(b.getAttribute('data-aff-ke'), 'isi'); });
+    });
+
+    var buatEl = function (tag, kelas, teks) {
+      var n = document.createElement(tag);
+      if (kelas) n.className = kelas;
+      if (teks != null) n.textContent = teks;
+      return n;
+    };
+    var kirimAff = function (isi) {
+      return fetch(ad.endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // jangan application/json: ditolak Apps Script
+        body: JSON.stringify({ afiliasi: isi }),
+      })
+        .then(function (res) { return res.json(); })
+        .catch(function () { return { ok: false, error: 'kirim' }; });
+    };
+    var sibuk = function (tombol, on) {
+      if (on) { tombol.setAttribute('data-label', tombol.textContent); tombol.textContent = at.loading; tombol.setAttribute('aria-busy', 'true'); tombol.disabled = true; }
+      else { tombol.textContent = tombol.getAttribute('data-label'); tombol.removeAttribute('aria-busy'); tombol.disabled = false; }
+    };
+    var salahAff = function (pesanEl, teks, input) {
+      pesanEl.textContent = teks || '';
+      if (input) { input.setAttribute('aria-invalid', 'true'); input.focus(); }
+    };
+    each(aff.querySelectorAll('input'), function (i) {
+      i.addEventListener('input', function () {
+        i.setAttribute('aria-invalid', 'false');
+        var f = i.form, p = f && f.querySelector('.aff-pesan');
+        if (p) p.textContent = '';
+      });
+    });
+    var PESAN_ERROR = function (kode) {
+      return kode === 'busy' ? at.errorSibuk : kode === 'invalid_email' ? at.errorEmail : kode === 'invalid_wa' ? at.errorWa : kode === 'invalid_name' ? at.errorNama : at.errorKirim;
+    };
+
+    // --- form daftar ---
+    var formDaftar = aff.querySelector('[data-aff-daftar]');
+    formDaftar.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = formDaftar.elements, pesanEl = formDaftar.querySelector('[data-aff-pesan]'), tombol = formDaftar.querySelector('button[type="submit"]');
+      var nama = f.nama.value.trim().replace(/\s+/g, ' '), email = f.email.value.trim().toLowerCase(), wa = f.wa.value.replace(/[^\d]/g, '');
+      f.email.value = email;
+      if (!nama) return salahAff(pesanEl, at.errorNama, f.nama);
+      if (!EMAIL_AFF.test(email)) return salahAff(pesanEl, at.errorEmail, f.email);
+      if (wa.length < 9 || wa.length > 15) return salahAff(pesanEl, at.errorWa, f.wa);
+      salahAff(pesanEl, '');
+      sibuk(tombol, true);
+      kirimAff({
+        aksi: 'daftar', nama: nama, email: email, wa: f.wa.value,
+        website: f.website.value, instagram: f.instagram.value, tiktok: f.tiktok.value, youtube: f.youtube.value,
+        perusahaan: f.perusahaan.value, // kolom jebakan bot, harus kosong
+      }).then(function (r) {
+        sibuk(tombol, false);
+        if (r && r.ok && !r.duplicate) {
+          catat('daftar-afiliasi', { hasil: 'ok' });
+          aff.querySelector('[data-aff-daftar-isi]').hidden = true;
+          aff.querySelector('[data-aff-sukses-judul]').textContent = at.suksesDaftarJudul;
+          aff.querySelector('[data-aff-sukses-teks]').textContent = at.suksesDaftar;
+          var sukses = aff.querySelector('[data-aff-sukses]');
+          sukses.hidden = false;
+          sukses.focus();
+          return;
+        }
+        if (r && r.ok) { // email yang sama sudah pernah daftar
+          catat('daftar-afiliasi', { hasil: 'duplikat' });
+          return salahAff(pesanEl, at.sudahTerdaftar);
+        }
+        catat('daftar-afiliasi', { hasil: 'gagal' });
+        var kode = r && r.error;
+        salahAff(pesanEl, PESAN_ERROR(kode), kode === 'invalid_email' ? f.email : kode === 'invalid_wa' ? f.wa : kode === 'invalid_name' ? f.nama : null);
+      });
+    });
+
+    // --- form "sudah punya akun" ---
+    var formCek = aff.querySelector('[data-aff-cek]');
+    var hasilAff = aff.querySelector('[data-aff-hasil]');
+    var salinBaris = function (label, url, jenis) {
+      var baris = buatEl('div', 'aff-link');
+      baris.appendChild(buatEl('span', 'aff-link-label', label));
+      var isiBaris = buatEl('div', 'aff-link-baris');
+      isiBaris.appendChild(buatEl('code', 'aff-link-url', url));
+      var tombolSalin = buatEl('button', 'btn btn--sm', at.tombolSalin);
+      tombolSalin.type = 'button';
+      tombolSalin.addEventListener('click', function () { salinTeks(url, tombolSalin, at.tersalin); catat('salin-link-afiliasi', { jenis: jenis }); });
+      isiBaris.appendChild(tombolSalin);
+      baris.appendChild(isiBaris);
+      return baris;
+    };
+    var tampilKartu = function (r) {
+      var uid = r.uid;
+      var checkout = linkAff(ad.linkBeli, uid); // https://lynk.id/a/<UID>/<produk>/checkout
+      var adaLynk = /^https:\/\/lynk\.id\/a\//.test(checkout);
+      hasilAff.appendChild(buatEl('h3', '', at.hasilHalo.replace('%NAMA%', r.nama || '')));
+      hasilAff.appendChild(buatEl('p', 'aff-meta', at.labelStatus + ': ' + r.status));
+      var tiket = buatEl('div', 'kupon-tiket');
+      var kode = buatEl('code', '', uid);
+      tiket.appendChild(kode);
+      var salinUid = buatEl('button', 'btn btn--sm', at.tombolSalin);
+      salinUid.type = 'button';
+      salinUid.addEventListener('click', function () { salinTeks(uid, salinUid, at.tersalin); catat('salin-link-afiliasi', { jenis: 'uid' }); });
+      tiket.appendChild(salinUid);
+      hasilAff.appendChild(buatEl('p', 'aff-label', at.labelUid));
+      hasilAff.appendChild(tiket);
+      hasilAff.appendChild(buatEl('h3', 'aff-sub', at.judulLink));
+      hasilAff.appendChild(salinBaris(at.linkWeb, ad.web + '?uid=' + uid, 'web'));
+      if (adaLynk) {
+        hasilAff.appendChild(salinBaris(at.linkProduk, checkout.replace(/\/checkout$/, ''), 'produk-lynk'));
+        hasilAff.appendChild(salinBaris(at.linkCheckout, checkout, 'checkout-lynk'));
+      }
+      hasilAff.appendChild(buatEl('p', 'aff-catatan', at.catatanLink));
+    };
+    var tampilPesanHasil = function (teks, tombolKe, labelTombol) {
+      hasilAff.appendChild(buatEl('p', 'aff-info', teks));
+      if (!tombolKe) return;
+      var t = buatEl('button', 'btn btn--sm', labelTombol);
+      t.type = 'button';
+      t.addEventListener('click', function () { pilihTab(tombolKe, 'isi'); });
+      hasilAff.appendChild(t);
+    };
+    formCek.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = formCek.elements, pesanEl = formCek.querySelector('[data-aff-cek-pesan]'), tombol = formCek.querySelector('button[type="submit"]');
+      var email = f.email.value.trim().toLowerCase();
+      f.email.value = email;
+      hasilAff.hidden = true;
+      hasilAff.textContent = '';
+      if (!EMAIL_AFF.test(email)) return salahAff(pesanEl, at.errorEmail, f.email);
+      salahAff(pesanEl, '');
+      sibuk(tombol, true);
+      kirimAff({ aksi: 'cek', email: email }).then(function (r) {
+        sibuk(tombol, false);
+        if (!r || !r.ok) {
+          catat('cek-afiliasi', { hasil: 'gagal' });
+          return salahAff(pesanEl, PESAN_ERROR(r && r.error), r && r.error === 'invalid_email' ? f.email : null);
+        }
+        var status = String(r.status || '');
+        if (!r.ada) { catat('cek-afiliasi', { hasil: 'tidak-ada' }); tampilPesanHasil(at.tidakAda, 'daftar', at.tombolKeDaftar); }
+        else if (r.uid) { catat('cek-afiliasi', { hasil: 'aktif' }); tampilKartu(r); }
+        else if (status.toLowerCase() === 'nonaktif') { catat('cek-afiliasi', { hasil: 'nonaktif' }); tampilPesanHasil(at.nonaktif); }
+        else { catat('cek-afiliasi', { hasil: 'diproses' }); tampilPesanHasil(status.toLowerCase() === 'dihubungi' ? at.belumAktifDihubungi : at.belumAktifBaru); }
+        hasilAff.hidden = false;
+        hasilAff.focus();
+      });
+    });
+  }
 
   // --- alat internal /buat-kupon/: bikin kode kupon acak & ganti kode yang aktif di popup ---
   // Kode acaknya dibikin di browser. Kode aktif disimpan di Google Sheet (tab Kupon) lewat Apps

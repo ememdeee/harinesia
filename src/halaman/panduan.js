@@ -409,6 +409,7 @@ ${B.footer(
     { label: "Beranda", href: "../" },
     { label: "Panduan", href: "../panduan/", kini: true },
     { label: "FAQ", href: "#faq" },
+    { label: "Afiliasi", href: "../afiliasi/" },
   ],
   " data-hide-buybar",
 )}

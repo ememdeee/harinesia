@@ -106,6 +106,7 @@ ${B.footer(ctx, [
     { label: 'Beranda', href: './', kini: true },
     { label: 'Panduan', href: 'panduan/' },
     { label: 'Request topik', href: '#request' },
+    { label: 'Afiliasi', href: 'afiliasi/' },
   ])}
 
 </body>

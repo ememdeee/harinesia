@@ -1038,3 +1038,48 @@ html:has(.kupon[open]) { overflow: hidden; }
   .brand-mark { transition: transform 0.4s cubic-bezier(0.3, 0.9, 0.4, 1.6); }
   .brand:hover .brand-mark { transform: rotate(-10deg) scale(1.15); }
 }
+
+/* ---------- halaman afiliasi (/afiliasi/): satu form, ganti lewat tombol di atasnya ---------- */
+.aff-tab {
+  display: flex; gap: 4px; margin-top: 28px; padding: 4px;
+  background: var(--paper); border: var(--bw) solid var(--ink); border-radius: 999px;
+}
+.aff-tab-btn {
+  flex: 1; min-height: 46px; padding: 8px 14px;
+  font: 800 0.9375rem/1.2 var(--font); color: var(--ink);
+  background: transparent; border: 0; border-radius: 999px; cursor: pointer;
+}
+.aff-tab-btn[aria-selected="true"] { color: #fff; background: var(--accent); }
+.aff-tab-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.aff-panel { margin-top: 16px; }
+.aff-panel[hidden], .aff-sukses[hidden], .aff-hasil[hidden] { display: none; }
+.aff-form { display: grid; gap: 14px; margin-top: 16px; }
+.aff-form .btn { justify-self: start; margin-top: 4px; }
+.aff-form .btn[aria-busy="true"] { cursor: progress; opacity: 0.75; }
+.aff-form small { font-size: 0.8125rem; font-weight: 400; color: var(--ink-soft); }
+.aff-channel { display: grid; gap: 14px; margin-top: 6px; min-width: 0; }
+.legal .aff-channel-judul { margin: 0; font-size: 0.9375rem; font-weight: 800; color: var(--ink); }
+.legal.afiliasi p.aff-pesan { margin: 0; font-size: 0.9375rem; font-weight: 600; color: var(--accent-deep); }
+.aff-pesan:empty { display: none; }
+.aff-sukses:focus, .aff-hasil:focus { outline: none; }
+.aff-sukses .btn { margin-top: 14px; }
+.aff-hasil { margin-top: 22px; padding-top: 18px; border-top: 2px dashed rgba(15, 26, 48, 0.2); }
+.legal .aff-hasil h3 { margin: 0; font-size: 1.25rem; }
+.legal .aff-hasil h3.aff-sub { margin-top: 22px; font-size: 1.0625rem; }
+.legal .aff-hasil .aff-meta { margin-top: 4px; font-weight: 600; }
+.legal .aff-hasil .aff-label { margin: 16px 0 -6px; font-size: 0.875rem; font-weight: 700; color: var(--ink); }
+.aff-hasil .btn { margin-top: 12px; }
+.aff-hasil .kupon-tiket .btn, .aff-link-baris .btn { margin-top: 0; }
+.aff-link { margin-top: 14px; }
+.legal .aff-link-label { display: block; margin-bottom: 6px; font-size: 0.875rem; font-weight: 700; color: var(--ink); }
+.aff-link-baris { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.aff-link-url {
+  flex: 1 1 240px; min-width: 0; padding: 10px 12px; overflow-wrap: anywhere;
+  font: 0.8125rem/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; color: var(--ink);
+  background: var(--bg); border: 2px solid var(--ink); border-radius: 12px;
+}
+.legal .aff-catatan { margin-top: 18px; font-size: 0.875rem; }
+@media (min-width: 640px) {
+  .aff-channel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .aff-channel-judul { grid-column: 1 / -1; }
+}

@@ -18,6 +18,8 @@ const HALAMAN = [
   { nama: 'privasi', template: 'legal', data: 'privasi.json', keluar: 'privasi/index.html', base: '../', beranda: '../', jalur: 'privasi/' },
   { nama: 'syarat', template: 'legal', data: 'syarat.json', keluar: 'syarat/index.html', base: '../', beranda: '../', jalur: 'syarat/' },
   { nama: '404', data: null, keluar: '404.html', base: '/', beranda: '/', jalur: '404.html' },
+  // program afiliasi: daftar / ambil link (boleh diindex Google, ditautkan dari footer)
+  { nama: 'afiliasi', data: 'afiliasi.json', keluar: 'afiliasi/index.html', base: '../', beranda: '../', jalur: 'afiliasi/' },
   // alat internal buat bikin kode kupon (nggak ditautkan & nggak diindex Google)
   { nama: 'buat-kupon', data: 'buat-kupon.json', keluar: 'buat-kupon/index.html', base: '../', beranda: '../', jalur: 'buat-kupon/', noindex: true },
 ];
