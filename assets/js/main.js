@@ -105,6 +105,48 @@
     if (uidAff.baru) catat('kunjungan-affiliate', { affiliator: uidAff.uid });
   }
 
+  // ================= teruskan sumber iklan ke Lynk.id =================
+  // Parameter iklan di alamat halaman (utm_* dan fbclid) dibawa ke link checkout, supaya Lynk mencatat
+  // order ini datang dari iklan mana dan Pixel di checkout bisa menyambungkan klik iklannya.
+  // Disimpan selama tab terbuka (yang terbaru menang), jadi masih ikut kalau pengunjung pindah halaman
+  // dulu. Tanpa parameter, link nggak berubah sama sekali. Parameter yang sudah ada di link nggak ditimpa.
+  var LACAK_NAMA = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'];
+  var KUNCI_LACAK = 'harinesia-lacak';
+  var lacak = (function () {
+    var dariUrl = {}, ada = false;
+    try {
+      var p = new URLSearchParams(location.search);
+      LACAK_NAMA.forEach(function (n) {
+        var v = p.get(n);
+        if (v && v.length <= 200) { dariUrl[n] = v; ada = true; }
+      });
+    } catch (e) { /* browser lawas */ }
+    if (ada) {
+      try { sessionStorage.setItem(KUNCI_LACAK, JSON.stringify(dariUrl)); } catch (e) { /* mode privat */ }
+      return dariUrl;
+    }
+    try {
+      var s = JSON.parse(sessionStorage.getItem(KUNCI_LACAK) || 'null');
+      if (s && typeof s === 'object') return s;
+    } catch (e) { /* mode privat / isi rusak */ }
+    return {};
+  })();
+  var LINK_CHECKOUT = /^https:\/\/lynk\.id\/.+\/checkout(?:[?#]|$)/;
+  var linkLacak = function (href) {
+    if (!LINK_CHECKOUT.test(href || '')) return href;
+    try {
+      var u = new URL(href), ubah = false;
+      LACAK_NAMA.forEach(function (n) {
+        if (typeof lacak[n] === 'string' && lacak[n] && !u.searchParams.has(n)) { u.searchParams.set(n, lacak[n]); ubah = true; }
+      });
+      return ubah ? u.toString() : href;
+    } catch (e) { return href; }
+  };
+  each(document.querySelectorAll('a[href^="https://lynk.id/"]'), function (a) {
+    var h = a.getAttribute('href'), baru = linkLacak(h);
+    if (baru !== h) a.href = baru;
+  });
+
   // klik "Beli sekarang", plus dari tombol yang mana
   var sudahKlikBeli = false;
   document.addEventListener('click', function (e) {
@@ -113,6 +155,8 @@
     sudahKlikBeli = true;
     try { sessionStorage.setItem('harinesia-klik-beli', '1'); } catch (err) { /* mode privat */ } // buat survei kalau balik lagi
     if (uidAff.uid) t.href = linkAff(t.getAttribute('href'), uidAff.uid); // jaga-jaga kalau tombolnya baru muncul setelah halaman dimuat
+    var hLacak = linkLacak(t.getAttribute('href')); // sama, buat parameter iklan
+    if (hLacak !== t.getAttribute('href')) t.href = hLacak;
     var tombol = t.closest('.site-header') ? 'header' : t.closest('.buybar') ? 'bar-bawah' : t.closest('[data-kupon]') ? 'popup-kupon'
       : t.closest('.hero') ? 'hero' : t.closest('#harga') ? 'harga' : t.closest('.closing') ? 'penutup' : t.closest('#testimoni') ? 'testimoni' : 'lainnya';
     var dataKlik = { tombol: tombol };
