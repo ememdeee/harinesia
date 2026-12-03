@@ -31,7 +31,8 @@
   "hero": {
     "tag": "Panduan + skill",
     "judul": "Dari ==“kok bisa ya?”== jadi video 1 menit yang ditonton sampai habis.",
-    "lead": "**{produk.nama}** ngebongkar cara Harinesia bikin animasi fakta sehari-hari, pakai skill di Claude. Dari pasang sampai videonya siap diupload ke TikTok, Reels, dan Shorts.",
+    "lead": "**{produk.nama}** ngebongkar cara Harinesia bikin animasi fakta sehari-hari, pakai skill di Claude. Tanpa kamera, tanpa muka, cukup satu kalimat topik. Dari pasang sampai videonya siap diupload ke TikTok, Reels, dan Shorts.",
+    "catatanBiaya": "Sekali bayar. Butuh akun Claude Pro dan saldo suara narasi (±Rp200 per video), dibeli terpisah.",
     "tombolKedua": {
       "label": "Lihat contoh videonya",
       "href": "#contoh"

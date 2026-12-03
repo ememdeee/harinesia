@@ -37,6 +37,7 @@ module.exports = function panduan(ctx) {
     ada(p.catatanUrgensi)
       ? `<span class="price-note price-urgent">${h(p.catatanUrgensi)}</span>`
       : "",
+    ada(hero.catatanBiaya) ? `<span class="price-note">${h(hero.catatanBiaya)}</span>` : "",
   ]
     .filter(Boolean)
     .join("\n          ");
