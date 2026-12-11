@@ -7,7 +7,7 @@
   "hemat": "Hemat 60%",
   "catatanPromo": "Harga perkenalan · 100 pembeli pertama",
   "catatanUrgensi": "Harga perkenalan buat 100 pembeli pertama. Begitu slot ke-100 terisi, harga langsung balik ke Rp199rb.",
-  "terjual": 54,
+  "terjual": 78,
   "kuota": 100,
   "teksTerjual": "Terjual {terjual} dari {kuota}",
   "catatanBar": "Promo 100 pembeli pertama",
