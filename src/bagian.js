@@ -103,13 +103,13 @@ function kartuVideo(ctx, v, sizes) {
 }
 
 // ---------- tombol beli ----------
-function tombolBeli(ctx, kelas, labelPendek) {
+function tombolBeli(ctx, kelas, labelPendek, labelSesudah) {
   const s = ctx.situs;
   const link = String(s.linkBeli || "#").trim();
   if (link === "" || link === "#") {
     return `<a class="${kelas}" href="#" data-buy data-pending>${esc(s.labelBeliBelumAda)}</a>`;
   }
-  return `<a class="${kelas}" href="${esc(link)}" rel="noopener" data-buy>${esc(labelPendek || s.labelBeli)}</a>`;
+  return `<a class="${kelas}" href="${esc(link)}" rel="noopener" data-buy>${labelSesudah ? duaHarga(ctx, esc(labelPendek), esc(labelSesudah)) : esc(labelPendek || s.labelBeli)}</a>`;
 }
 
 // ---------- daftar angka (hero, tentang) ----------
@@ -126,6 +126,42 @@ function daftarAngka(ctx, items, kelas, label) {
   return `<ul class="${kelas}"${label ? ` aria-label="${label}"` : ""}>
 ${li.map((x) => `          ${x}`).join("\n")}
         </ul>`;
+}
+
+// ---------- harga perkenalan & hitung mundur (data/produk.json -> promo) ----------
+// data-promo-on tampil selama promo, data-promo-off tampil sesudahnya. Yang milih: kelas "promo-habis" di <html>,
+// dipasang script kecil di <head> (biar harga lama nggak sempat kelihatan) dan main.js pas hitungannya nol.
+const promoAktif = (ctx) => !!(ctx.produk && ctx.produk.promo);
+
+function duaHarga(ctx, selama, sesudah) {
+  return promoAktif(ctx)
+    ? `<span data-promo-on>${selama}</span><span data-promo-off>${sesudah}</span>`
+    : selama;
+}
+
+const SATUAN = [["hari", "hari"], ["jam", "jam"], ["menit", "mnt"], ["detik", "dtk"]];
+// angkanya diisi main.js; pembaca layar dapat tanggalnya aja, bukan angka yang ganti tiap detik
+function hitungMundur(ctx, kelas) {
+  const pr = ctx.produk.promo;
+  return `<span class="mundur ${kelas}" role="img" aria-label="${polos(pr.teksWaktu, ctx)}" data-mundur="${pr.akhir}">${SATUAN.map(([k, t]) => `<span class="mundur-kotak"><b data-mundur-${k}>--</b><small>${t}</small></span>`).join("")}</span>`;
+}
+
+function pitaPromo(ctx, href) {
+  if (!promoAktif(ctx)) return "";
+  const pr = ctx.produk.promo;
+  return `<a class="pita-promo" href="${esc(href)}" data-promo-on>
+  <span class="pita-teks"><span>${html(pr.teksPita, ctx)}</span> <b>${html(pr.teksPitaHarga, ctx)}</b></span>
+  ${hitungMundur(ctx, "mundur--pita")}
+</a>
+
+`;
+}
+
+// ?promo=habis cuma jalan di komputer sendiri, buat ngecek tampilan sesudah promo
+function scriptPromo(ctx) {
+  if (!promoAktif(ctx) || !["panduan", "beranda"].includes(ctx.halaman)) return "";
+  return `
+<script>(function(){var l=/^(localhost|127[.])/.test(location.hostname)&&/[?&]promo=habis/.test(location.search);if(l||Date.now()>=${ctx.produk.promo.akhir})document.documentElement.classList.add("promo-habis")})()</script>`;
 }
 
 // ---------- head ----------
@@ -176,7 +212,7 @@ function head(ctx, meta) {
 <link rel="apple-touch-icon" href="${b}apple-touch-icon.png">
 <link rel="preload" href="${b}assets/fonts/poppins-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${b}assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${b}assets/css/style.css">
+<link rel="stylesheet" href="${b}assets/css/style.css">${scriptPromo(ctx)}
 <script src="${b}assets/js/main.js" defer></script>${umami}${gtm}
 </head>
 <body>
@@ -287,4 +323,8 @@ module.exports = {
   konfeti,
   teksPolos,
   deretKlip,
+  promoAktif,
+  duaHarga,
+  hitungMundur,
+  pitaPromo,
 };

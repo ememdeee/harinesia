@@ -141,6 +141,35 @@ s { text-decoration-thickness: 2px; }
 .btn--sm { min-height: 42px; padding: 8px 16px; font-size: 0.875rem; box-shadow: 3px 3px 0 var(--ink); }
 .btn--block { width: 100%; }
 
+/* ---------- harga perkenalan & hitung mundur ---------- */
+/* kelas promo-habis dipasang di <html> begitu waktunya lewat (script di <head> + main.js) */
+.promo-habis [data-promo-on], html:not(.promo-habis) [data-promo-off] { display: none !important; }
+.pita-promo {
+  display: flex; align-items: center; justify-content: center; gap: 8px 12px;
+  padding: 9px var(--gutter); min-height: 58px;
+  background: var(--yellow); border-bottom: var(--bw) solid var(--ink);
+  color: var(--ink); text-decoration: none; line-height: 1.25;
+}
+.pita-teks { font-size: 0.75rem; font-weight: 600; }
+.pita-teks b { display: block; font-size: 1rem; }
+.mundur { display: inline-flex; gap: 5px; }
+.mundur-kotak {
+  display: grid; justify-items: center; min-width: 38px; padding: 4px 4px;
+  border-radius: 9px; background: var(--ink); color: #fff; line-height: 1.1;
+}
+.mundur-kotak b { font-size: 1.0625rem; font-variant-numeric: tabular-nums; }
+.mundur-kotak small { font-size: 0.625rem; font-weight: 600; color: var(--night-text); }
+.mundur-kartu { margin-top: 18px; }
+.mundur-kartu p { margin-bottom: 8px; font-size: 0.875rem; font-weight: 600; }
+.mundur--besar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.mundur--besar .mundur-kotak { padding: 11px 4px 9px; border-radius: 13px; }
+.mundur--besar .mundur-kotak b { font-size: clamp(1.5rem, 7vw, 2rem); }
+.mundur--besar .mundur-kotak small { margin-top: 3px; font-size: 0.75rem; }
+@media (min-width: 640px) {
+  .pita-teks b { display: inline; margin-left: 6px; }
+  .pita-teks, .pita-teks b { font-size: 1rem; }
+}
+
 /* ---------- header ---------- */
 .site-header {
   position: sticky; top: 0; z-index: 50;
@@ -630,6 +659,7 @@ s { text-decoration-thickness: 2px; }
 .buybar.is-on { transform: none; visibility: visible; transition: transform 0.25s ease; }
 .buybar-info { display: grid; min-width: 0; line-height: 1.25; }
 .buybar-name { font-size: 0.75rem; font-weight: 600; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.buybar-name [data-mundur-teks] { font-weight: 800; color: var(--accent-deep); font-variant-numeric: tabular-nums; }
 .buybar-price { font-size: 1.0625rem; font-weight: 800; }
 .buybar-price s { margin-left: 4px; font-size: 0.8125rem; font-weight: 600; color: var(--ink-soft); }
 .buybar .btn { flex: none; min-height: 44px; padding: 8px 14px; font-size: 0.875rem; box-shadow: 3px 3px 0 var(--ink); }

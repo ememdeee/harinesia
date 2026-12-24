@@ -5,12 +5,23 @@
   "harga": "Rp79rb",
   "hargaNormal": "Rp199rb",
   "hemat": "Hemat 60%",
-  "catatanPromo": "Harga perkenalan · 100 pembeli pertama",
-  "catatanUrgensi": "Harga perkenalan buat 100 pembeli pertama. Begitu slot ke-100 terisi, harga langsung balik ke Rp199rb.",
-  "terjual": 78,
+  "catatanPromo": "Sampai 31 Desember",
+  "catatanUrgensi": "**100 pembeli pertama udah terlewati!** Harga {produk.harga} diperpanjang sampai 31 Desember. Mulai 1 Januari jadi {produk.hargaNormal}.",
+  "terjual": "",
   "kuota": 100,
   "teksTerjual": "Terjual {terjual} dari {kuota}",
-  "catatanBar": "Promo 100 pembeli pertama",
+  "catatanBar": "",
+
+  "promo": {
+    "_cara_edit": "Hitung mundur harga perkenalan. berakhir = saat harga balik ke hargaNormal (pakai +07:00 = WIB). Lewat dari jam itu, web otomatis nampilin hargaNormal dan semua tulisan promo hilang. Mau berhenti lebih cepat: ganti aktif jadi false, lalu node build.js dan push. Harga di Lynk.id tetap diganti manual.",
+    "aktif": true,
+    "berakhir": "2027-01-01T00:00:00+07:00",
+    "teksPita": "Tahun baru, harga baru.",
+    "teksPitaHarga": "{produk.harga} tinggal",
+    "teksKartu": "Harga {produk.harga} berakhir dalam",
+    "teksBar": "Sisa",
+    "teksWaktu": "Berakhir 31 Desember 2026, 23.59 WIB"
+  },
 
   "skill": {
     "nama": "Skill Harinesia Motion"

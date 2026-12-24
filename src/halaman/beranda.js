@@ -94,7 +94,7 @@ ${rq.tombol.map((t) => `        ${tombolSosial(t, 'btn')}`).join('\n')}
 
   return `${B.head(ctx, d.meta)}
 
-${B.header(ctx, d.menu, tombolHeader, 'Menu utama')}
+${B.pitaPromo(ctx, 'panduan/#harga')}${B.header(ctx, d.menu, tombolHeader, 'Menu utama')}
 
 <main id="isi-halaman">
 

@@ -35,6 +35,21 @@ function bacaJson(file) {
   }
 }
 
+// Harga perkenalan: selama promo jalan, dua versi harga ditulis di HTML dan browser yang milih sesuai jamnya
+// (lihat promoAktif di src/bagian.js). Kalau promonya sudah lewat atau dimatikan, yang ditulis cuma harga normal.
+function aturPromo(produk) {
+  const pr = produk.promo;
+  if (!pr) return produk;
+  const akhir = Date.parse(pr.berakhir);
+  if (pr.aktif && !Number.isFinite(akhir)) throw new Error('data/produk.json: promo.berakhir harus kayak "2027-01-01T00:00:00+07:00".');
+  if (pr.aktif && Date.now() < akhir) return { ...produk, promo: { ...pr, akhir } };
+  return {
+    ...produk, promo: null,
+    harga: produk.hargaNormal || produk.harga, hargaNormal: '', hemat: '',
+    catatanPromo: '', catatanUrgensi: '', catatanBar: '', terjual: '',
+  };
+}
+
 function build() {
   // template dimuat ulang tiap build, biar mode --watch ikut kalau src/ diedit
   for (const k of Object.keys(require.cache)) if (k.startsWith(SRC)) delete require.cache[k];
@@ -42,7 +57,7 @@ function build() {
   peringatan.length = 0;
 
   const situs = bacaJson('situs.json');
-  const produk = bacaJson('produk.json');
+  const produk = aturPromo(bacaJson('produk.json'));
   const laporan = [];
   for (const h of HALAMAN) {
     const ctx = {

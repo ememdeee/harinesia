@@ -112,7 +112,19 @@ Dua-duanya memakai mekanisme yang sama (waktu muncul, cek email, Google Sheet ta
 
 ### Counter "Terjual X dari 100"
 
-Di `data/produk.json`: ubah `terjual` (mis. `47` → `52`) sesuai pesanan di Lynk.id, lalu `node build.js` dan push. Muncul di hero, kartu harga, dan bar bawah HP. `kuota` = 100, `terjual: ""` menyembunyikan counter. Kalau slot habis, ganti `harga` / `hargaNormal` dan kosongkan `hemat`, `catatanPromo`, `catatanUrgensi`, `terjual`.
+> Disembunyikan sejak 24 Des 2026 (`terjual: ""`), diganti hitung mundur.
+
+Di `data/produk.json`: ubah `terjual` (mis. `47` → `52`) sesuai pesanan di Lynk.id, lalu `node build.js` dan push. Muncul di hero, kartu harga, dan bar bawah HP. `kuota` = 100, `terjual: ""` menyembunyikan counter. Kalau slot habis, lihat bagian hitung mundur di bawah.
+
+### Hitung mundur harga perkenalan
+
+Di `data/produk.json` → `promo`. `berakhir` = saat harga balik ke `hargaNormal` (sekarang `2027-01-01T00:00:00+07:00`, jadi hari terakhirnya 31 Desember 23.59 WIB). Tampil di pita atas (Home dan Panduan), kartu harga, dan bar beli HP.
+
+- **Pas waktunya habis**, web otomatis menampilkan `hargaNormal`; hitung mundur, counter, dan tulisan promo hilang, tanpa build ulang.
+- **Harga di Lynk.id tetap diganti manual** di jam yang sama.
+- **Mau berhentiin promo lebih cepat**: ganti `promo.aktif` jadi `false`, `node build.js`, push, lalu ganti harga di Lynk.id.
+- **Cek tampilan sesudah promo** di komputer sendiri: `/panduan/?promo=habis` (cuma jalan di localhost).
+- Kalau tanggalnya diubah, ubah juga tulisan "31 Desember" di `produk.json` dan `panduan.json` → `penutup`.
 
 ### Testimoni pembeli (Panduan)
 

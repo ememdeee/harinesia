@@ -6,6 +6,8 @@ module.exports = function panduan(ctx) {
   const d = ctx.data;
   const p = ctx.produk;
   const h = (s) => html(s, ctx);
+  // isi teks yang tampil sesudah promo: {produk.harga} = harga normal
+  const ctxSesudah = { ...ctx, produk: { ...p, harga: p.hargaNormal || p.harga } };
   const ada = (s) => !kosong(s, ctx);
   const kepala = (
     sec,
@@ -18,24 +20,28 @@ module.exports = function panduan(ctx) {
 
   // ---------- counter slot (angka "terjual" diupdate manual di data/produk.json) ----------
   const nTerjual = Number(p.terjual), nKuota = Number(p.kuota);
+  // selama promo: elemen promo dikasih data-promo-on, biar hilang sendiri pas promonya habis
+  const promo = B.promoAktif(ctx);
+  const on = promo ? " data-promo-on" : "";
+  const teksHarga = B.duaHarga(ctx, h(p.harga), h(p.hargaNormal));
   const adaSlot = ada(p.terjual) && nKuota > 0 && Number.isFinite(nTerjual);
   const teksSlot = adaSlot
     ? String(p.teksTerjual || "Terjual {terjual} dari {kuota}").replace("{terjual}", nTerjual).replace("{kuota}", nKuota)
     : "";
   const meterSlot = (kelas = "") => adaSlot
-    ? `<div class="slot ${kelas}" role="img" aria-label="${esc(teksSlot)}"><p class="slot-teks">${esc(teksSlot)}</p><span class="slot-bar" aria-hidden="true"><i style="width:${Math.max(4, Math.min(100, Math.round((nTerjual / nKuota) * 100)))}%"></i></span></div>`
+    ? `<div class="slot ${kelas}"${on} role="img" aria-label="${esc(teksSlot)}"><p class="slot-teks">${esc(teksSlot)}</p><span class="slot-bar" aria-hidden="true"><i style="width:${Math.max(4, Math.min(100, Math.round((nTerjual / nKuota) * 100)))}%"></i></span></div>`
     : "";
 
   // ---------- hero ----------
   // Video di HP diputar sendiri dan ganti-ganti topik; ketuk HP buat ke topik berikutnya.
   const hero = d.hero;
   const hargaBaris = [
-    `<span class="price">${h(p.harga)}</span>`,
-    ada(p.hargaNormal) ? `<s class="price-old">${h(p.hargaNormal)}</s>` : "",
-    ada(p.hemat) ? `<span class="price-save">${h(p.hemat)}</span>` : "",
+    `<span class="price">${teksHarga}</span>`,
+    ada(p.hargaNormal) ? `<s class="price-old"${on}>${h(p.hargaNormal)}</s>` : "",
+    ada(p.hemat) ? `<span class="price-save"${on}>${h(p.hemat)}</span>` : "",
     meterSlot(),
     ada(p.catatanUrgensi)
-      ? `<span class="price-note price-urgent">${h(p.catatanUrgensi)}</span>`
+      ? `<span class="price-note price-urgent"${on}>${h(p.catatanUrgensi)}</span>`
       : "",
     ada(hero.catatanBiaya) ? `<span class="price-note">${h(hero.catatanBiaya)}</span>` : "",
   ]
@@ -245,9 +251,9 @@ ${ctx.situs.sosial.map((s) => `            <a class="btn btn--sm" href="${esc(s.
       ${kepala(hg, "harga-judul", { tengah: true, tag: "tag--paper" })}
       <div class="pricing">
         ${B.maskot("mascot-peek")}
-        <div class="price-card">${ada(p.catatanPromo) ? `\n          <p class="tag tag--ink">${h(p.catatanPromo)}</p>` : ""}
+        <div class="price-card">${ada(p.catatanPromo) ? `\n          <p class="tag tag--ink"${on}>${h(p.catatanPromo)}</p>` : ""}
           <h3 class="price-card-name">${h(p.nama)}</h3>
-          <span class="price">${h(p.harga)}</span>${ada(p.hargaNormal) ? `\n          <s class="price-old">${h(p.hargaNormal)}</s>` : ""}${ada(p.hemat) ? `\n          <span class="price-save">${h(p.hemat)}</span>` : ""}${adaSlot ? `\n          ${meterSlot()}` : ""}${ada(p.catatanUrgensi) ? `\n          <p class="price-urgent">${h(p.catatanUrgensi)}</p>` : ""}
+          <span class="price">${teksHarga}</span>${ada(p.hargaNormal) ? `\n          <s class="price-old"${on}>${h(p.hargaNormal)}</s>` : ""}${ada(p.hemat) ? `\n          <span class="price-save"${on}>${h(p.hemat)}</span>` : ""}${promo ? `\n          <div class="mundur-kartu" data-promo-on><p>${h(p.promo.teksKartu)}</p>${B.hitungMundur(ctx, "mundur--besar")}</div>` : ""}${adaSlot ? `\n          ${meterSlot()}` : ""}${ada(p.catatanUrgensi) ? `\n          <p class="price-urgent"${on}>${h(p.catatanUrgensi)}</p>` : ""}
           <span class="price-note">${h(hg.catatanHarga)}</span>
           <ul class="ticks">
 ${hg.termasuk
@@ -290,7 +296,9 @@ ${f.daftar
       <div class="cta-row">
         ${B.tombolBeli(ctx, "btn btn--buy btn--lg")}
       </div>
-      <p class="price-line">${h(pt.bawahTombol)}</p>
+      <p class="price-line">${promo
+        ? B.duaHarga(ctx, h(pt.bawahTombol), html(pt.bawahTombolSetelahPromo, ctxSesudah))
+        : h(ada(p.hargaNormal) ? pt.bawahTombol : pt.bawahTombolSetelahPromo)}</p>
     </div>
   </section>`;
 
@@ -331,7 +339,7 @@ ${f.daftar
     : `<p class="tag tag--ink">${h(kp.tag)}</p>
     <h2>${h(kp.judulSukses)}</h2>
     <p class="kupon-lead">${h(kp.teksSukses)}</p>
-    ${B.tombolBeli(ctx, "btn btn--buy btn--lg btn--block", polos(kp.tombolBeli, ctx))}
+    ${B.tombolBeli(ctx, "btn btn--buy btn--lg btn--block", polos(kp.tombolBeli, ctx), polos(kp.tombolBeli, ctxSesudah))}
     <button class="btn btn--ghost btn--block" type="button" data-kupon-selesai>${h(kp.tombolSelesai)}</button>`;
   const popupKupon = modePopup === "mati" ? "" : `<dialog class="kupon" aria-labelledby="kupon-judul" data-kupon ${Object.entries(atrKupon).map(([n, v]) => `data-${n}="${esc(v)}"`).join(" ")}>
   ${B.maskot("mascot")}
@@ -396,7 +404,7 @@ ${sv.pilihan.map((x) => `      <button type="button" data-alasan="${polos(x, ctx
 
   const halaman = `${B.head(ctx, d.meta)}
 
-${B.header(ctx, d.menu, B.tombolBeli(ctx, "btn btn--buy btn--sm header-buy"), "Bagian halaman")}
+${B.pitaPromo(ctx, "#harga")}${B.header(ctx, d.menu, B.tombolBeli(ctx, "btn btn--buy btn--sm header-buy"), "Bagian halaman")}
 
 <main id="isi-halaman">
 
@@ -417,8 +425,8 @@ ${B.footer(
 
 <div class="buybar" data-buybar>
   <div class="buybar-info">
-    <span class="buybar-name">${h(adaSlot ? teksSlot : ada(p.catatanBar) ? p.catatanBar : p.nama)}</span>
-    <span class="buybar-price">${h(p.harga)}${ada(p.hargaNormal) ? ` <s>${h(p.hargaNormal)}</s>` : ""}</span>
+    <span class="buybar-name">${promo ? `<span data-promo-on>${h(p.promo.teksBar)} <span data-mundur-teks="${p.promo.akhir}">sampai 31 Des</span></span><span data-promo-off>${h(p.nama)}</span>` : h(adaSlot ? teksSlot : ada(p.catatanBar) ? p.catatanBar : p.nama)}</span>
+    <span class="buybar-price">${teksHarga}${ada(p.hargaNormal) ? ` <s${on}>${h(p.hargaNormal)}</s>` : ""}</span>
   </div>
   ${B.tombolBeli(ctx, "btn btn--buy")}
 </div>

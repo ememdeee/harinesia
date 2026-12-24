@@ -411,6 +411,7 @@
   "penutup": {
     "judul": "Pertanyaanmu udah ada di kepala. Tinggal ==dijadiin video.==",
     "teks": "Es batu, jendela pesawat, kilat: semua video Harinesia berawal dari satu pertanyaan kecil. Punyamu apa?",
-    "bawahTombol": "{produk.nama} · {produk.harga} (harga perkenalan 100 pembeli pertama, normalnya {produk.hargaNormal})"
+    "bawahTombol": "{produk.nama} · {produk.harga} (sampai 31 Desember, normalnya {produk.hargaNormal})",
+    "bawahTombolSetelahPromo": "{produk.nama} · {produk.harga}, sekali bayar"
   }
 }

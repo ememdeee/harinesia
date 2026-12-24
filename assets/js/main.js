@@ -193,6 +193,28 @@
     });
   });
 
+  // --- hitung mundur harga perkenalan (data/produk.json -> promo) ---
+  // Dihitung dari satu tanggal yang sama buat semua orang. Pas nol, kelas promo-habis ganti harga ke harga normal.
+  var mundur = document.querySelectorAll('[data-mundur]');
+  var mundurTeks = document.querySelectorAll('[data-mundur-teks]');
+  if (mundur.length || mundurTeks.length) {
+    var akhirPromo = +(mundur.length ? mundur[0].getAttribute('data-mundur') : mundurTeks[0].getAttribute('data-mundur-teks'));
+    var dua = function (n) { return (n < 10 ? '0' : '') + n; };
+    var detak = function () {
+      var sisa = Math.ceil((akhirPromo - Date.now()) / 1000);
+      if (sisa <= 0) { document.documentElement.classList.add('promo-habis'); return; }
+      var v = { hari: Math.floor(sisa / 86400), jam: Math.floor(sisa / 3600) % 24, menit: Math.floor(sisa / 60) % 60, detik: sisa % 60 };
+      each(mundur, function (el) {
+        for (var k in v) el.querySelector('[data-mundur-' + k + ']').textContent = k === 'hari' ? v[k] : dua(v[k]);
+      });
+      each(mundurTeks, function (el) {
+        el.textContent = (v.hari ? v.hari + ' hari ' : '') + dua(v.jam) + ':' + dua(v.menit) + ':' + dua(v.detik);
+      });
+      setTimeout(detak, 1000 - (Date.now() % 1000) + 5);
+    };
+    detak();
+  }
+
   // --- toast kecil ---
   var toast = document.querySelector('[data-toast]');
   var toastTimer;
