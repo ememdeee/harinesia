@@ -1,5 +1,5 @@
 // Template /afiliasi/: daftar jadi affiliator, atau (kalau akunnya sudah aktif) lihat UID + link siap salin.
-// Teksnya di data/afiliasi.json. Data disimpan di Google Sheet (tab Afiliasi) lewat Apps Script
+// Teksnya di data/afiliasi.json. Data disimpan di Google Sheet (tab Afiliasi) lewat fungsi Vercel /api/situs
 // (alat/apps-script-afiliasi.gs). Cuma SATU form yang tampil; tombol di atasnya ganti antara "Daftar" dan "Sudah punya akun".
 const { esc, html, polos } = require("../teks");
 const B = require("../bagian");

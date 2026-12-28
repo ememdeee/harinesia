@@ -147,7 +147,7 @@ Popup muncul **sekali**, setelah pengunjung scroll sampai bagian "Resep 60 detik
 - **Kode kupon**: diambil langsung dari Google Sheet (tab **Kupon**, baris paling bawah) tiap ada yang daftar, dan diganti dari halaman `/buat-kupon/` (lihat di bawah), tanpa build atau push. `data/panduan.json` → `kupon.kode` cuma **kode cadangan**, dipakai kalau tab Kupon masih kosong atau Sheet lagi nggak bisa dihubungi. Dua-duanya harus sudah dibuat di checkout Lynk.id.
 - **Kapan muncul**: `kupon.munculDiBagian` (id bagian), `kupon.munculSetelahDetik`, dan `kupon.jedaHari` (kalau ditutup, baru muncul lagi setelah sekian hari). Yang sudah daftar nggak dikasih popup lagi di browser yang sama.
 - **Teks popup**: semua ada di `kupon` (judul, label, pesan error, dll.).
-- **Alamat Google Sheet**: `data/situs.json` → `endpointNewsletter`. Format request-nya di `newsletter-endpoint.md`. Tiap pendaftar masuk sebagai satu baris di tab **Newsletter**: Tanggal, Full Name, Email, Sumber (`/panduan/ · popup kupon 15%`), dan Kode Kupon yang dia dapat. Apps Script-nya (Extensions → Apps Script di Sheet itu) yang nentuin kodenya: jawabannya `{"ok": true, "kupon": "KODE"}`.
+- **Alamat Google Sheet**: `data/situs.json` → `endpointNewsletter`. Fungsinya `api/situs.js` (lihat **Fungsi server**). Tiap pendaftar masuk sebagai satu baris di tab **Newsletter**: Tanggal, Full Name, Email, Sumber (`/panduan/ · popup kupon 15%`), dan Kode Kupon yang dia dapat. Fungsi itu yang nentuin kodenya: jawabannya `{"ok": true, "kupon": "KODE"}`.
 - **Cek email**: formatnya dicek dulu di browser; salah ketik domain populer (`gmial.con`, `yaho.com`, …) ditanyain "Maksudnya …@gmail.com?"; lalu dicek lagi oleh Google Sheet. Kuponnya baru muncul kalau datanya benar-benar tersimpan. Formulir juga punya jebakan bot (kolom `website` yang tersembunyi).
 - **Domain email harus bisa nerima email**: sebelum dikirim, domainnya (bagian setelah @) dicek ke DNS publik Google (`dns.google`). Domain yang nggak ada (`budi@eekjf.com`) atau sengaja nggak nerima email (`@example.com`) ditolak. Kalau DNS-nya lagi gangguan, emailnya tetap diterima biar pengunjung asli nggak kejebak.
 - **Email sementara (temp mail) ditolak**: dicek ke daftar ±10 rb domain di `assets/data/email-sementara.txt` (sumber: [disposable-email-domains](https://github.com/disposable-email-domains/disposable-email-domains), CC0) plus kata kunci seperti `tempmail`, `10minute`, `yopmail`. Daftarnya baru diunduh browser pas popup kebuka. Layanan temp mail sering bikin domain baru, jadi perbarui daftarnya sesekali: `node alat/update-email-sementara.js`, lalu build & push.
@@ -161,7 +161,7 @@ Halaman internal buat ganti kode kupon tanpa build atau push:
 2. **Daftarkan kodenya di Lynk.id** sebagai kupon diskon 15%.
 3. Isi **PIN**, klik **Jadikan kode aktif** di kode itu. Kodenya ditambah sebagai baris baru di tab **Kupon** di Google Sheet, dan pendaftar berikutnya langsung dapat kode itu. Tombol **Cek kode aktif** nunjukin kode yang lagi dipakai.
 
-- **PIN** disetel di Apps Script (`KUPON_PIN`, minimal 8 karakter) dan nggak pernah ada di kode website. Setelah 10 kali salah PIN, halaman ini dikunci 10 menit. PIN diingat browser selama tab-nya masih terbuka.
+- **PIN** disetel di environment variable Vercel (`KUPON_PIN`, minimal 8 karakter) dan nggak pernah ada di kode website. Setelah 10 kali salah PIN, halaman ini dikunci 10 menit. PIN diingat browser selama tab-nya masih terbuka.
 - Kode aktif juga bisa diganti langsung di Sheet: tambah baris di paling bawah tab **Kupon**. Riwayat kode yang pernah aktif tetap kelihatan di sana.
 - Halaman ini nggak ditautkan dari mana pun dan nggak diindex Google, tapi alamatnya tetap bisa dibuka siapa saja; yang ngelindungin cuma PIN-nya.
 
@@ -196,7 +196,7 @@ Asalnya dicatat sekali pas pertama masuk dan dibawa ke halaman berikutnya selama
 | `kupon-ditolak` | `alasan` (nama-kosong, format-email, temp-mail, domain-mati, gagal-kirim) | kenapa daftar kupon gagal |
 | `survei-muncul`, `survei-tutup`, `survei-jawab` | `momen`, `alasan` | survei "kenapa belum beli" |
 
-**Survei "kenapa belum beli"** (`data/panduan.json` → `survei`): kartu kecil di pojok bawah dengan satu pertanyaan, "Apa yang bikin kamu belum beli?". Muncul sekali di salah satu momen: 30 detik setelah bagian Harga kelihatan tanpa klik Beli (`setelah-harga`), 8 detik setelah sampai bagian penutup (`penutup`), atau pas pengunjung balik lagi setelah klik Beli tapi nggak jadi bayar (`balik-dari-checkout`). Jawabannya anonim dan masuk ke tab **Survei** di Google Sheet (lewat Apps Script yang sama) plus event `survei-jawab` di Umami. Cek tampilannya di `/panduan/?survei` (nggak dicatat di statistik).
+**Survei "kenapa belum beli"** (`data/panduan.json` → `survei`): kartu kecil di pojok bawah dengan satu pertanyaan, "Apa yang bikin kamu belum beli?". Muncul sekali di salah satu momen: 30 detik setelah bagian Harga kelihatan tanpa klik Beli (`setelah-harga`), 8 detik setelah sampai bagian penutup (`penutup`), atau pas pengunjung balik lagi setelah klik Beli tapi nggak jadi bayar (`balik-dari-checkout`). Jawabannya anonim dan masuk ke tab **Survei** di Google Sheet (lewat fungsi yang sama) plus event `survei-jawab` di Umami. Cek tampilannya di `/panduan/?survei` (nggak dicatat di statistik).
 
 ### Setelah semua placeholder diisi
 
@@ -250,7 +250,7 @@ Pengganti Apps Script. Jalan di Vercel, datanya tetap di Google Sheet yang sama,
 - Kolom link di tab **Afiliasi** (L:N) sekarang rumus, jadi terisi sendiri begitu UID diisi.
 - Tes: `node alat/uji-api.js` (offline, tidak menyentuh data asli). Pasang: `alat/siapkan-env.js`, lalu `alat/pasang-bot.js`.
 
-**Status (28 Des 2026):** bot Telegram sudah jalan di Vercel. Notif Lynk menunggu webhook dan `LYNK_MERCHANT_KEY`. Formulir situs masih memakai Apps Script sampai `endpointNewsletter` di `data/situs.json` diganti ke `/api/situs`.
+**Status (28 Des 2026):** bot Telegram dan semua formulir situs jalan di Vercel. Notif Lynk aktif begitu `LYNK_MERCHANT_KEY` terisi. Apps Script lama tinggal dimatikan setelah semuanya terbukti jalan.
 
 ## Deploy
 

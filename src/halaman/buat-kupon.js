@@ -1,6 +1,6 @@
 // Template /buat-kupon/: alat internal buat bikin kode kupon acak & ganti kode yang aktif di popup.
 // Teksnya di data/buat-kupon.json. Kode acaknya dibikin main.js di browser (crypto.getRandomValues);
-// kode aktif disimpan di Google Sheet (tab Kupon) lewat Apps Script, dicek/diganti pakai PIN.
+// kode aktif disimpan di Google Sheet (tab Kupon) lewat fungsi Vercel /api/situs, dicek/diganti pakai PIN.
 const fs = require("fs");
 const path = require("path");
 const { esc, html, polos } = require("../teks");

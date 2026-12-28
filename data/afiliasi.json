@@ -1,5 +1,5 @@
 {
-  "_cara_edit": "Halaman /afiliasi/: daftar jadi affiliator, atau (kalau sudah aktif) lihat UID dan link-nya. Datanya disimpan di Google Sheet tab Afiliasi lewat Apps Script (alat/apps-script-afiliasi.gs). Komisi dan link checkout diatur di Lynk.id; UID dan Status diisi manual di Sheet. Setelah edit: node build.js.",
+  "_cara_edit": "Halaman /afiliasi/: daftar jadi affiliator, atau (kalau sudah aktif) lihat UID dan link-nya. Datanya disimpan di Google Sheet tab Afiliasi lewat fungsi Vercel (server/situs.js). Komisi dan link checkout diatur di Lynk.id; UID dan Status diisi manual di Sheet. Setelah edit: node build.js.",
   "meta": {
     "judul": "Jadi affiliator Harinesia · komisi 30%",
     "deskripsi": "Bagikan {produk.nama} dan dapat komisi 30% dari setiap penjualan lewat linkmu. Daftar atau ambil link afiliasimu di sini."

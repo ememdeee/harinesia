@@ -14,8 +14,8 @@
   "umamiWebsiteId": "4a4bfcca-e693-4e0f-af31-6db3487b97b8",
   "_gtm": "Google Tag Manager; GA4 dipasang di dalam GTM (bukan di sini). Kosongkan buat matiin.",
   "gtmId": "GTM-TR2NCHL3",
-  "_endpointNewsletter": "Google Apps Script yang nyimpen pendaftar kupon/newsletter ke Google Sheet (tab Newsletter). Detailnya di newsletter-endpoint.md.",
-  "endpointNewsletter": "https://script.google.com/macros/s/AKfycbx5lX2tldwbk72XpZH-A1gj-C7y82tQUD7_p6n5j5vvzyVKielRUFq6mnA5H8k0kUFAfA/exec",
+  "_endpointNewsletter": "Fungsi Vercel (api/situs.js) yang nyimpen semua formulir ke Google Sheet. Detailnya di README, bagian Fungsi server.",
+  "endpointNewsletter": "/api/situs",
   "tagline": "Hal sehari-hari yang ternyata ada alasannya.\nAnimasi singkat, Harinesia Motion.",
   "sosial": [
     {

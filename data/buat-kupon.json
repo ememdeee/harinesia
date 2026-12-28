@@ -1,5 +1,5 @@
 {
-  "_cara_edit": "Halaman internal /buat-kupon/: bikin kode kupon acak dan ganti kode yang aktif di popup. Nggak ditautkan dari halaman mana pun dan nggak diindex Google. Kode aktif disimpan di Google Sheet (tab Kupon), dicek/diganti pakai PIN (KUPON_PIN di Apps Script). %KODE% di teks diganti otomatis dengan kodenya. Setelah edit: node build.js.",
+  "_cara_edit": "Halaman internal /buat-kupon/: bikin kode kupon acak dan ganti kode yang aktif di popup. Nggak ditautkan dari halaman mana pun dan nggak diindex Google. Kode aktif disimpan di Google Sheet (tab Kupon), dicek/diganti pakai PIN (KUPON_PIN di environment variable Vercel). %KODE% di teks diganti otomatis dengan kodenya. Setelah edit: node build.js.",
   "meta": {
     "judul": "Bikin kode kupon · Harinesia",
     "deskripsi": "Alat internal buat bikin kode kupon dan ganti kode yang aktif di popup."
@@ -36,9 +36,9 @@
   "errorPinKosong": "Isi PIN dulu di bagian \"Kode yang aktif di popup\".",
   "errorPin": "PIN-nya salah.",
   "errorSibuk": "Kebanyakan salah PIN. Tunggu 10 menit, terus coba lagi.",
-  "errorBelumSetel": "PIN belum disetel di Apps Script. Ganti KUPON_PIN (minimal 8 karakter), lalu deploy versi baru.",
+  "errorBelumSetel": "PIN belum disetel. Isi KUPON_PIN (minimal 8 karakter) di environment variable Vercel, lalu deploy ulang.",
   "errorKode": "Kodenya nggak valid. Pakai huruf, angka, dan tanda hubung aja.",
-  "errorKirim": "Gagal nyambung ke Google Sheet. Cek koneksi, atau pastikan Apps Script-nya sudah di-deploy versi terbaru.",
+  "errorKirim": "Gagal nyambung ke Google Sheet. Cek koneksi, lalu coba lagi.",
 
   "judulLangkah": "Cara ganti kode kupon",
   "langkah": [

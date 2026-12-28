@@ -429,7 +429,7 @@
   };
 
   // --- halaman /afiliasi/: SATU form yang tampil (daftar, atau sudah punya akun), ganti lewat tombol di atasnya ---
-  // Data disimpan/dicek di Google Sheet (tab Afiliasi) lewat Apps Script. Hasil cek cuma nama, status, dan UID;
+  // Data disimpan/dicek di Google Sheet (tab Afiliasi) lewat /api/situs. Hasil cek cuma nama, status, dan UID;
   // link-nya dirangkai di sini dari link beli di situs.json, dengan aturan yang sama dengan penggantian link di atas.
   var aff = document.querySelector('[data-afiliasi]');
   if (aff) {
@@ -472,7 +472,7 @@
     var kirimAff = function (isi) {
       return fetch(ad.endpoint, {
         method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // jangan application/json: ditolak Apps Script
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({ afiliasi: isi }),
       })
         .then(function (res) { return res.json(); })
@@ -609,8 +609,8 @@
   }
 
   // --- alat internal /buat-kupon/: bikin kode kupon acak & ganti kode yang aktif di popup ---
-  // Kode acaknya dibikin di browser. Kode aktif disimpan di Google Sheet (tab Kupon) lewat Apps
-  // Script, dan cuma bisa dicek/diganti pakai PIN yang disetel di Apps Script (bukan di website).
+  // Kode acaknya dibikin di browser. Kode aktif disimpan di Google Sheet (tab Kupon) lewat
+  // /api/situs, dan cuma bisa dicek/diganti pakai PIN yang disetel di environment variable Vercel (bukan di kode website).
   var pembuat = document.querySelector('[data-pembuat-kupon]');
   if (pembuat && window.crypto && crypto.getRandomValues) {
     var pd = pembuat.dataset;
@@ -643,7 +643,7 @@
       tandaiAktif();
     };
     var PESAN = { wrong_pin: pd.errorPin, busy: pd.errorSibuk, no_pin: pd.errorBelumSetel, invalid_code: pd.errorKode };
-    // kirim ke Apps Script; isi = {} buat ngecek, {kode} buat ganti. Hasilnya true kalau berhasil.
+    // kirim ke /api/situs; isi = {} buat ngecek, {kode} buat ganti. Hasilnya true kalau berhasil.
     var kirimAdmin = function (isi, tombol, status) {
       if (!pin.value) {
         status.textContent = pd.errorPinKosong;
@@ -657,7 +657,7 @@
       status.textContent = '';
       return fetch(pd.endpoint, {
         method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // jangan application/json: ditolak Apps Script
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({ kuponAdmin: isi }),
       })
         .then(function (res) { return res.json(); })
@@ -950,7 +950,7 @@
           if (!cek[1]) return ditolak('domain-mati'), tampilPesan(kc.errorDomain || kc.errorEmail, email);
           return fetch(kc.endpoint, {
             method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // jangan application/json: ditolak Apps Script
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             // kupon = kode yang dikasih ke pendaftar ini, buat kolom "Kode Kupon" di Sheet
             body: JSON.stringify({ newsletter: { name: n, email: m, source: (location.pathname + ' · ' + kc.sumber).slice(0, 100), kupon: kodeEl ? kodeEl.textContent.trim() : '', website: jebakan.value } }),
             signal: henti ? henti.signal : undefined,
@@ -1048,7 +1048,7 @@
       if (sv.endpoint) {
         fetch(sv.endpoint, {
           method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // jangan application/json: ditolak Apps Script
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({ survei: { alasan: alasan, teks: teks || '', sumber: sumber, momen: momenSv, halaman: location.pathname } }),
         }).catch(function () { /* nggak usah ganggu pengunjung */ });
       }
