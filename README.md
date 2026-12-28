@@ -231,6 +231,27 @@ Angka akun di `data/situs.json` → `statistik` (likes & jumlah video TikTok, vi
 - [ ] Isi `linkBeli` dan semua placeholder.
 - [ ] Minta klien membaca `/privasi/` dan `/syarat/`, terutama bagian **Pengembalian dana** (sekarang: pembelian final, kendala teknis dibantu). Ini draf yang ditulis dari cara situs bekerja, bukan nasihat hukum.
 
+## Fungsi server (`api/`): bot Telegram, formulir, notif order Lynk
+
+Pengganti Apps Script. Jalan di Vercel, datanya tetap di Google Sheet yang sama, semua rahasia ada di environment variable Vercel.
+
+| Alamat | Isinya | Pengamannya |
+|---|---|---|
+| `/api/situs` | newsletter & kupon, `/buat-kupon/`, survei, afiliasi | PIN (kupon), pemeriksaan isi, jebakan bot |
+| `/api/telegram` | perintah dan tombol bot, kiriman `telegram.py` / `sheet_script.py` dari PC | `TELEGRAM_WEBHOOK_SECRET` |
+| `/api/lynk` | order Lynk yang sudah dibayar → notif Telegram + tombol "Chat WA" | tanda tangan Lynk (`LYNK_MERCHANT_KEY`) |
+| `/api/pengingat` | pengingat video Drafted, tiap hari antara 19:00 dan 19:59 WIB (Vercel Cron) | `CRON_SECRET` |
+
+**Environment variable:** `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `TELEGRAM_WEBHOOK_SECRET`, `KUPON_PIN` (min. 8 karakter), `CRON_SECRET`, `SHEET_ID`, `GOOGLE_SERVICE_ACCOUNT_JSON`, `LYNK_MERCHANT_KEY` (muncul di Lynk setelah URL webhook disimpan). Setelah mengubah salah satunya, deploy ulang. Salinannya ada di `.env` folder ini (tidak ikut ke Git); yang dipakai situs tetap yang di Vercel.
+
+- Sheet harus di-share ke email service account sebagai **Editor**.
+- Sapaan di tombol "Chat WA" = baris ber-ID `order` di tab **Admin Template**.
+- Tab tersembunyi **Bot Data** dibuat otomatis: catatan video terkirim, order yang sudah dinotif, dan hitungan PIN salah. Jangan dihapus.
+- Kolom link di tab **Afiliasi** (L:N) sekarang rumus, jadi terisi sendiri begitu UID diisi.
+- Tes: `node alat/uji-api.js` (offline, tidak menyentuh data asli). Pasang: `alat/siapkan-env.js`, lalu `alat/pasang-bot.js`.
+
+**Status:** kodenya siap, situs masih memakai Apps Script sampai `endpointNewsletter` di `data/situs.json` diganti ke `/api/situs`.
+
 ## Deploy
 
 Build command: `node build.js`. Output/publish directory: root folder (`.` atau `/`).
@@ -247,7 +268,8 @@ Folder `data/`, `src/`, `alat/`, `build.js`, `brief-harinesia.md`, dan `README.m
 data/          konten (JSON), yang diedit sehari-hari
 src/           template HTML (teks.js, bagian.js, halaman/*.js)
 build.js       pembuat HTML
-alat/          skrip pembantu: potong klip video hero (Python) & perbarui daftar temp mail (Node)
+api/, server/  fungsi Vercel (bot Telegram, formulir, notif Lynk)
+alat/          skrip pembantu: potong klip video hero (Python), daftar temp mail, tes & pasang bot (Node)
 assets/        css, js, font Poppins, gambar WebP, klip video (assets/video/)
 index.html, panduan/index.html, 404.html   hasil build
 ```

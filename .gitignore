@@ -1,3 +1,7 @@
+# Rahasia: jangan pernah ikut ke GitHub atau ke situs
+.env
+.env.*
+
 .venv-alat/
 __pycache__/
 
