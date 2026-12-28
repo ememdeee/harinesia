@@ -250,7 +250,7 @@ Pengganti Apps Script. Jalan di Vercel, datanya tetap di Google Sheet yang sama,
 - Kolom link di tab **Afiliasi** (L:N) sekarang rumus, jadi terisi sendiri begitu UID diisi.
 - Tes: `node alat/uji-api.js` (offline, tidak menyentuh data asli). Pasang: `alat/siapkan-env.js`, lalu `alat/pasang-bot.js`.
 
-**Status:** kodenya siap, situs masih memakai Apps Script sampai `endpointNewsletter` di `data/situs.json` diganti ke `/api/situs`.
+**Status (28 Des 2026):** bot Telegram sudah jalan di Vercel. Notif Lynk menunggu webhook dan `LYNK_MERCHANT_KEY`. Formulir situs masih memakai Apps Script sampai `endpointNewsletter` di `data/situs.json` diganti ke `/api/situs`.
 
 ## Deploy
 

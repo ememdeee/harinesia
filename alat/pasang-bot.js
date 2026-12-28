@@ -25,13 +25,16 @@ const kirim = async (isi) => { const r = await fetch(SITUS, { method: 'POST', he
   const perintah = { sisa: 'Ringkasan status + topik berikutnya', drafted: 'Video Drafted yang belum diupload + kirim ulang', ide: 'Simpan ide konten ke sheet', ideku: '10 ide terbaru',
     kompetitor: 'Tambah / lihat kompetitor & referensi', template: 'Template pesan siap copy (DM / WA)' };
   console.log('setMyCommands: ' + (await tg('setMyCommands', { commands: Object.entries(perintah).map(([command, description]) => ({ command, description })) })).ok);
-  let ok = 0, gagal = 0;
+  // catatan video yang masih Drafted, langsung ke Sheet dalam sekali tulis (yang sudah ada tidak ditimpa)
+  for (const l of fs.readFileSync(path.join(__dirname, '..', '.env'), 'utf8').split(/\r?\n/)) { const i = l.indexOf('='); if (i > 0) process.env[l.slice(0, i)] = l.slice(i + 1); }
+  const S = require('../server/sheets'), [ada, kalender] = [await S.data(), await S.ambil('Short Form', 'A2:H400')], baru = []; let beda = 0;
   for (const f of fs.existsSync(VIDEO) ? fs.readdirSync(VIDEO) : []) {
     let d; try { d = JSON.parse(fs.readFileSync(path.join(VIDEO, f, 'telegram.json'), 'utf8')); } catch { continue; }
-    if (!d.row || !d.sent || !d.sent.message_id || d.status === 'Published') continue;
-    const h = await kirim({ register: { row: d.row, video_id: d.sent.message_id, reply_id: d.sent.reply_id, cover_id: d.sent.cover_id, caption: d.caption } });
-    h.teks === 'REGISTERED_' + d.row ? ok++ : gagal++;
-    await new Promise((s) => setTimeout(s, 1200));   // kuota tulis Sheets 60 per menit
+    const v = d.row && kalender[d.row - 2], kunci = 'vid:' + d.row;
+    if (!v || !d.sent || !d.sent.message_id || v[7] !== 'Drafted' || kunci in ada) continue;
+    if (String(v[5]).trim() !== String(d.title || '').trim()) { beda++; continue; }   // barisnya sudah bergeser: jangan salah pasang
+    baru.push([kunci, JSON.stringify({ v: d.sent.message_id, r: d.sent.reply_id || null, p: d.sent.cover_id || null, c: d.caption || '' })]);
   }
-  console.log('Catatan video lama disalin: ' + ok + (gagal ? ', gagal: ' + gagal : ''));
+  if (baru.length) await S.tulis('Bot Data', 'A' + (Object.keys(ada).length + 2), baru, true);
+  console.log('Catatan video Drafted disalin: ' + baru.length + (beda ? ', dilewati karena judul beda: ' + beda : ''));
 })().catch((e) => { console.log('Gagal: ' + e.message); process.exitCode = 1; });
