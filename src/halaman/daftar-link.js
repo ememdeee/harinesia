@@ -1,5 +1,5 @@
-// Template alat/daftar-link.html: daftar link pendek dari data/link.json, khusus pemilik.
-// Dibuka langsung dari PC (klik dua kali), jadi CSS dan JS-nya ditulis di sini dan nggak ada statistik.
+// Template /daftar-link/: daftar link pendek dari data/link.json, buat pemilik. Alamatnya nggak ditautkan dari mana pun.
+// CSS dan JS-nya ditulis di sini supaya filenya juga bisa dibuka langsung dari PC. Nggak ada statistik.
 const { esc } = require("../teks");
 const { UTM, alamat } = require("../../server/link");
 

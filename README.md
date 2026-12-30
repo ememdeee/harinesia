@@ -169,7 +169,7 @@ Halaman internal buat ganti kode kupon tanpa build atau push:
 
 **Aturan: semua link yang disebar (bio, story, chat, iklan, promo, kolaborasi) didaftarkan dulu di `data/link.json`.** Jangan menulis UTM manual di tempat lain.
 
-Daftarnya dilihat di `alat/daftar-link.html`: klik dua kali filenya di PC. Halaman itu dibuat ulang tiap `node build.js`, dan di situs nggak bisa dibuka (`/alat/` ditutup).
+Daftarnya dilihat di `harinesia.id/daftar-link/` dan dibuat ulang tiap `node build.js`. Halaman itu nggak ditautkan dari mana pun dan nggak diindex Google, tapi siapa pun yang tahu alamatnya bisa membuka.
 
 **Tambah link:**
 
@@ -194,7 +194,7 @@ Daftarnya dilihat di `alat/daftar-link.html`: klik dua kali filenya di PC. Halam
 - **Meta Ads** pakai "Salin link panjang": isinya sama, tapi langsung ke halaman tanpa redirect.
 - Parameter lain yang dibawa pengunjung (`fbclid`, `uid` afiliasi) ikut diteruskan. UTM dari daftar selalu menang atas `utm_source=ig` yang ditempel Instagram sendiri.
 - Cara kerja: `vercel.json` (`rewrites`) mengirim alamat satu kata yang bukan halaman ke `api/link.js`, yang menjawab redirect 302. Tes: `node alat/uji-link.js`.
-- Repo GitHub ini publik, jadi isi `data/link.json` bisa dibaca orang. Jangan tulis hal rahasia di sana.
+- Repo GitHub ini publik, jadi isi `data/link.json` dan alamat halaman daftarnya bisa dibaca orang. Jangan tulis hal rahasia di sana.
 
 ### Statistik pengunjung (Umami + GA4) & survei "kenapa belum beli"
 
