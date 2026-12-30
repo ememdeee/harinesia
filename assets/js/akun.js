@@ -42,8 +42,8 @@
     $$("input", form).forEach((i) => i.removeAttribute("aria-invalid"));
     nama.forEach((n, i) => { const x = form.elements[n]; x.setAttribute("aria-invalid", "true"); if (!i) x.focus(); });
   }
-  // ?ke=update di /masuk/ dan /buat-password/: sesudah masuk langsung ke cara update skill. Hanya alamat di daftar ini yang dikenal.
-  const TUJUAN = { update: "/dashboard/bantuan/#update-skill" }, ke = new URLSearchParams(location.search).get("ke");
+  // ?ke=... di /masuk/ dan /buat-password/: sesudah masuk langsung ke cara update skill, atau ke daftar link (admin). Hanya alamat di daftar ini yang dikenal.
+  const TUJUAN = { update: "/dashboard/bantuan/#update-skill", link: "/daftar-link/" }, ke = new URLSearchParams(location.search).get("ke");
   const tujuan = Object.hasOwn(TUJUAN, ke || "") ? TUJUAN[ke] : "/dashboard/";
   const masukLagi = (sebab) => {
     const q = new URLSearchParams(); if (sebab) q.set("sesi", sebab);

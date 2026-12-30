@@ -4,6 +4,7 @@ const { batas, situs } = require('./umum');
 const { data, simpanData, bersihkanData } = require('./sheets');
 const sandi = require('./sandi'), pembeli = require('./pembeli'), email = require('./email'), berkas = require('./berkas');
 const { kirim: telegram } = require('./telegram-api');
+const { untukAdmin } = require('./link'), { link: daftarLink } = require('../data/link.json');
 
 const MENIT = 60000, MAKS_SALAH = 10, JEDA = 15 * MENIT, MAKS_LINK = 3, MAKS_LINK_HARI = 50;
 const atur = { jedaLupa: 2000 };   // /lupa/ selalu menjawab selama ini, supaya lamanya tidak membocorkan siapa yang pembeli
@@ -52,6 +53,13 @@ const AKSI = {
   },
   async keluar() { return beres({}, sandi.cookieKeluar()); },
   async cek(b, req) { const p = await siapa(req); return p && !p.blokir ? beres() : gagal('masuk-lagi'); },
+
+  // Daftar link pendek (/daftar-link/), khusus admin
+  async link(b, req) {
+    const p = await siapa(req);
+    if (!p || p.blokir) return gagal(p ? 'blokir' : 'masuk-lagi');
+    return p.role === 'admin' ? beres({ link: untukAdmin(daftarLink) }) : gagal('bukan-admin');
+  },
 
   async lupa(b, req, ip) {
     const e = rapi(b.email);

@@ -103,7 +103,7 @@
       ]
     },
     {
-      "source": "/(masuk|lupa|buat-password|dashboard|profil)(.*)",
+      "source": "/(masuk|lupa|buat-password|dashboard|profil|daftar-link)(.*)",
       "headers": [
         {
           "key": "Content-Security-Policy",

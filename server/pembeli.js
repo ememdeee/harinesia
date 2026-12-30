@@ -5,6 +5,8 @@ const { waktu } = require('./umum');
 
 const TAB = 'Order Lynk', UMUR = 60000;
 const [REF, TANGGAL, NAMA, EMAIL, PRODUK, STATUS, HASH, AKSES] = [0, 1, 2, 3, 5, 9, 15, 18];
+// Role admin: boleh membuka /daftar-link/. Ditulis di kode, bukan di sheet, supaya mengubah sheet tidak bisa menambah admin.
+const ADMIN = new Set(['hello@harinesia.id']);
 const rapi = (v) => String(v || '').trim().toLowerCase();
 const berhak = (produk) => String(produk || '').split(' + ').some((p) => rapi(p) === 'beli panduan harinesia' || /^panduan harinesia motion\b/.test(rapi(p)));
 
@@ -25,7 +27,7 @@ async function cari(email, segar) {
   const x = milik.find((y) => rapi(y.r[STATUS]) === 'success' && berhak(y.r[PRODUK]));
   if (!x) return null;
   return { no: x.no, ref: String(x.r[REF] || ''), email: e, nama: String(x.r[NAMA] || '').trim(), produk: 'Harinesia Motion', tanggal: String(x.r[TANGGAL] || ''),
-    hash: String(x.r[HASH] || ''), blokir: milik.some((y) => rapi(y.r[AKSES]) === 'blokir') };
+    role: ADMIN.has(e) ? 'admin' : 'pembeli', hash: String(x.r[HASH] || ''), blokir: milik.some((y) => rapi(y.r[AKSES]) === 'blokir') };
 }
 // Menulis hanya kalau barisnya masih milik orang yang sama dan password-nya belum berubah sejak dibaca, lalu dibaca ulang.
 async function simpanHash(p, hash) {

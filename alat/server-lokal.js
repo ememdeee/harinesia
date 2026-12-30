@@ -72,12 +72,12 @@ const srv = http.createServer(async (req, res) => {
     const b = cariBerkas(jalur.slice(14)), nama = new URLSearchParams(tanya || '').get('unduh');
     return b ? kirim(req, res, b, 200, nama ? { 'Content-Disposition': `attachment; filename="${nama.replace(/[^\w.-]/g, '')}"` } : {}) : teks(404, 'File tidak ada.');
   }
-  // Langsung masuk. Cuma ada di file ini (tidak ikut jalan di Vercel) dan cuma di mode contoh, yang datanya palsu.
+  // Langsung masuk (?admin = sebagai admin). Cuma ada di file ini (tidak ikut jalan di Vercel) dan cuma di mode contoh, yang datanya palsu.
   if (CONTOH && /^\/masuk-contoh\/?$/.test(jalur)) {
-    const pembeli = require('../server/pembeli'), sandi = require('../server/sandi'), email = 'rina@contoh.com';
+    const pembeli = require('../server/pembeli'), sandi = require('../server/sandi'), admin = tanya === 'admin', email = admin ? 'hello@harinesia.id' : 'rina@contoh.com';
     let p = await pembeli.cari(email, true);
     if (!p.hash) { await pembeli.simpanHash(p, await sandi.buatHash(require('crypto').randomBytes(24).toString('base64url'), email)); p = await pembeli.cari(email, true); }
-    res.writeHead(302, { Location: '/dashboard/', 'Set-Cookie': sandi.cookieMasuk(email, p.hash), 'Cache-Control': 'no-store' });
+    res.writeHead(302, { Location: admin ? '/daftar-link/' : '/dashboard/', 'Set-Cookie': sandi.cookieMasuk(email, p.hash), 'Cache-Control': 'no-store' });
     return res.end();
   }
   if (CONTOH && jalur.startsWith('/email-uji/')) {   // email terakhir yang "dikirim"

@@ -73,6 +73,16 @@ const MENIT = 60000, maju = (m) => { geser += m * MENIT; };
   const t24 = /\?t=(\S+)/.exec(d.d.isi.promptUpdate)[1]; assert.match((await unduh('t=' + t24)).ke, /skill\/a%20b\.zip/); assert.match((await unduh('t=' + t24 + '&f=ebook')).ke, /zip/, 'link prompt hanya untuk zip');
   assert.equal((await api('cek', {}, { cookie: '__Host-hm=' + t24 })).s, 401, 'link prompt tidak bisa dipakai login');
 
+  // daftar link: cuma untuk admin yang sudah login, dan tidak pernah ada di file yang publik
+  const ADMIN = 'hello@harinesia.id', barisAdmin = Array(20).fill(''); Object.assign(barisAdmin, { 0: 'akun-pemilik', 3: ' Hello@Harinesia.id', 5: 'Panduan Harinesia Motion', 9: 'SUCCESS', 15: await sandi.buatHash(A, ADMIN) }); T.tab['Order Lynk'].push(barisAdmin);
+  const daftar = require('../data/link.json').link;
+  for (const c of ['', '__Host-hm=ngawur', '__Host-hm=' + t24]) { const r = await api('link', {}, { cookie: c }); assert.equal(r.s, 401); assert.deepEqual(r.d, { ok: false, error: 'masuk-lagi' }); }
+  assert.deepEqual((await api('link', { role: 'admin', email: ADMIN }, { cookie: m.cookie })).d, { ok: false, error: 'bukan-admin' });
+  const adm = await api('masuk', { email: ADMIN, sandi: A }), dl = await api('link', {}, { cookie: adm.cookie }); assert.ok(adm.d.ok); assert.equal(dl.d.link.length, daftar.length);
+  assert.equal(dl.d.link.find((l) => l.kode === 'ig').panjang, 'https://www.harinesia.id/panduan/?utm_source=instagram&utm_medium=bio');
+  barisAdmin[18] = 'Blokir'; maju(1.1); assert.equal((await api('link', {}, { cookie: adm.cookie })).d.error, 'blokir'); T.tab['Order Lynk'].pop();
+  for (const f of ['daftar-link/index.html', 'assets/js/daftar-link.js', 'assets/css/daftar-link.css']) { const s = require('fs').readFileSync(require('path').join(__dirname, '..', f), 'utf8'); for (const l of daftar) assert.ok(!s.includes(l.pasang) && !s.includes('harinesia.id/' + l.kode), 'daftar link bocor di ' + f); }
+
   // ganti password: sesi dan link lama mati
   await api('lupa', { email: RINA }); const link2 = tandaEmail();
   assert.equal((await api('ganti', { lama: B, sandi: C }, { cookie: m.cookie })).d.error, 'salah'); assert.equal((await api('ganti', { lama: A, sandi: C })).s, 401);

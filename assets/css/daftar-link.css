@@ -1,0 +1,42 @@
+/* /daftar-link/ (khusus admin) */
+@font-face { font-family: Poppins; font-weight: 400; font-display: swap; src: url(../fonts/poppins-400.woff2) format("woff2"); }
+@font-face { font-family: Poppins; font-weight: 600; font-display: swap; src: url(../fonts/poppins-600.woff2) format("woff2"); }
+@font-face { font-family: Poppins; font-weight: 800; font-display: swap; src: url(../fonts/poppins-800.woff2) format("woff2"); }
+:root { --ink: #0f1a30; --ink-soft: #4a5672; --bg: #eef3f8; --paper: #fff; --garis: #d3dce8; --accent: #cf3c4b; --accent-hover: #b8323f; }
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body { font: 400 1rem/1.55 Poppins, system-ui, sans-serif; color: var(--ink); background: var(--bg); padding: 40px 16px 64px; }
+main { max-width: 1000px; margin: 0 auto; }
+a { color: var(--accent); font-weight: 600; }
+.status { max-width: 52ch; }
+.status a, .status button { display: inline-block; margin-top: 14px; }
+.atas { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; justify-content: space-between; }
+h1 { font-size: 1.9rem; font-weight: 800; line-height: 1.15; letter-spacing: -.015em; }
+.intro { margin-top: 8px; color: var(--ink-soft); max-width: 62ch; }
+h2 { font-size: 1.1rem; font-weight: 800; margin: 36px 0 10px; }
+ul { list-style: none; padding: 0; background: var(--paper); border: 2.5px solid var(--ink); border-radius: 16px; overflow: hidden; }
+.link { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 190px; gap: 12px 28px; align-items: center; padding: 18px 20px; }
+.link + .link { border-top: 1.5px solid var(--garis); }
+h3 { font-size: 1.3rem; font-weight: 800; line-height: 1.3; overflow-wrap: anywhere; }
+.dom { font-weight: 400; color: var(--ink-soft); }
+.apa p { font-size: .92rem; color: var(--ink-soft); }
+.apa b { font-weight: 600; color: var(--ink); }
+dl { font-size: .86rem; }
+dl div { display: flex; gap: 10px; }
+dt { width: 78px; flex: none; color: var(--ink-soft); }
+dd { font-weight: 600; overflow-wrap: anywhere; }
+.aksi { display: grid; gap: 8px; }
+button { font: 600 .9rem/1.2 Poppins, system-ui, sans-serif; min-height: 42px; padding: 8px 12px; border-radius: 10px; cursor: pointer; border: 2px solid var(--ink); }
+.utama { background: var(--accent); color: #fff; }
+.utama:hover { background: var(--accent-hover); }
+.kedua { background: var(--paper); color: var(--ink); }
+.kedua:hover { background: var(--bg); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.catatan { max-width: 68ch; }
+.catatan p + p { margin-top: 10px; }
+.catatan b { font-weight: 600; }
+@media (max-width: 760px) {
+  body { padding-top: 24px; }
+  .link { grid-template-columns: minmax(0, 1fr); }
+  .aksi { grid-template-columns: 1fr 1fr; }
+}

@@ -37,4 +37,6 @@ function periksa(daftar, adaDiSitus) {
   }
   return salah;
 }
-module.exports = { UTM, cari, alamat, periksa };
+// Isi halaman /daftar-link/. Link panjang langsung ke www, jadi tanpa redirect sama sekali.
+const untukAdmin = (daftar) => daftar.map((l) => ({ ...l, pendek: 'https://harinesia.id/' + l.kode, panjang: new URL(alamat(l), 'https://www.harinesia.id').toString() }));
+module.exports = { UTM, cari, alamat, periksa, untukAdmin };

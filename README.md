@@ -169,7 +169,7 @@ Halaman internal buat ganti kode kupon tanpa build atau push:
 
 **Aturan: semua link yang disebar (bio, story, chat, iklan, promo, kolaborasi) didaftarkan dulu di `data/link.json`.** Jangan menulis UTM manual di tempat lain.
 
-Daftarnya dilihat di `harinesia.id/daftar-link/` dan dibuat ulang tiap `node build.js`. Halaman itu nggak ditautkan dari mana pun dan nggak diindex Google, tapi siapa pun yang tahu alamatnya bisa membuka.
+Daftarnya dilihat di `harinesia.id/daftar-link/`, wajib login sebagai **admin**. Loginnya sama dengan halaman pembeli (`/masuk/`), dan role admin ditentukan di `server/pembeli.js` → `ADMIN` (sekarang cuma `hello@harinesia.id`). HTML-nya cuma kerangka; daftarnya dikirim `/api/akun` sesudah role-nya dicek di server, jadi jangan pernah menulis isi daftar di HTML atau JS. Coba di PC: `node alat/server-lokal.js contoh`, lalu buka `/masuk-contoh/?admin`.
 
 **Tambah link:**
 
@@ -193,8 +193,8 @@ Daftarnya dilihat di `harinesia.id/daftar-link/` dan dibuat ulang tiap `node bui
 - **Satu tempat, satu link.** Promo yang dipasang di story dan di TikTok butuh dua kode (mis. `ramadan-ig`, `ramadan-tt`), supaya kelihatan mana yang jalan.
 - **Meta Ads** pakai "Salin link panjang": isinya sama, tapi langsung ke halaman tanpa redirect.
 - Parameter lain yang dibawa pengunjung (`fbclid`, `uid` afiliasi) ikut diteruskan. UTM dari daftar selalu menang atas `utm_source=ig` yang ditempel Instagram sendiri.
-- Cara kerja: `vercel.json` (`rewrites`) mengirim alamat satu kata yang bukan halaman ke `api/link.js`, yang menjawab redirect 302. Tes: `node alat/uji-link.js`.
-- Repo GitHub ini publik, jadi isi `data/link.json` dan alamat halaman daftarnya bisa dibaca orang. Jangan tulis hal rahasia di sana.
+- Cara kerja: `vercel.json` (`rewrites`) mengirim alamat satu kata yang bukan halaman ke `api/link.js`, yang menjawab redirect 302. Tes: `node alat/uji-link.js` (link) dan `node alat/uji-akun.js` (kunci admin).
+- Repo GitHub ini publik, jadi isi `data/link.json` tetap bisa dibaca orang di sana, walau halamannya sudah dikunci login. Jangan tulis hal rahasia.
 
 ### Statistik pengunjung (Umami + GA4) & survei "kenapa belum beli"
 

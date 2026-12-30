@@ -22,8 +22,8 @@ const HALAMAN = [
   { nama: 'afiliasi', data: 'afiliasi.json', keluar: 'afiliasi/index.html', base: '../', beranda: '../', jalur: 'afiliasi/' },
   // alat internal buat bikin kode kupon (nggak ditautkan & nggak diindex Google)
   { nama: 'buat-kupon', data: 'buat-kupon.json', keluar: 'buat-kupon/index.html', base: '../', beranda: '../', jalur: 'buat-kupon/', noindex: true },
-  // daftar link pendek, buat pemilik (nggak ditautkan & nggak diindex Google)
-  { nama: 'daftar-link', data: 'link.json', keluar: 'daftar-link/index.html', base: '../', beranda: '../', jalur: 'daftar-link/', noindex: true },
+  // daftar link pendek, khusus admin. HTML-nya cuma kerangka; daftarnya diambil dari /api/akun sesudah login
+  { nama: 'daftar-link', data: null, keluar: 'daftar-link/index.html', base: '../', beranda: '../', jalur: 'daftar-link/', noindex: true },
   // halaman pembeli (login). HTML-nya cuma kerangka; isi paket diambil dari /api/akun sesudah login
   { nama: 'masuk', template: 'akun', data: 'akun.json', keluar: 'masuk/index.html', base: '/', beranda: '/', jalur: 'masuk/', noindex: true },
   { nama: 'lupa', template: 'akun', data: 'akun.json', keluar: 'lupa/index.html', base: '/', beranda: '/', jalur: 'lupa/', noindex: true },
