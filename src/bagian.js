@@ -244,7 +244,7 @@ function header(ctx, menu, tombolKanan, labelMenu) {
 ${menu.map((m) => `      <a href="${esc(m.href)}">${html(m.label, ctx)}</a>`).join("\n")}
     </nav>
     ${daftarSosial(ctx)}
-    ${tombolKanan}
+${["beranda", "panduan"].includes(ctx.halaman) ? '    <a class="header-masuk" href="/masuk/">Masuk</a>\n' : ""}    ${tombolKanan}
   </div>
 </header>`;
 }

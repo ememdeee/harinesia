@@ -1,0 +1,86 @@
+{
+  "_cara_edit": "Teks halaman pembeli: /masuk/, /lupa/, /buat-password/, /dashboard/ (Beranda), /dashboard/panduan/, /dashboard/baca/ (langkah 0), /dashboard/video/, /dashboard/beres/, /dashboard/unduhan/, /dashboard/bantuan/, /profil/. Setelah edit, jalankan: node build.js. Isi paketnya (video, kalimat siap salin, kalau macet) TIDAK di sini karena file ini publik; isinya di laporan/isi-paket/isi.json.",
+  "waNomor": "0851 5533 4644",
+  "waLink": "https://wa.me/6285155334644",
+  "masuk": { "judulTab": "Masuk", "kata": "Halo lagi!", "judul": "Masuk ke Harinesia Motion", "tombol": "Masuk", "lupa": "Lupa atau belum punya password?" },
+  "lupa": {
+    "judulTab": "Bikin password", "kata": "Tenang aja.", "judul": "Bikin password lewat email",
+    "sub": "Buat yang lupa, atau yang belum pernah bikin password. Kami kirim link-nya ke email kamu.",
+    "tombol": "Kirim link", "balik": "Balik ke halaman masuk",
+    "kataTerkirim": "Cek email, yuk!", "judulTerkirim": "Cek email kamu",
+    "spam": "Belum masuk? Cek folder **Spam** atau **Promosi**. Pastikan juga emailnya sama dengan waktu kamu beli."
+  },
+  "buat": {
+    "judulTab": "Bikin password", "kata": "Tinggal ini!", "judul": "Bikin password kamu", "sub": "Habis ini kamu langsung masuk, nggak perlu login lagi.", "tombol": "Simpan dan masuk",
+    "kataHabis": "Yah, lewat.", "judulHabis": "Link ini udah nggak berlaku", "subHabis": "Mungkin udah lewat waktunya, atau udah pernah kamu pakai. Minta yang baru aja, cepat kok."
+  },
+  "blokir": { "kata": "Hmm.", "judul": "Akun ini lagi ditutup", "sub": "Kalau menurutmu ini keliru, chat kami. Sebutkan email yang kamu pakai waktu beli." },
+  "gagal": { "judul": "Isinya belum kebuka", "sub": "Cek internetmu, terus coba lagi. Akunmu aman, kamu nggak perlu login ulang." },
+  "langkahNol": { "judul": "Baca dulu", "durasi": "2 menit baca", "hasil": "Yang bakal kamu butuhin, dan aturan mainnya. Singkat kok." },
+  "dashboard": {
+    "judulTab": "Beranda", "sub": "Selamat datang di Harinesia. Semua yang kamu beli ada di sini.", "punya": "Punya kamu",
+    "produk": { "jenis": "Panduan", "nama": "Harinesia Motion", "sub": "Bikin video animasi sendiri bareng Claude, dari nol sampai siap upload." },
+    "kabar": "Kabar baru", "judulKabar": "Skill Harinesia Motion versi", "tautKabar": "Lihat cara update",
+    "unduhan": "Unduhan", "subUnduhan": "Skill, ebook, dan bonus", "bantuan": "Bantuan", "subBantuan": "Jawaban kalau macet, atau chat WhatsApp"
+  },
+  "panduan": {
+    "judulTab": "Panduan", "judul": "Panduan Harinesia Motion", "sub": "Ikuti dari atas ke bawah, kerjain di laptop sambil nonton.",
+    "beres": "Semua langkah beres!", "subBeres": "Sekarang tinggal bikin video. Langkahnya masih bisa kamu buka lagi kapan aja.", "tombolBeres": "Bikin videomu"
+  },
+  "baca": {
+    "judulTab": "Baca dulu", "judul": "Baca dulu, 2 menit aja", "sub": "Sekarang cukup cek laptopmu. Dua akunnya nggak usah disiapin dulu, nanti dipandu di videonya.",
+    "butuh": "1. Yang bakal kamu butuhin",
+    "laptop": ["Laptop dan internet", "Windows, atau Mac chip Apple (M1 ke atas). Mac Intel belum bisa."],
+    "nanti": [
+      ["Dijelaskan di langkah 1", "Akun Claude berbayar", "Paket Pro atau lebih tinggi. Nggak usah beli dulu, caranya ada di video 1."],
+      ["Dijelaskan di langkah 3", "Akun Google", "Plus sedikit saldo Google AI Studio buat bikin suara. Nggak usah isi dulu, caranya ada di video 3."]
+    ],
+    "biaya": "Biaya Claude dan Google **nggak termasuk** harga paket. Kamu bayar langsung ke mereka, dan harganya bisa berubah.",
+    "aturan": "2. Aturan mainnya", "judulBoleh": "Boleh", "judulLarang": "Nggak boleh",
+    "boleh": ["Bikin video sebanyak yang kamu mau.", "Upload ke akunmu. Videonya milikmu."],
+    "larang": ["Jual ulang atau bagiin isi paket: video, ebook, skill, bonus.", "Ngaku ini buatanmu, atau dijadiin kelas."],
+    "lisensi": "Baca lisensi lengkap",
+    "kaget": "3. Biar nggak kaget",
+    "tahu": [
+      "Tampilan Claude dan Google bisa berubah. Kalau beda dari video, ikuti tujuan langkahnya.",
+      "Suara AI bisa sedikit beda tiap kali dibuat.",
+      "Cek lagi faktanya sebelum upload. Isi video tanggung jawabmu.",
+      "Panduan ini bantu kamu bikin videonya, bukan jaminan viral.",
+      "Macet? Chat WhatsApp dan kirim tangkapan layarnya. **Jangan pernah kirim API Key.**"
+    ],
+    "kaki": "Nggak perlu diinget semua. Halaman ini bisa dibuka lagi kapan aja.", "lanjut": "Paham, lanjut ke video 1"
+  },
+  "video": { "judulTab": "Video", "dipakai": "Yang dipakai di video ini", "macet": "Kalau macet di sini" },
+  "beres": {
+    "judulTab": "Selesai", "judul": "Beres! Sekarang giliran kamu.", "sub": "Semuanya udah terpasang. Ini cara bikin video pertamamu.",
+    "bikin": "Bikin video pertama", "subBikin": "Buka Claude, tempel kalimat ini, ganti topiknya, terus kirim.",
+    "ide": "Belum punya ide?", "subIde": "Buka Bank Ide dan Template Naskah", "macet": "Ada yang macet?", "subMacet": "Cari jawabannya di Bantuan"
+  },
+  "unduhan": {
+    "judulTab": "Unduhan", "judul": "Unduhan", "sub": "Semua file dari yang kamu beli.", "produk": "Harinesia Motion",
+    "skill": "Skill Harinesia Motion", "subSkill": "Buat yang baru mau pasang. Unduhnya di laptop, dan jangan diekstrak.",
+    "laptop": "Skill dipasang di laptop. Buka **harinesia.id/masuk** di laptop buat ngunduhnya.",
+    "update": "**Udah pernah pasang?** Tempel prompt ini di sesi baru Claude, nanti Claude yang update. Link di dalamnya khusus kamu dan berlaku 24 jam."
+  },
+  "bantuan": {
+    "judulTab": "Bantuan", "judul": "Bantuan", "sub": "Cari yang mirip dengan layarmu. Kalau nggak ketemu, chat kami.",
+    "macet": "Kalau macet", "kalimat": "Kalimat siap salin", "subKalimat": "Salin, tempel di chat Claude, kirim.",
+    "masih": "Masih macet?", "subMasih": "Kirim tangkapan layarnya. Jangan kirim API Key."
+  },
+  "profil": { "judulTab": "Profil", "judul": "Profil", "akun": "Data akun", "gantiEmail": "Mau ganti email?", "alasanEmail": "soalnya email ini bukti pembelianmu.", "sandi": "Ganti password", "catatan": "Perangkat lain otomatis keluar." },
+  "pesan": {
+    "salah": "Email atau password-nya nggak cocok.",
+    "kunci": "Terlalu sering salah. Coba lagi {menit} menit lagi, atau bikin password baru.",
+    "sibuk": "Kebanyakan mencoba. Tunggu 1 menit, terus coba lagi.",
+    "email": "Emailnya kayaknya salah ketik. Cek lagi, ya.",
+    "kosong": "Isi dulu semua kolomnya, ya.",
+    "beda": "Dua password-nya belum sama.",
+    "lamaSalah": "Password sekarang nggak cocok.",
+    "sesiHabis": "Kamu perlu masuk lagi.",
+    "putus": "Nggak nyambung. Cek internetmu, terus coba lagi.",
+    "tersimpan": "Password baru udah disimpan.",
+    "keluar": "Kamu udah keluar.",
+    "tidakTersalin": "Belum bisa disalin otomatis. Tekan lama teksnya buat nyalin.",
+    "videoGagal": "Videonya belum kebuka. Cek internetmu, terus muat ulang halaman ini."
+  }
+}

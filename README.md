@@ -206,8 +206,9 @@ Output `node build.js` menampilkan jumlah placeholder yang tersisa per halaman. 
 
 ```bash
 node build.js --watch
-python -m http.server 8765      # atau Live Server di VS Code
-# buka http://localhost:8765/panduan/
+node alat/server-lokal.js       # http://localhost:8080, cuma bisa dibuka dari PC ini dan menolak .env
+node alat/server-lokal.js contoh  # halaman pembeli jalan penuh dengan data palsu; emailnya tampil di /email-uji/
+# buka http://localhost:8080/panduan/
 ```
 
 ## Warna, animasi, dan performa
@@ -239,7 +240,7 @@ Pengganti Apps Script. Jalan di Vercel, datanya tetap di Google Sheet yang sama,
 |---|---|---|
 | `/api/situs` | newsletter & kupon, `/buat-kupon/`, survei, afiliasi | PIN (kupon), pemeriksaan isi, jebakan bot |
 | `/api/telegram` | perintah dan tombol bot, kiriman `telegram.py` / `sheet_script.py` dari PC | `TELEGRAM_WEBHOOK_SECRET` |
-| `/api/lynk` | order Lynk yang sudah dibayar → notif Telegram + tombol "Chat WA" | tanda tangan Lynk (`LYNK_MERCHANT_KEY`) |
+| `/api/lynk` | order Lynk yang sudah dibayar → tab `Order Lynk`, email welcome (`EMAIL_WELCOME`: mati, uji, nyala), notif Telegram + tombol "Chat WA" | tanda tangan Lynk (`LYNK_MERCHANT_KEY`) |
 | `/api/pengingat` | pengingat video Drafted, tiap hari antara 19:00 dan 19:59 WIB (Vercel Cron) | `CRON_SECRET` |
 
 **Environment variable:** `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `TELEGRAM_WEBHOOK_SECRET`, `KUPON_PIN` (min. 8 karakter), `CRON_SECRET`, `SHEET_ID`, `GOOGLE_SERVICE_ACCOUNT_JSON`, `LYNK_MERCHANT_KEY` (muncul di Lynk setelah URL webhook disimpan). Setelah mengubah salah satunya, deploy ulang. Salinannya ada di `.env` folder ini (tidak ikut ke Git); yang dipakai situs tetap yang di Vercel.
@@ -248,7 +249,9 @@ Pengganti Apps Script. Jalan di Vercel, datanya tetap di Google Sheet yang sama,
 - Sapaan di tombol "Chat WA" = baris ber-ID `order` di tab **Admin Template**.
 - Tab tersembunyi **Bot Data** dibuat otomatis: catatan video terkirim, order yang sudah dinotif, dan hitungan PIN salah. Jangan dihapus.
 - Kolom link di tab **Afiliasi** (L:N) sekarang rumus, jadi terisi sendiri begitu UID diisi.
-- Tes: `node alat/uji-api.js` (offline, tidak menyentuh data asli). Pasang: `alat/siapkan-env.js`, lalu `alat/pasang-bot.js`.
+- Tes: `node alat/uji-api.js`, `node alat/uji-akun.js`, `node alat/uji-order.js`, `node alat/uji-unggah.js`, dan `node alat/uji-sandi.js` (offline, tidak menyentuh data asli). Pasang: `alat/siapkan-env.js`, lalu `alat/pasang-bot.js`.
+
+**Satu bot dengan mesin produksi (29 Des 2026):** situs dan mesin (`D:\Work-or-ticket\kantor-agent`) memakai `@harinesia_agents_bot`. Bot itu **tidak boleh punya webhook**: mesin yang membaca pesannya, lalu meneruskan perintah dan tombol situs ke `/api/telegram`. Jadi `/ide`, `/sisa`, `/template`, dan tombol Published baru dijawab saat PC menyala (Telegram menahannya maksimal 24 jam); notif Lynk, pengingat, dan formulir tetap 24 jam. Berlaku sesudah `node alat/pasang-bot.js satu`; kembali ke dua bot: `pisah`.
 
 **Status (28 Des 2026):** bot Telegram dan semua formulir situs jalan di Vercel. Notif Lynk aktif begitu `LYNK_MERCHANT_KEY` terisi. Apps Script lama tinggal dimatikan setelah semuanya terbukti jalan.
 

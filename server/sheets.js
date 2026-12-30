@@ -58,4 +58,19 @@ async function simpanData(kunci, nilai) {
   else await tambah(DATA, [kunci, String(nilai)], true);
 }
 
-module.exports = { ambil, tulis, tambah, data, simpanData, aturToken };
+// Mengosongkan catatan yang sudah tidak dipakai. Barisnya tidak dihapus, supaya nomor baris catatan lain tidak bergeser.
+async function bersihkanData(sudahLewat) {
+  const r = await semuaData(); let n = 0;
+  for (let i = 0; i < r.length; i++) if (r[i][0] && sudahLewat(r[i][0], r[i][1] || '')) { await tulis(DATA, 'A' + (i + 2) + ':B' + (i + 2), [['', '']], true); n++; }
+  return n;
+}
+
+// Pilihan dropdown satu sel disalin ke sel lain di kolom yang sama. Nilainya tidak ikut.
+async function salinPilihan(tab, kolom, dari, ke) {
+  const s = ((await panggil('GET', '?fields=sheets.properties(sheetId,title)')).sheets || []).find((x) => x.properties.title === tab);
+  if (!s) throw new Error('Tab tidak ketemu: ' + tab);
+  const sel = (no) => ({ sheetId: s.properties.sheetId, startRowIndex: no - 1, endRowIndex: no, startColumnIndex: kolom, endColumnIndex: kolom + 1 });
+  await panggil('POST', ':batchUpdate', { requests: [{ copyPaste: { source: sel(dari), destination: sel(ke), pasteType: 'PASTE_DATA_VALIDATION' } }] });
+}
+
+module.exports = { salinPilihan, ambil, tulis, tambah, data, simpanData, bersihkanData, aturToken };

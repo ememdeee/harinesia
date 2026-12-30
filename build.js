@@ -1,4 +1,4 @@
-// Bikin index.html, panduan/index.html, dan 404.html dari data/*.json.
+// Bikin semua halaman (index.html, panduan/, masuk/, dashboard/, dst.) dari data/*.json.
 //   node build.js           build sekali
 //   node build.js --watch   build ulang otomatis tiap file di data/ atau src/ disimpan
 // Nggak butuh npm install; cukup Node.js 18 ke atas.
@@ -22,6 +22,18 @@ const HALAMAN = [
   { nama: 'afiliasi', data: 'afiliasi.json', keluar: 'afiliasi/index.html', base: '../', beranda: '../', jalur: 'afiliasi/' },
   // alat internal buat bikin kode kupon (nggak ditautkan & nggak diindex Google)
   { nama: 'buat-kupon', data: 'buat-kupon.json', keluar: 'buat-kupon/index.html', base: '../', beranda: '../', jalur: 'buat-kupon/', noindex: true },
+  // halaman pembeli (login). HTML-nya cuma kerangka; isi paket diambil dari /api/akun sesudah login
+  { nama: 'masuk', template: 'akun', data: 'akun.json', keluar: 'masuk/index.html', base: '/', beranda: '/', jalur: 'masuk/', noindex: true },
+  { nama: 'lupa', template: 'akun', data: 'akun.json', keluar: 'lupa/index.html', base: '/', beranda: '/', jalur: 'lupa/', noindex: true },
+  { nama: 'buat-password', template: 'akun', data: 'akun.json', keluar: 'buat-password/index.html', base: '/', beranda: '/', jalur: 'buat-password/', noindex: true },
+  { nama: 'dashboard', template: 'akun', data: 'akun.json', keluar: 'dashboard/index.html', base: '/', beranda: '/', jalur: 'dashboard/', noindex: true },
+  { nama: 'panduan', template: 'akun', data: 'akun.json', keluar: 'dashboard/panduan/index.html', base: '/', beranda: '/', jalur: 'dashboard/panduan/', noindex: true },
+  { nama: 'baca', template: 'akun', data: 'akun.json', keluar: 'dashboard/baca/index.html', base: '/', beranda: '/', jalur: 'dashboard/baca/', noindex: true },
+  { nama: 'video', template: 'akun', data: 'akun.json', keluar: 'dashboard/video/index.html', base: '/', beranda: '/', jalur: 'dashboard/video/', noindex: true },
+  { nama: 'beres', template: 'akun', data: 'akun.json', keluar: 'dashboard/beres/index.html', base: '/', beranda: '/', jalur: 'dashboard/beres/', noindex: true },
+  { nama: 'unduhan', template: 'akun', data: 'akun.json', keluar: 'dashboard/unduhan/index.html', base: '/', beranda: '/', jalur: 'dashboard/unduhan/', noindex: true },
+  { nama: 'bantuan', template: 'akun', data: 'akun.json', keluar: 'dashboard/bantuan/index.html', base: '/', beranda: '/', jalur: 'dashboard/bantuan/', noindex: true },
+  { nama: 'profil', template: 'akun', data: 'akun.json', keluar: 'profil/index.html', base: '/', beranda: '/', jalur: 'profil/', noindex: true },
 ];
 
 function bacaJson(file) {

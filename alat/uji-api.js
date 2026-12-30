@@ -7,6 +7,7 @@ Object.assign(process.env, { SHEET_ID: ASLI || 'tes', TELEGRAM_BOT_TOKEN: 'T', T
 const kepala = { 'Newsletter': 5, 'Kupon': 3, 'Survei': 6, 'Afiliasi': 16, 'Ide Konten': 4, 'Kompetitor & Referensi': 6 }, tab = {};
 for (const [k, n] of Object.entries(kepala)) tab[k] = [Array.from({ length: n }, (_, i) => 'H' + (i + 1))];
 tab['Admin Template'] = [['ID', 'Judul', 'Kanal', 'Isi', 'Status'], ['order', 'Order', 'WA', 'Halo Kak! 🙏\n\nMakasih ✅', 'Aktif'], ['afiliasi-baru', 'Baru', 'WA', 'Halo {nama} 😊', 'Aktif'], ['afiliasi-aktif', 'Aktif', 'WA', 'Link: {link_web}', 'Aktif']];
+tab['Order Lynk'] = [['Ref', 'Tanggal', 'Nama', 'Email', 'WA', 'Produk', 'Harga', 'Total', 'Voucher', 'Status Lynk', 'Status follow-up']];
 tab['Short Form'] = [['No', 'Hari', 'Tgl', 'Hari', 'Kategori', 'Judul', 'Desk', 'Status', 'Script'], ['1', '', '', '', 'Tubuh', 'Kenapa <gatal>', '', 'Drafted'], ['2', '', '', '', 'Alam', 'Pelangi', '', 'Not yet']];
 
 const tele = []; let teleGagal = 0, idPesan = 100;

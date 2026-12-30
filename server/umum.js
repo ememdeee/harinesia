@@ -46,4 +46,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 // Teks dari pengunjung: satu baris, dipotong, dan tidak bisa berubah jadi rumus di Sheet.
 const aman = (v, max) => String(v || '').replace(/\s+/g, ' ').trim().slice(0, max).replace(/^([=+\-@])/, "'$1");
 
-module.exports = { env, sama, bacaJson, jawab, waktu, batas, esc, aman };
+// Alamat situs di email dan link. SITUS_LOKAL cuma berlaku di PC sendiri (alat/server-lokal.js).
+const situs = () => (!process.env.VERCEL && process.env.SITUS_LOKAL) || 'https://www.harinesia.id';
+
+module.exports = { env, situs, sama, bacaJson, jawab, waktu, batas, esc, aman };

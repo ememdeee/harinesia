@@ -3,9 +3,21 @@
   "configurations": [
     {
       "name": "harinesia",
-      "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "8080"],
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "alat/server-lokal.js"
+      ],
       "port": 8080
+    },
+    {
+      "name": "halaman-pembeli-contoh",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "alat/server-lokal.js",
+        "contoh",
+        "8081"
+      ],
+      "port": 8081
     }
   ]
 }
