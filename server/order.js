@@ -3,7 +3,7 @@
 const { ambil, tulis, data, salinPilihan } = require('./sheets');
 const { waktu, aman } = require('./umum');
 const { berhak } = require('./pembeli');
-const sandi = require('./sandi'), email = require('./email');
+const sandi = require('./sandi'), email = require('./email'), berkas = require('./berkas');
 
 const TAB = 'Order Lynk', SUKSES = '🆕 Perlu minta review', TINDAK = '🆕 Perlu follow-up', JADI = '✅ Jadi beli', REF_CONTOH = '13f8d23beeb2aacbbc01c94060cc88d7';
 const atur = { tunggu: 700 };   // dipendekkan di tes
@@ -64,7 +64,8 @@ async function welcome(o, jenis) {
   if (!berhak(o.produk) || o.blokir || !o.email || (o.welcome && rapi(o.welcome) !== 'gagal')) return 'tidak-perlu';
   const e = rapi(o.email);
   try {
-    await email.kirim(o.hash ? 'punyaAkun' : jenis || 'welcome', { nama: o.nama, email: e, link: o.hash ? '' : sandi.buatLink('welcome', e, ''), ke: m === 'uji' ? tujuanUji() : e }, 'welcome-' + m + '-' + o.ref);
+    const skill = jenis === 'lama' && !o.hash ? await berkas.bacaIsi() : {};   // nomor dan isi versi terbaru untuk email pembeli lama
+    await email.kirim(o.hash ? 'punyaAkun' : jenis || 'welcome', { versi: skill.versi, baru: skill.baru, nama: o.nama, email: e, link: o.hash ? '' : sandi.buatLink('welcome', e, ''), ke: m === 'uji' ? tujuanUji() : e }, 'welcome-' + m + '-' + o.ref);
   } catch (x) {
     console.error('Email welcome: ' + x.message);
     if (m === 'nyala') await tandai(o, 'Gagal');

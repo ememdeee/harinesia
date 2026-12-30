@@ -64,14 +64,18 @@ const tab = T.tab['Order Lynk'], PRODUK = 'Panduan Harinesia Motion: Skill + 5 V
 
   // pembeli lama: bawaan hanya melihat; tiap orang sekali; yang diblokir, gagal bayar, dan produk lain tidak ikut
   diam = true; n = T.email.length; await jalan([]); assert.equal(T.email.length, n);
+  const berkas = require('../server/berkas'), bacaAsli = berkas.bacaIsi; berkas.bacaIsi = async () => { throw new Error('R2 mati'); };
+  await jalan(['--uji']); assert.equal(T.email.length, n, 'nomor versi tidak terbaca: tidak ada email setengah jadi'); berkas.bacaIsi = async () => ({ versi: '9.8.7', baru: 'gerakan <lebih> halus.' });
   await jalan(['--uji']); assert.deepEqual(surat().to, ['uji@contoh.com']); n = T.email.length;
+  assert(surat().subject.includes('versi 9.8.7')); assert(surat().text.includes('/buat-password/?ke=update#') && surat().text.includes('1. Buka email ini di laptop')); assert(surat().html.includes('email-update.jpg') && surat().html.includes('gerakan &lt;lebih&gt; halus') && surat().html.includes('/dashboard/bantuan/#update-skill" style'));
+  for (const j of ['welcome', 'punyaAkun', 'lupa', 'diganti']) { const s = require('../server/email').susun(j, { nama: 'Rina', email: 'r@contoh.com', link: 'https://x/#t' }); assert(s.html.includes('/assets/img/email-umum.jpg'), 'banner di ' + j); assert(!/undefined|\*\*/.test(s.html + s.text), j); }
   await assert.rejects(jalan(['--kirim', '500'])); await assert.rejects(jalan(['--kirim'])); assert.equal(T.email.length, n);
   await assert.rejects(jalan(['--ke', 'lain@contoh.com'])); await assert.rejects(jalan(['--ke'])); assert.equal(T.email.length, n);
   tab.push(['akun-pemilik', '', 'Harinesia', 'pemilik@contoh.com', '', 'Panduan Harinesia Motion (akun pemilik)', '0', '0', '', 'SUCCESS']);
   await jalan(['--ke', 'Pemilik@contoh.com']); assert.deepEqual(surat().to, ['pemilik@contoh.com']); assert(surat().text.includes('/buat-password/#')); assert.match(cari('akun-pemilik')[0][19], /^2/);
   await assert.rejects(jalan(['--ke', 'pemilik@contoh.com'])); n = T.email.length;
   await jalan(['--kirim', '1']); assert.equal(T.email.length, n + 1); await jalan(['--kirim', '50']); const ke = T.email.slice(n).map((e) => e.to[0]); assert.equal(new Set(ke).size, ke.length);
-  assert(ke.includes('rina@contoh.com') && ke.includes('budi@contoh.com') && !ke.includes('tutup@contoh.com') && !ke.includes('lain@contoh.com')); assert(T.email[n].subject.includes('dashboard'));
+  assert(ke.includes('rina@contoh.com') && ke.includes('budi@contoh.com') && !ke.includes('tutup@contoh.com') && !ke.includes('lain@contoh.com')); assert(T.email[n].subject.includes('udah ada')); berkas.bacaIsi = bacaAsli;
   n = T.email.length; await jalan(['--kirim', '50']); assert.equal(T.email.length, n, 'dijalankan dua kali tidak mengirim dua kali'); diam = false;
   // alat/cek-resend.js: .env hanya berubah di baris yang diminta, dan DNS dinilai dengan benar
   const R = require('./cek-resend'); assert.equal(R.isi('A=1\nEMAIL_UJI=x\nB=$2', 'EMAIL_UJI', '$&y'), 'A=1\nEMAIL_UJI=$&y\nB=$2'); assert.equal(R.isi('A=1\n\n', 'C', '3'), 'A=1\nC=3\n'); assert.equal(R.baca('A=1\r\nB=2\r\n', 'A'), '1');

@@ -33,6 +33,13 @@ const ik = (n, k = "") => `<svg class="ik${k ? " " + k : ""}" aria-hidden="true"
 // maskot yang sama, tapi mulutnya cemberut
 const sedih = (kelas) => B.maskot(kelas).replace(/<ellipse cx="76" cy="97"[^>]*\/><ellipse cx="76" cy="102"[^>]*\/>/, '<path d="M66 102q10-9 20 0" fill="none" stroke="#0f1a30" stroke-width="5" stroke-linecap="round"/>');
 
+// Gambar kecil di tiap langkah update skill
+const GAMBAR_UPDATE = [
+  '<rect x="46" y="16" width="74" height="78" rx="10" fill="#fff"/><path d="M60 36h46M60 50h46M60 64h28"/><rect x="82" y="58" width="66" height="34" rx="11" fill="#ffc93c"/><path d="M96 75l7 7 14-15"/>',
+  '<rect x="26" y="14" width="128" height="82" rx="11" fill="#fff"/><path d="M26 32h128"/><path d="M37 23h.1M47 23h.1M57 23h.1"/><rect x="66" y="42" width="78" height="22" rx="9" fill="#ffc93c"/><path d="M77 53h42"/><rect x="36" y="74" width="108" height="13" rx="6" fill="#e8eef5"/>',
+  '<rect x="26" y="14" width="128" height="82" rx="11" fill="#fff"/><path d="M26 32h128"/><path d="M37 23h.1M47 23h.1M57 23h.1"/><circle cx="90" cy="64" r="22" fill="#bfeccd"/><path d="M79 65l8 8 15-17"/>',
+].map((x) => `<svg class="update-gambar" viewBox="0 0 180 108" aria-hidden="true"><g fill="none" stroke="#0f1a30" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round">${x}</g></svg>`);
+
 module.exports = function akun(ctx) {
   const d = ctx.data, h = (s) => html(s, ctx), hal = ctx.halaman, t = d[hal === "buat-password" ? "buat" : hal];
   const wa = (isi, kelas = "akun-bantu") => `<a class="${kelas}" href="${esc(d.waLink)}" target="_blank" rel="noopener">${ik("wa")}${isi}</a>`;
@@ -79,6 +86,18 @@ ${isi}
   const luar = (isi) => `<main id="isi-halaman" class="akun-luar">
     ${isi}
 </main>`;
+
+  const promptUpdate = (label, kelas = "") => `<button class="btn btn--block${kelas}" type="button" data-prompt>${ik("salin")}<span>${h(label)}</span></button>`;
+  const caraUpdate = (u) => `<section class="blok update" id="update-skill">
+      <div class="judul-bagian"><h2>${h(u.judul)}</h2><p class="redup"><b>${h(u.versi)}: <span data-versi></span>.</b> <span data-baru></span></p></div>
+      <p class="hp-saja akun-info">${ik("laptop")}<span>${h(u.laptop)}</span></p>
+      <ol class="update-langkah">${u.langkah.map(([j, s], i) => `<li class="kartu">${GAMBAR_UPDATE[i]}<h3><span class="nomor" aria-hidden="true">${i + 1}</span>${h(j)}</h3><p>${h(s)}</p>${i ? "" : promptUpdate(u.tombol, " btn--kuning")}</li>`).join("")}</ol>
+      <div class="lipat"><details><summary><span>${h(u.zip)}</span>${ik("turun")}</summary><div class="lipat-isi"><ol>${u.caraZip.map((x) => `<li>${h(x)}</li>`).join("")}</ol><a class="btn btn--kecil" href="/api/unduh?f=zip">${ik("unduh")}<span>Unduh zip · <span data-ukuran></span></span></a></div></details></div>
+      <div class="kartu"><h3>${h(u.judulLama)}</h3>
+        <div class="versi-dua"><div class="versi versi--lama"><b>${h(u.lama[0])}</b><span>${h(u.lama[1])}</span><em>${h(u.lama[2])}</em></div>${ik("kanan")}<div class="versi versi--baru"><b>${h(u.baru[0])}</b><span>${h(u.baru[1])} <span data-versi></span></span><em>${h(u.baru[2])}</em></div></div>
+        ${poin(u.catatan, "cek")}
+      </div>
+    </section>`;
 
   const HAL = {
     masuk: () => luar(`${pintu({ id: "form", kata: t.kata, judul: t.judul, isi: `<form data-form="masuk" novalidate>
@@ -127,7 +146,7 @@ ${isi}
       </article>
     </section>
     <div class="dua">
-      <section class="kartu kartu--kuning"><p class="tag tag--ink">${h(t.kabar)}</p><h2>${h(t.judulKabar)} <span data-versi></span></h2><p data-baru></p><a class="taut-panah" href="/dashboard/unduhan/">${h(t.tautKabar)}${ik("kanan")}</a></section>
+      <section class="kartu kartu--kuning"><p class="tag tag--ink">${h(t.kabar)}</p><h2>${h(t.judulKabar)} <span data-versi></span></h2><p data-baru></p><a class="taut-panah" href="/dashboard/bantuan/#update-skill">${h(t.tautKabar)}${ik("kanan")}</a></section>
       <div class="ubin-dua">${ubin("/dashboard/unduhan/", "unduh", t.unduhan, t.subUnduhan)}${ubin("/dashboard/bantuan/", "tanya", t.bantuan, t.subBantuan, "hijau")}</div>
     </div>`),
     panduan: () => dalam(`    <div class="kepala-langkah"><a class="balik" href="/dashboard/">${ik("kiri")}Beranda</a><h1>${h(t.judul)}</h1><p class="redup">${h(t.sub)}</p>${maju}</div>
@@ -173,16 +192,17 @@ ${isi}
           <p>${h(t.subSkill)}</p>
           <a class="btn btn--lg btn--block" href="/api/unduh?f=zip">${ik("unduh")}<span>Unduh zip · <span data-ukuran></span></span></a>
           <p class="hp-saja kecil dengan-ikon">${ik("laptop")}<span>${h(t.laptop)}</span></p>
-          <div class="putus"><p>${h(t.update)}</p><button class="btn btn--block" type="button" data-prompt>${ik("salin")}<span>Salin prompt update</span></button></div>
+          <div class="putus"><p>${h(t.update)}</p>${promptUpdate("Salin prompt update")}<a class="taut-panah" href="/dashboard/bantuan/#update-skill">${h(t.caraUpdate)}${ik("kanan")}</a></div>
         </div>
         <div class="kartu"><ul class="berkas" data-dokumen></ul></div>
       </div>
     </section>`),
-    bantuan: () => dalam(`    <div class="kepala-langkah"><h1>${h(t.judul)}</h1><p class="redup">${h(t.sub)}</p></div>
+    bantuan: () => dalam(`    <div class="kepala-langkah"><h1>${h(t.judul)}</h1><p class="redup">${h(t.sub)}</p><a class="taut-panah" href="#update-skill">${h(t.update.pintas)}${ik("turun")}</a></div>
     <div class="dua">
       <section class="blok">${kepala(t.macet)}<div data-macet></div></section>
       <section class="blok">${kepala(t.kalimat, t.subKalimat)}<ul class="salin" data-kalimat></ul></section>
     </div>
+    ${caraUpdate(t.update)}
     <section class="bantuan">${B.maskot("bantuan-muka")}<div><h2>${h(t.masih)}</h2><p>${h(t.subMasih)}</p></div>${wa(esc(d.waNomor), "btn btn--lg")}</section>`),
     profil: () => dalam(`    <h1>${h(t.judul)}</h1>
     <div class="dua">

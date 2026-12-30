@@ -7,15 +7,18 @@ const DARI = 'Harinesia <hello@harinesia.id>', WA = 'https://wa.me/6285155334644
 const depan = (nama) => String(nama || '').trim().split(/\s+/)[0].slice(0, 40);
 const sapa = (nama) => (depan(nama) ? 'Halo ' + depan(nama) : 'Halo');
 
-// { subjek, judul, isi: [paragraf], tombol: [teks, link], catatan: [paragraf] }. **teks** jadi tebal.
+// { subjek, judul, isi: [paragraf], kotak?: [judul, [langkah]], tombol: [teks, link], catatan: [paragraf], banner?: 'update' }. **teks** jadi tebal, [teks](alamat) jadi link.
+// Banner selalu ada: assets/img/email-umum.jpg atau email-update.jpg, dibuat alat/banner-email.py.
 const ISI = {
   welcome: (d) => ({ subjek: 'Makasih udah beli Harinesia Motion! Ini akses kamu', judul: sapa(d.nama) + ', makasih ya!',
     isi: ['Tinggal satu langkah: bikin password, terus semua isinya langsung kebuka.'], tombol: ['Buat password', d.link],
     catatan: ['Email login kamu: **' + d.email + '**', 'Di dalamnya ada 5 video panduan, skill, ebook, dan bonus. Pasang skill-nya nanti di laptop ya.', 'Tombolnya berlaku 7 hari. Kalau udah lewat, minta link baru di harinesia.id/lupa.'] }),
   // pembeli lama, dikirim sekali saat peluncuran (alat/kirim-pembeli-lama.js)
-  lama: (d) => ({ subjek: 'Harinesia Motion sekarang punya dashboard. Ini akses kamu', judul: sapa(d.nama) + ', ada yang baru!',
-    isi: ['Semua isi Harinesia Motion yang kamu beli sekarang ada di satu tempat: 5 video panduan, skill versi terbaru, ebook, dan bonus.', 'Tinggal bikin password, terus langsung kebuka.'], tombol: ['Buat password', d.link],
-    catatan: ['Email login kamu: **' + d.email + '**', 'Tombolnya berlaku 7 hari. Kalau udah lewat, minta link baru di harinesia.id/lupa.', 'Nggak ada biaya tambahan. Ini bagian dari paket yang udah kamu beli.'] }),
+  lama: (d) => ({ subjek: 'Harinesia Motion ' + (d.versi ? 'versi ' + d.versi : 'versi baru') + ' udah ada! Ini akses kamu', judul: sapa(d.nama) + ', skill kamu ada versi barunya!', banner: 'update',
+    isi: ['Harinesia Motion sekarang **versi ' + (d.versi || 'baru') + '**' + (d.baru ? ': ' + d.baru : '.'), 'Ambilnya di dashboard baru kamu. Video panduan, ebook, dan bonusnya juga ada di sana. Nggak ada biaya tambahan.'],
+    kotak: ['Cara update-nya, 3 langkah', ['Buka email ini di laptop, klik tombol di bawah, terus bikin password.', 'Salin **prompt update** yang muncul sesudahnya.', 'Tempel di Claude, di sesi baru, terus kirim. Claude yang unduh dan pasang.']],
+    tombol: ['Bikin password dan update', d.link.replace('/#', '/?ke=update#')],
+    catatan: ['Versi lamamu nggak dihapus, cuma nggak dipakai lagi. API Key dan suara pilihanmu tetap sama.', 'Udah punya password? [Lihat cara update bergambar](' + situs() + '/dashboard/bantuan/#update-skill).', 'Email login kamu: **' + d.email + '**', 'Tombolnya berlaku 7 hari. Kalau udah lewat, minta link baru di harinesia.id/lupa.'] }),
   punyaAkun: (d) => ({ subjek: 'Makasih udah beli Harinesia Motion lagi!', judul: sapa(d.nama) + ', makasih ya!',
     isi: ['Akun kamu udah ada, jadi tinggal masuk pakai password yang biasa.'], tombol: ['Masuk ke dashboard', situs() + '/masuk/'],
     catatan: ['Email login kamu: **' + d.email + '**', 'Lupa password? Minta link di harinesia.id/lupa.'] }),
@@ -25,20 +28,23 @@ const ISI = {
   diganti: (d) => ({ subjek: 'Password Harinesia Motion kamu udah diganti', judul: sapa(d.nama) + ', password kamu udah diganti',
     isi: ['Kalau ini memang kamu, nggak perlu ngapa-ngapain. Perangkat lain otomatis keluar.'], tombol: ['Bukan kamu? Chat WhatsApp', WA], catatan: [] }),
 };
-const tebal = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b style="color:#0f1a30">$1</b>');
+const BANNER = { umum: ['#ffc93c', 'Harinesia Motion: bikin video animasi sendiri'], update: ['#ffc2cd', 'Skill Harinesia Motion: versi baru udah ada!'] };
+const tebal = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b style="color:#0f1a30">$1</b>').replace(/\[(.+?)\]\((https?:[^\s)]+)\)/g, '<a href="$2" style="color:#a3303c;font-weight:600">$1</a>');
 function susun(jenis, d) {
-  const m = ISI[jenis](d), [label, link] = m.tombol, p = (s, x = '') => `<p style="margin:0 0 14px;${x}">${tebal(s)}</p>`;
+  const m = ISI[jenis](d), [label, link] = m.tombol, gambar = m.banner || 'umum', [latar, alt] = BANNER[gambar], p = (s, x = '') => `<p style="margin:0 0 14px;${x}">${tebal(s)}</p>`;
   const F = "font-family:Poppins,'Segoe UI',Arial,sans-serif;", salin = d.link ? `<p style="margin:14px 0 0;font-size:14px;color:#4a5672">Tombolnya nggak jalan? Salin link ini:<br><span style="word-break:break-all">${esc(link)}</span></p>` : '';
+  const kotak = m.kotak ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:4px 0 18px"><tr><td style="background:#fff3cc;border:2px solid #0f1a30;border-radius:14px;padding:16px 16px 6px"><p style="margin:0 0 10px;font-weight:800">${esc(m.kotak[0])}</p><table role="presentation" width="100%" cellpadding="0" cellspacing="0">${m.kotak[1].map((x, i) => `<tr><td width="40" valign="top" style="padding:0 0 12px"><div style="width:26px;height:26px;line-height:26px;text-align:center;font-size:14px;font-weight:800;background:#ffc93c;border:2px solid #0f1a30;border-radius:15px">${i + 1}</div></td><td valign="top" style="padding:2px 0 12px;font-size:15px">${tebal(x)}</td></tr>`).join('')}</table></td></tr></table>` : '';
   const html = `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${esc(m.subjek)}</title></head>
 <body style="margin:0;background:#eef3f8"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef3f8"><tr><td align="center" style="padding:28px 14px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;${F}color:#0f1a30;font-size:16px;line-height:1.6">
 <tr><td style="padding:0 4px 14px"><img src="${situs()}/apple-touch-icon.png" width="44" height="44" alt="" style="vertical-align:middle;border-radius:12px"> <span style="font-size:20px;font-weight:800;vertical-align:middle">harinesia</span></td></tr>
-<tr><td style="background:#ffffff;border:3px solid #0f1a30;border-radius:20px;padding:26px 22px">
-<h1 style="margin:0 0 12px;font-size:25px;line-height:1.2;font-weight:800">${esc(m.judul)}</h1>${m.isi.map((s) => p(s)).join('')}
+<tr><td bgcolor="${latar}" style="background:${latar};border:3px solid #0f1a30;border-bottom:0;border-radius:20px 20px 0 0;font-size:20px;font-weight:800;text-align:center;line-height:1.3"><img src="${situs()}/assets/img/email-${gambar}.jpg" width="514" alt="${esc(alt)}" style="display:block;width:100%;max-width:100%;height:auto;border:0;border-radius:17px 17px 0 0"></td></tr>
+<tr><td style="background:#ffffff;border:3px solid #0f1a30;border-radius:0 0 20px 20px;padding:24px 22px">
+<h1 style="margin:0 0 12px;font-size:25px;line-height:1.2;font-weight:800">${esc(m.judul)}</h1>${m.isi.map((s) => p(s)).join('')}${kotak}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:6px 0 18px"><tr><td align="center" bgcolor="#cf3c4b" style="border:3px solid #0f1a30;border-radius:14px"><a href="${esc(link)}" style="display:block;padding:15px 20px;color:#ffffff;font-weight:800;text-decoration:none">${esc(label)}</a></td></tr></table>
 ${m.catatan.map((s) => p(s, 'font-size:15px;color:#4a5672;')).join('')}${salin}</td></tr>
-<tr><td align="center" style="padding:20px 8px 0;font-size:14px;color:#4a5672">Macet? Balas email ini atau chat WhatsApp <a href="${WA}" style="color:#a3303c;white-space:nowrap">${WANO}</a>.</td></tr></table></td></tr></table></body></html>`;
-  const text = [m.judul + '.', ...m.isi, label + ':\n' + link, ...m.catatan, `Macet? Balas email ini atau chat WhatsApp ${WANO}: ${WA}`].join('\n\n').replace(/\*\*/g, '');
+<tr><td align="center" style="padding:20px 8px 0;font-size:14px;color:#4a5672">Macet? Balas email ini atau chat WhatsApp <a href="${WA}" style="color:#a3303c;white-space:nowrap">${WANO}</a>.<br>Kamu dapat email ini karena beli Harinesia Motion.</td></tr></table></td></tr></table></body></html>`;
+  const text = [/[.!?]$/.test(m.judul) ? m.judul : m.judul + '.', ...m.isi, ...(m.kotak ? [m.kotak[0] + ':\n' + m.kotak[1].map((x, i) => i + 1 + '. ' + x).join('\n')] : []), label + ':\n' + link, ...m.catatan, `Macet? Balas email ini atau chat WhatsApp ${WANO}: ${WA}`, 'Kamu dapat email ini karena beli Harinesia Motion.'].join('\n\n').replace(/\*\*/g, '').replace(/\[(.+?)\]\((https?:[^\s)]+)\)\.?/g, '$1: $2');
   return { subject: m.subjek, html, text };
 }
 // d.ke: alamat tujuan kalau bukan pembelinya sendiri (mode uji).

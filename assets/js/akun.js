@@ -42,7 +42,14 @@
     $$("input", form).forEach((i) => i.removeAttribute("aria-invalid"));
     nama.forEach((n, i) => { const x = form.elements[n]; x.setAttribute("aria-invalid", "true"); if (!i) x.focus(); });
   }
-  const masukLagi = (sebab) => { lupakan(); location.replace("/masuk/" + (sebab ? "?sesi=" + sebab : "")); };
+  // ?ke=update di /masuk/ dan /buat-password/: sesudah masuk langsung ke cara update skill. Hanya alamat di daftar ini yang dikenal.
+  const TUJUAN = { update: "/dashboard/bantuan/#update-skill" }, ke = new URLSearchParams(location.search).get("ke");
+  const tujuan = Object.hasOwn(TUJUAN, ke || "") ? TUJUAN[ke] : "/dashboard/";
+  const masukLagi = (sebab) => {
+    const q = new URLSearchParams(); if (sebab) q.set("sesi", sebab);
+    if (sebab !== "keluar" && location.pathname + location.hash === TUJUAN.update) q.set("ke", "update");
+    lupakan(); location.replace("/masuk/" + (q.size ? "?" + q : ""));
+  };
 
   // Isi paket diingat 30 menit di tab ini saja, supaya pindah langkah tidak menunggu lagi. Hilang saat tab ditutup, keluar, atau sesi habis.
   const INGAT = "hm-isi", UMUR = 30 * 60000;
@@ -76,7 +83,7 @@
     const sebab = new URLSearchParams(location.search).get("sesi"), form = pasangForm("masuk", async (f, form) => {
       if (!f.email.value.trim() || !f.sandi.value) { pesan(form, TEKS.kosong); return tandaiSalah(form, ...["email", "sandi"].filter((n) => !f[n].value.trim())); }
       const h = await api("masuk", { email: f.email.value, sandi: f.sandi.value });
-      if (h.ok) return location.assign("/dashboard/");
+      if (h.ok) return location.assign(tujuan);
       if (h.error === "blokir") return layar("blokir");
       $("[data-bikin]").hidden = h.error !== "kunci";
       pesan(form, kalimatSalah(h), h.error === "kunci" || h.error === "sibuk" ? "info" : "");
@@ -85,7 +92,7 @@
     if (sebab === "habis") pesan(form, TEKS.sesiHabis, "info");
     if (sebab === "keluar") pesan(form, TEKS.keluar, "ok");
     if (sebab) history.replaceState(null, "", "/masuk/");
-    else api("cek").then((h) => { if (h.ok) location.replace("/dashboard/"); });
+    else api("cek").then((h) => { if (h.ok) location.replace(tujuan); });
   }
 
   // ---------- /lupa/ ----------
@@ -123,7 +130,7 @@
     const form = pasangForm("buat", async (f, form) => {
       if (!cekBaru(f, form)) return;
       const h = await api("buat", { tanda, sandi: f.sandi.value });
-      if (h.ok) return location.replace("/dashboard/");
+      if (h.ok) return location.replace(tujuan);
       if (h.error === "link") return layar("habis");
       if (h.error === "blokir") return layar("blokir");
       pesan(form, kalimatSalah(h)); if (h.error === "sandi") tandaiSalah(form, "sandi");
@@ -175,12 +182,19 @@
     el("button", { class: "btn btn--kuning btn--kecil", type: "button", "aria-label": "Salin: " + t, onclick: (e) => salin(t, e.currentTarget) }, "Salin"));
   const tanpaDobel = (arr) => arr.filter((x, i) => arr.findIndex((y) => y[0] === x[0]) === i);   // masalah atau kalimat yang sama muncul sekali saja
 
+  // nomor versi, isi versi baru, ukuran zip, dan tombol salin prompt update, di halaman mana pun yang memakainya
+  function isiVersi(isi) {
+    $$("[data-versi]").forEach((x) => { x.textContent = isi.versi; }); $$("[data-ukuran]").forEach((x) => { x.textContent = isi.ukuranZip; });
+    $$("[data-baru]").forEach((x) => { x.textContent = isi.baru.charAt(0).toUpperCase() + isi.baru.slice(1); });
+    $$("[data-prompt]").forEach((x) => x.addEventListener("click", () => salin(isi.promptUpdate, $("span", x))));
+  }
+
   // ---------- /dashboard/ ----------
   function dashboard({ akun, isi }) {
     const nama = akun.nama.split(/\s+/)[0], n = isiMaju(isi.video);
     $("[data-sapa]").textContent = nama ? `Halo, ${nama}!` : "Halo!";
     $("[data-tombol]").textContent = !n ? "Buka panduan" : kini(isi.video) ? "Lanjutkan panduan" : "Buka lagi panduan";
-    $("[data-versi]").textContent = isi.versi; $("[data-baru]").textContent = isi.baru.charAt(0).toUpperCase() + isi.baru.slice(1);
+    isiVersi(isi);
   }
 
   // ---------- /dashboard/panduan/ ----------
@@ -238,12 +252,12 @@
   // ---------- /dashboard/beres/, /dashboard/unduhan/, /dashboard/bantuan/ ----------
   function beres({ isi }) { $("[data-kalimat]").replaceChildren(...isi.kalimat.map(barisSalin)); }
   function unduhan({ isi }) {
-    $("[data-versi]").textContent = isi.versi; $("[data-ukuran]").textContent = isi.ukuranZip;
-    $("[data-prompt]").addEventListener("click", (e) => salin(isi.promptUpdate, $("span", e.currentTarget)));
+    isiVersi(isi);
     $("[data-dokumen]").replaceChildren(...isi.dokumen.map((x) => el("li", null, ik("berkas"), el("span", { class: "teks-dua" }, el("b", null, x.judul), el("span", null, x.ket)),
       el("a", { class: "btn btn--kecil", href: "/api/unduh?f=" + encodeURIComponent(x.id), target: "_blank", rel: "noopener", "aria-label": "Buka " + x.judul }, "Buka"))));
   }
-  function bantuan({ isi: { video } }) {
+  function bantuan({ isi }) {
+    const { video } = isi; isiVersi(isi);
     $("[data-macet]").replaceChildren(lipat(tanpaDobel(video.flatMap((v) => v.macet))));
     $("[data-kalimat]").replaceChildren(...tanpaDobel(video.flatMap((v) => v.kalimat)).map(barisSalin));
   }
@@ -272,6 +286,8 @@
     const i = $("[data-inisial]"); i.textContent = (h.akun.nama || h.akun.email).slice(0, 1).toUpperCase();
     ({ dashboard, panduan, baca, video: nonton, beres, unduhan, bantuan, profil })[hal](h);
     layar("isi");
+    const t = location.hash.length > 1 && document.getElementById(location.hash.slice(1));   // isinya baru tampil sekarang, jadi lompatnya juga sekarang
+    if (t) t.scrollIntoView({ behavior: "instant" });
   }
   async function buka() {
     const lama = ingatan();

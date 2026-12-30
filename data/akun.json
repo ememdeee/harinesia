@@ -60,11 +60,34 @@
     "judulTab": "Unduhan", "judul": "Unduhan", "sub": "Semua file dari yang kamu beli.", "produk": "Harinesia Motion",
     "skill": "Skill Harinesia Motion", "subSkill": "Buat yang baru mau pasang. Unduhnya di laptop, dan jangan diekstrak.",
     "laptop": "Skill dipasang di laptop. Buka **harinesia.id/masuk** di laptop buat ngunduhnya.",
-    "update": "**Udah pernah pasang?** Tempel prompt ini di sesi baru Claude, nanti Claude yang update. Link di dalamnya khusus kamu dan berlaku 24 jam."
+    "update": "**Udah pernah pasang?** Tempel prompt ini di sesi baru Claude, nanti Claude yang update. Link di dalamnya khusus kamu dan berlaku 24 jam.",
+    "caraUpdate": "Lihat cara update bergambar"
   },
   "bantuan": {
     "judulTab": "Bantuan", "judul": "Bantuan", "sub": "Cari yang mirip dengan layarmu. Kalau nggak ketemu, chat kami.",
     "macet": "Kalau macet", "kalimat": "Kalimat siap salin", "subKalimat": "Salin, tempel di chat Claude, kirim.",
+    "update": {
+      "pintas": "Mau update skill? Lihat caranya",
+      "judul": "Cara update skill", "versi": "Versi terbaru",
+      "langkah": [
+        ["Salin prompt-nya", "Isinya permintaan ke Claude, lengkap dengan link khusus kamu. Berlaku 24 jam."],
+        ["Tempel di Claude", "Di laptop, buka tab **Code**, klik **New session**, tempel, terus kirim."],
+        ["Tunggu sampai selesai", "Claude unduh dan pasang sendiri, sekitar 5 menit. Habis itu klik **New session** lagi, baru bikin video."]
+      ],
+      "tombol": "Salin prompt update",
+      "laptop": "Lagi di HP? Buka **harinesia.id/masuk** di laptop, soalnya skill-nya dipasang di sana.",
+      "zip": "Lebih suka pakai file zip?",
+      "caraZip": ["Unduh zip-nya, jangan diekstrak.", "Buka sesi baru di Claude, seret zip-nya ke chat.", "Tulis **tolong update skill ini**, terus kirim."],
+      "judulLama": "Versi lamanya ke mana?",
+      "lama": ["harinesia-motion", "Versi lama", "Disimpan, nggak dipakai lagi"],
+      "baru": ["harinesia-motion-v2", "Versi baru", "Ini yang dipakai Claude"],
+      "catatan": [
+        "Itu contohnya. Angka di belakang nama nambah tiap update: v2, v3, dan seterusnya. Yang paling besar itu yang terbaru.",
+        "Paling gampang, tulis aja **bikin video tentang** topikmu. Claude otomatis pakai yang terbaru.",
+        "Biasa pakai garis miring? Pilih nama yang angkanya paling besar.",
+        "API Key, suara, dan pengaturanmu tetap sama. Nggak perlu setup ulang."
+      ]
+    },
     "masih": "Masih macet?", "subMasih": "Kirim tangkapan layarnya. Jangan kirim API Key."
   },
   "profil": { "judulTab": "Profil", "judul": "Profil", "akun": "Data akun", "gantiEmail": "Mau ganti email?", "alasanEmail": "soalnya email ini bukti pembelianmu.", "sandi": "Ganti password", "catatan": "Perangkat lain otomatis keluar." },
