@@ -58,20 +58,21 @@ async function catat(m, nomor) {
 const mode = () => { const m = rapi(process.env.EMAIL_WELCOME); return m === 'uji' || m === 'nyala' ? m : 'mati'; };
 const tujuanUji = () => rapi(process.env.EMAIL_UJI) || 'hello@harinesia.id';
 // o = { ref, no, nama, email, produk, hash, blokir, welcome }. Hasil: 'mati' | 'tidak-perlu' | 'terkirim' | 'uji' | 'gagal'
-async function welcome(o, jenis) {
+// jadwal = { jam: Date, teks: isi kolom T, putaran }: dikirim Resend di jam itu. o.idEmail diisi, dan yang gagal tidak ditandai supaya cek harian tidak mengirimnya duluan.
+async function welcome(o, jenis, jadwal) {
   const m = mode();
   if (m === 'mati') return 'mati';
   if (!berhak(o.produk) || o.blokir || !o.email || (o.welcome && rapi(o.welcome) !== 'gagal')) return 'tidak-perlu';
   const e = rapi(o.email);
   try {
     const skill = jenis === 'lama' && !o.hash ? await berkas.bacaIsi() : {};   // nomor dan isi versi terbaru untuk email pembeli lama
-    await email.kirim(o.hash ? 'punyaAkun' : jenis || 'welcome', { versi: skill.versi, baru: skill.baru, nama: o.nama, email: e, link: o.hash ? '' : sandi.buatLink('welcome', e, ''), ke: m === 'uji' ? tujuanUji() : e }, 'welcome-' + m + '-' + o.ref);
+    o.idEmail = await email.kirim(o.hash ? 'punyaAkun' : jenis || 'welcome', { versi: skill.versi, baru: skill.baru, nama: o.nama, email: e, link: o.hash ? '' : sandi.buatLink('welcome', e, '', jadwal && jadwal.jam.getTime()), jadwal: jadwal && jadwal.jam, ke: m === 'uji' ? tujuanUji() : e }, 'welcome-' + m + '-' + o.ref + (jadwal ? '-' + jadwal.jam.toISOString() + '-' + jadwal.putaran : ''));
   } catch (x) {
     console.error('Email welcome: ' + x.message);
-    if (m === 'nyala') await tandai(o, 'Gagal');
+    if (m === 'nyala' && !jadwal) await tandai(o, 'Gagal');
     return 'gagal';
   }
-  if (m === 'nyala') await tandai(o, waktu());
+  if (m === 'nyala') await tandai(o, jadwal ? jadwal.teks : waktu());
   return m === 'uji' ? 'uji' : 'terkirim';
 }
 async function tandai(o, isi) {   // kolom T, hanya kalau barisnya masih milik order ini
@@ -112,4 +113,4 @@ async function cekHarian() {
   }
   return laporan;
 }
-module.exports = { catat, catatGagal, welcome, cekHarian, semuaOrder, contoh, mode, atur, TAB };
+module.exports = { catat, catatGagal, welcome, tandai, cekHarian, semuaOrder, contoh, mode, atur, TAB };

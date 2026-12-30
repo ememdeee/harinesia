@@ -74,8 +74,18 @@ const tab = T.tab['Order Lynk'], PRODUK = 'Panduan Harinesia Motion: Skill + 5 V
   tab.push(['akun-pemilik', '', 'Harinesia', 'pemilik@contoh.com', '', 'Panduan Harinesia Motion (akun pemilik)', '0', '0', '', 'SUCCESS']);
   await jalan(['--ke', 'Pemilik@contoh.com']); assert.deepEqual(surat().to, ['pemilik@contoh.com']); assert(surat().text.includes('/buat-password/#')); assert.match(cari('akun-pemilik')[0][19], /^2/);
   await assert.rejects(jalan(['--ke', 'pemilik@contoh.com'])); n = T.email.length;
+  // terjadwal: Resend yang mengirim, link 7 hari dihitung dari jam kirim, gagal tidak ditandai, dan bisa dibatalkan lalu dijadwalkan lagi
+  const jamWib = (ms) => new Date(ms + 7 * 3600000).toISOString().slice(0, 16).replace('T', ' '), besok = jamWib(Date.now() + 86400000), kosong = () => tab.filter((r) => r[19] === besok).length;
+  for (const j of [undefined, 'besok', '2026-13-40 09:00', jamWib(Date.now() - 60000), jamWib(Date.now() + 40 * 86400000)]) await assert.rejects(jalan(['--kirim', '50', '--jam', j])); assert.equal(T.email.length, n);
+  setel.resend = 500; await jalan(['--kirim', '1', '--jam', besok]); assert.equal(kosong(), 0); assert(!T.email[n].to.some((e) => tab.some((r) => r[3] === e && r[19] === 'Gagal'))); setel.resend = 0; n = T.email.length;
+  await jalan(['--kirim', '50', '--jam', besok]); const jml = T.email.length - n; assert(jml >= 2); assert.equal(kosong(), jml);
+  for (const e of T.email.slice(n)) { assert.equal(jamWib(Date.parse(e.scheduled_at)), besok); const isi = JSON.parse(Buffer.from(/#welcome\.([\w-]+)\./.exec(e.text)[1], 'base64url')); assert.equal(isi.x * 1000, Date.parse(e.scheduled_at) + 7 * 86400000); }
+  const kunciAwal = T.kunci.slice(-jml); n = T.email.length; await jalan(['--kirim', '50', '--jam', besok]); assert.equal(T.email.length, n, 'tidak dijadwalkan dua kali');
+  setel.batal = 422; await jalan(['--batal']); assert.equal(kosong(), jml, 'yang gagal dibatalkan tetap tercatat'); setel.batal = 0; T.batal = [];
+  await jalan(['--batal']); assert.equal(T.batal.length, jml); assert.equal(kosong(), 0);
+  await jalan(['--kirim', '50', '--jam', besok]); assert.equal(T.email.length, n + jml); assert(!T.kunci.slice(-jml).some((k) => kunciAwal.includes(k)), 'kunci baru sesudah dibatalkan'); await jalan(['--batal']); n = T.email.length;
   await jalan(['--kirim', '1']); assert.equal(T.email.length, n + 1); await jalan(['--kirim', '50']); const ke = T.email.slice(n).map((e) => e.to[0]); assert.equal(new Set(ke).size, ke.length);
-  assert(ke.includes('rina@contoh.com') && ke.includes('budi@contoh.com') && !ke.includes('tutup@contoh.com') && !ke.includes('lain@contoh.com')); assert(T.email[n].subject.includes('udah ada')); berkas.bacaIsi = bacaAsli;
+  assert(ke.includes('rina@contoh.com') && ke.includes('budi@contoh.com') && !ke.includes('tutup@contoh.com') && !ke.includes('lain@contoh.com')); assert(T.email[n].subject.includes('udah ada')); assert(!('scheduled_at' in T.email[n])); berkas.bacaIsi = bacaAsli;
   n = T.email.length; await jalan(['--kirim', '50']); assert.equal(T.email.length, n, 'dijalankan dua kali tidak mengirim dua kali'); diam = false;
   // alat/cek-resend.js: .env hanya berubah di baris yang diminta, dan DNS dinilai dengan benar
   const R = require('./cek-resend'); assert.equal(R.isi('A=1\nEMAIL_UJI=x\nB=$2', 'EMAIL_UJI', '$&y'), 'A=1\nEMAIL_UJI=$&y\nB=$2'); assert.equal(R.isi('A=1\n\n', 'C', '3'), 'A=1\nC=3\n'); assert.equal(R.baca('A=1\r\nB=2\r\n', 'A'), '1');

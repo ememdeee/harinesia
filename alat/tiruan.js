@@ -30,7 +30,7 @@ function pasangTiruan({ catat = {} } = {}) {
     url = String(url);
     if (url.startsWith('https://sheets.googleapis.com/')) return sheet(url, o);
     if (url.startsWith('https://api.telegram.org/')) { t.tele.push(JSON.parse(o.body)); return hasil({ ok: true, result: { message_id: 1 } }); }
-    if (url.startsWith('https://api.resend.com/')) { t.email.push(JSON.parse(o.body)); t.kunci.push((o.headers || {})['Idempotency-Key']); return hasil({ id: 'x' }, catat.resend || 200); }
+    if (url.startsWith('https://api.resend.com/')) { if (url.endsWith('/cancel')) { (t.batal = t.batal || []).push(url.split('/').slice(-2)[0]); return hasil({}, catat.batal || 200); } t.email.push(JSON.parse(o.body)); t.kunci.push((o.headers || {})['Idempotency-Key']); return hasil({ id: 'x' + t.email.length }, catat.resend || 200); }
     return asli(url, o);
   };
   require('../server/sheets').aturToken(async () => 'tiruan');

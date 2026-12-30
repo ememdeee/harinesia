@@ -49,13 +49,19 @@ ${m.catatan.map((s) => p(s, 'font-size:15px;color:#4a5672;')).join('')}${salin}<
 }
 // d.ke: alamat tujuan kalau bukan pembelinya sendiri (mode uji).
 // kunciDobel: kiriman kedua dengan kunci yang sama tidak dikirim lagi oleh Resend (24 jam)
+// d.jadwal (Date): Resend menyimpan emailnya dan mengirim di jam itu (maksimal 30 hari). Hasilnya id email di Resend, dipakai kalau mau dibatalkan.
 async function kirim(jenis, d, kunciDobel) {
   const isi = susun(jenis, d), folder = process.env.VERCEL ? '' : String(process.env.EMAIL_LOKAL || '').trim();
   if (folder) { fs.mkdirSync(folder, { recursive: true }); fs.writeFileSync(path.join(folder, 'terakhir-' + jenis + '.html'), isi.html); return; }
   const r = await fetch('https://api.resend.com/emails', { method: 'POST', signal: AbortSignal.timeout(10000),
     headers: { Authorization: 'Bearer ' + env('RESEND_API_KEY'), 'Content-Type': 'application/json', ...(kunciDobel ? { 'Idempotency-Key': kunciDobel } : {}) },
-    body: JSON.stringify({ from: DARI, to: [d.ke || d.email], reply_to: 'hello@harinesia.id', ...isi }) });
+    body: JSON.stringify({ from: DARI, to: [d.ke || d.email], reply_to: 'hello@harinesia.id', ...isi, ...(d.jadwal ? { scheduled_at: d.jadwal.toISOString() } : {}) }) });
   if (r.status === 409 && kunciDobel) return;   // sudah pernah dikirim dengan kunci ini (link di dalamnya beda, jadi Resend menjawab 409)
   if (!r.ok) throw new Error('Resend menolak email ' + jenis + ' (' + r.status + ')');
+  return (await r.json().catch(() => ({}))).id;
 }
-module.exports = { kirim, susun };
+async function batal(id) {   // email yang masih terjadwal
+  const r = await fetch('https://api.resend.com/emails/' + encodeURIComponent(id) + '/cancel', { method: 'POST', signal: AbortSignal.timeout(10000), headers: { Authorization: 'Bearer ' + env('RESEND_API_KEY') } });
+  if (!r.ok) throw new Error(r.status === 401 ? 'kunci API ini cuma boleh mengirim, batalkan di resend.com/emails' : 'Resend tidak bisa membatalkan (' + r.status + ')');
+}
+module.exports = { kirim, batal, susun };
