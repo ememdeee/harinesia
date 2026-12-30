@@ -87,6 +87,9 @@ const srv = http.createServer(async (req, res) => {
   if (req.method !== 'GET' && req.method !== 'HEAD') return teks(405, 'Tidak didukung.');
   const f = cariFile(jalur);
   if (f && !jalur.endsWith('/') && path.basename(f) === 'index.html' && !/index\.html$/i.test(jalur)) { res.writeHead(302, { Location: jalur.replace(/^\/+/, '/') + '/' + (tanya ? '?' + tanya : '') }); return res.end(); }
+  // Link pendek (harinesia.id/<kode>), sama seperti "rewrites" di vercel.json. Tidak menyentuh Sheet, jadi selalu jalan.
+  const pendek = !f && /^\/([A-Za-z0-9-]+)\/?$/.exec(jalur);
+  if (pendek) { req.query = { ...Object.fromEntries(new URLSearchParams(tanya || '')), kode: pendek[1] }; return require('../api/link')(req, res); }
   const hilang = path.join(AKAR, '404.html');
   return f ? kirim(req, res, f) : fs.existsSync(hilang) ? kirim(req, res, hilang, 404) : teks(404, 'Tidak ada.');
 });

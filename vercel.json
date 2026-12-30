@@ -17,6 +17,21 @@
       "source": "/(server|alat)/(.*)",
       "destination": "/",
       "permanent": false
+    },
+    {
+      "source": "/(data/link.json|CLAUDE.md)",
+      "destination": "/",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/:kode([A-Za-z0-9-]+)",
+      "destination": "/api/link?kode=:kode"
+    },
+    {
+      "source": "/:kode([A-Za-z0-9-]+)/",
+      "destination": "/api/link?kode=:kode"
     }
   ],
   "headers": [

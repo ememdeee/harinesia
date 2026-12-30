@@ -165,6 +165,37 @@ Halaman internal buat ganti kode kupon tanpa build atau push:
 - Kode aktif juga bisa diganti langsung di Sheet: tambah baris di paling bawah tab **Kupon**. Riwayat kode yang pernah aktif tetap kelihatan di sana.
 - Halaman ini nggak ditautkan dari mana pun dan nggak diindex Google, tapi alamatnya tetap bisa dibuka siapa saja; yang ngelindungin cuma PIN-nya.
 
+### Link pendek (`harinesia.id/ig`, `/tt`, `/yt`, …)
+
+**Aturan: semua link yang disebar (bio, story, chat, iklan, promo, kolaborasi) didaftarkan dulu di `data/link.json`.** Jangan menulis UTM manual di tempat lain.
+
+Daftarnya dilihat di `alat/daftar-link.html`: klik dua kali filenya di PC. Halaman itu dibuat ulang tiap `node build.js`, dan di situs nggak bisa dibuka (`/alat/` ditutup).
+
+**Tambah link:**
+
+1. Tambah satu baris di `data/link.json`:
+
+   ```json
+   { "kode": "ramadan", "kelompok": "Promo", "nama": "Promo Ramadan", "pasang": "Story dan caption selama promo", "tujuan": "/panduan/", "source": "instagram", "medium": "story", "campaign": "ramadan-2027", "dibuat": "2027-02-10" }
+   ```
+
+2. `node build.js`. Build berhenti kalau kodenya bentrok dengan halaman lain, dobel, tujuannya nggak ada, atau UTM-nya sama persis dengan link lain.
+3. Commit dan push. Link aktif sesudah deploy selesai.
+
+| Isian | Aturan |
+|---|---|
+| `kode` | pendek, huruf kecil, gampang disebut. Yang sudah disebar jangan dihapus atau dipakai ulang; kalau promonya selesai, ganti `tujuan`-nya saja |
+| `source` | nama tempatnya, selalu sama: `instagram`, `tiktok`, `youtube`, `threads`, `facebook`, `whatsapp`, `meta` (iklan Meta). Jangan `ig` atau `fb` |
+| `medium` | jenis tempatnya: `bio`, `story`, `deskripsi`, `halaman`, `chat`, `dm`, `paid` (iklan) |
+| `campaign` | wajib buat iklan dan promo, mis. `ramadan-2027` |
+| `content`, `term` | opsional, buat membedakan versi |
+
+- **Satu tempat, satu link.** Promo yang dipasang di story dan di TikTok butuh dua kode (mis. `ramadan-ig`, `ramadan-tt`), supaya kelihatan mana yang jalan.
+- **Meta Ads** pakai "Salin link panjang": isinya sama, tapi langsung ke halaman tanpa redirect.
+- Parameter lain yang dibawa pengunjung (`fbclid`, `uid` afiliasi) ikut diteruskan. UTM dari daftar selalu menang atas `utm_source=ig` yang ditempel Instagram sendiri.
+- Cara kerja: `vercel.json` (`rewrites`) mengirim alamat satu kata yang bukan halaman ke `api/link.js`, yang menjawab redirect 302. Tes: `node alat/uji-link.js`.
+- Repo GitHub ini publik, jadi isi `data/link.json` bisa dibaca orang. Jangan tulis hal rahasia di sana.
+
 ### Statistik pengunjung (Umami + GA4) & survei "kenapa belum beli"
 
 Dua alat statistik, dua-duanya dapat event yang sama:
@@ -174,14 +205,7 @@ Dua alat statistik, dua-duanya dapat event yang sama:
 
 Statistik cuma jalan di `domainStatistik` (`harinesia.id`), jadi tes di komputer sendiri nggak ikut kehitung; di localhost tiap event ditampilin di Console (F12) sebagai `[statistik] …`. Halaman `/buat-kupon/` sengaja nggak dihitung. Buat ngetes GTM dari komputer sendiri, pakai **Preview** di GTM dengan alamat lokal (GTM nambahin `?gtm_debug=…`, dan mode itu kebawa ke halaman berikutnya).
 
-**Asal pengunjung.** Pasang link ber-penanda di tiap sosmed (boleh ke Home atau langsung ke Panduan):
-
-| Di mana | Link |
-|---|---|
-| Bio TikTok | `harinesia.id/panduan/?utm_source=tiktok&utm_medium=bio` |
-| Bio Instagram | `harinesia.id/panduan/?utm_source=instagram&utm_medium=bio` |
-| Story Instagram | `harinesia.id/panduan/?utm_source=instagram&utm_medium=story` |
-| Deskripsi YouTube | `harinesia.id/panduan/?utm_source=youtube&utm_medium=deskripsi` |
+**Asal pengunjung.** Pasang link pendek di tiap sosmed, mis. `harinesia.id/ig` (lihat **Link pendek**). UTM-nya ditambahkan otomatis.
 
 Asalnya dicatat sekali pas pertama masuk dan dibawa ke halaman berikutnya selama tab-nya kebuka (jadi yang masuk lewat Home terus beli di Panduan tetap kecatat). Tanpa `?utm_source`, asal ditebak dari browser bawaan TikTok/Instagram/Facebook, lalu dari situs asalnya; kalau nggak ketahuan, `langsung`.
 
@@ -241,6 +265,7 @@ Pengganti Apps Script. Jalan di Vercel, datanya tetap di Google Sheet yang sama,
 | `/api/situs` | newsletter & kupon, `/buat-kupon/`, survei, afiliasi | PIN (kupon), pemeriksaan isi, jebakan bot |
 | `/api/telegram` | perintah dan tombol bot, kiriman `telegram.py` / `sheet_script.py` dari PC | `TELEGRAM_WEBHOOK_SECRET` |
 | `/api/lynk` | order Lynk yang sudah dibayar → tab `Order Lynk`, email welcome (`EMAIL_WELCOME`: mati, uji, nyala), notif Telegram + tombol "Chat WA" | tanda tangan Lynk (`LYNK_MERCHANT_KEY`) |
+| `/api/link` | redirect link pendek dari `data/link.json` | tujuannya cuma dari daftar |
 | `/api/pengingat` | pengingat video Drafted, tiap hari antara 19:00 dan 19:59 WIB (Vercel Cron) | `CRON_SECRET` |
 
 **Environment variable:** `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `TELEGRAM_WEBHOOK_SECRET`, `KUPON_PIN` (min. 8 karakter), `CRON_SECRET`, `SHEET_ID`, `GOOGLE_SERVICE_ACCOUNT_JSON`, `LYNK_MERCHANT_KEY` (muncul di Lynk setelah URL webhook disimpan). Setelah mengubah salah satunya, deploy ulang. Salinannya ada di `.env` folder ini (tidak ikut ke Git); yang dipakai situs tetap yang di Vercel.
@@ -249,7 +274,7 @@ Pengganti Apps Script. Jalan di Vercel, datanya tetap di Google Sheet yang sama,
 - Sapaan di tombol "Chat WA" = baris ber-ID `order` di tab **Admin Template**.
 - Tab tersembunyi **Bot Data** dibuat otomatis: catatan video terkirim, order yang sudah dinotif, dan hitungan PIN salah. Jangan dihapus.
 - Kolom link di tab **Afiliasi** (L:N) sekarang rumus, jadi terisi sendiri begitu UID diisi.
-- Tes: `node alat/uji-api.js`, `node alat/uji-akun.js`, `node alat/uji-order.js`, `node alat/uji-unggah.js`, dan `node alat/uji-sandi.js` (offline, tidak menyentuh data asli). Pasang: `alat/siapkan-env.js`, lalu `alat/pasang-bot.js`.
+- Tes: `node alat/uji-api.js`, `node alat/uji-link.js`, `node alat/uji-akun.js`, `node alat/uji-order.js`, `node alat/uji-unggah.js`, dan `node alat/uji-sandi.js` (offline, tidak menyentuh data asli). Pasang: `alat/siapkan-env.js`, lalu `alat/pasang-bot.js`.
 
 **Satu bot dengan mesin produksi (29 Des 2026):** situs dan mesin (`D:\Work-or-ticket\kantor-agent`) memakai `@harinesia_agents_bot`. Bot itu **tidak boleh punya webhook**: mesin yang membaca pesannya, lalu meneruskan perintah dan tombol situs ke `/api/telegram`. Jadi `/ide`, `/sisa`, `/template`, dan tombol Published baru dijawab saat PC menyala (Telegram menahannya maksimal 24 jam); notif Lynk, pengingat, dan formulir tetap 24 jam. Berlaku sesudah `node alat/pasang-bot.js satu`; kembali ke dua bot: `pisah`.
 

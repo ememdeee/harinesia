@@ -22,6 +22,8 @@ const HALAMAN = [
   { nama: 'afiliasi', data: 'afiliasi.json', keluar: 'afiliasi/index.html', base: '../', beranda: '../', jalur: 'afiliasi/' },
   // alat internal buat bikin kode kupon (nggak ditautkan & nggak diindex Google)
   { nama: 'buat-kupon', data: 'buat-kupon.json', keluar: 'buat-kupon/index.html', base: '../', beranda: '../', jalur: 'buat-kupon/', noindex: true },
+  // daftar link pendek, khusus pemilik: dibuka dari PC (klik dua kali filenya). Di situs, /alat/ ditutup lewat vercel.json
+  { nama: 'daftar-link', data: 'link.json', keluar: 'alat/daftar-link.html', base: '../', beranda: '../', jalur: '', noindex: true },
   // halaman pembeli (login). HTML-nya cuma kerangka; isi paket diambil dari /api/akun sesudah login
   { nama: 'masuk', template: 'akun', data: 'akun.json', keluar: 'masuk/index.html', base: '/', beranda: '/', jalur: 'masuk/', noindex: true },
   { nama: 'lupa', template: 'akun', data: 'akun.json', keluar: 'lupa/index.html', base: '/', beranda: '/', jalur: 'lupa/', noindex: true },
@@ -70,6 +72,8 @@ function build() {
 
   const situs = bacaJson('situs.json');
   const produk = aturPromo(bacaJson('produk.json'));
+  const salahLink = require('./server/link').periksa(bacaJson('link.json').link, (j) => fs.existsSync(path.join(ROOT, j)));
+  if (salahLink.length) throw new Error(`data/link.json perlu dibetulkan:\n${salahLink.map((s) => `  - ${s}`).join('\n')}`);
   const laporan = [];
   for (const h of HALAMAN) {
     const ctx = {
