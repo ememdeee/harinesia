@@ -209,6 +209,8 @@ Statistik cuma jalan di `domainStatistik` (`harinesia.id`), jadi tes di komputer
 
 Asalnya dicatat sekali pas pertama masuk dan dibawa ke halaman berikutnya selama tab-nya kebuka (jadi yang masuk lewat Home terus beli di Panduan tetap kecatat). Tanpa `?utm_source`, asal ditebak dari browser bawaan TikTok/Instagram/Facebook, lalu dari situs asalnya; kalau nggak ketahuan, `langsung`.
 
+**Pengunjung dari iklan** dihitung dari Umami, bukan GA4: di Kampanye 01, GA4 mencatat kurang dari setengahnya. Filter Umami: Query contains `utm_source=meta`, lalu Referrer contains `facebook` atau `instagram`. Ini jumlah pengunjung; buat ordernya lihat **Asal order**.
+
 **Event** (Umami → Events, GA4 → Reports → Engagement → Events; tiap event bawa properti `sumber` = asal pengunjung):
 
 | Event | Properti | Artinya |
@@ -240,7 +242,35 @@ Lynk nerima UTM di link checkout tapi nggak ngirimnya balik (di webhook dan expo
 
 Container ID-nya diisi di Lynk → Settings → Advance Settings → Google Tag Manager (kalau produknya punya GTM sendiri di tab Integrations, yang itu yang dipakai).
 
-Kodenya di `server/asal.js`, tesnya `node alat/uji-asal.js`.
+Status: aktif sejak 31 Des 2026 (GTM versi 5). Kodenya di `server/asal.js`, tesnya `node alat/uji-asal.js`.
+
+**Cara baca order per iklan.** Buka tab **Order Lynk**, saring kolom U yang berisi `utm_campaign=<nama kampanye>`, lalu bedakan videonya lewat `utm_content`. Jadi satu video butuh satu link sendiri.
+
+- Kolom U kosong = order dari sebelum 31 Des 2026 13:15, waktu pencatatannya belum ada.
+- Order dengan `utm_campaign=tes-pelacakan` itu percobaan, jangan dihitung sebagai penjualan.
+- **Asal Bayar** cuma catatan perantara, termasuk orang yang menekan tombol bayar tapi nggak jadi beli. Jangan dihapus dan jangan dihitung sebagai order. Kolom "Kode email" dipakai buat mencocokkan UTM dengan ordernya: email yang sama selalu jadi kode yang sama.
+- Kartu URL Param Overview dan Order Source di Lynk nggak lengkap, jadi pakai kolom U.
+
+**Tes ulang** (mis. sesudah mengubah tag): di GTM klik **Preview**, isi link iklan di **harinesia.id** (bukan link Lynk), klik "Beli sekarang", bayar pakai voucher, lalu cek kolom U. Total akhirnya jangan Rp0, karena order Rp0 lewat jalur lain di Lynk.
+
+### Meta Pixel: situs dan Lynk
+
+Pixel "Harinesia Pixel", ID `1533698891934859`, dipasang di dua tempat:
+
+| Tempat | Cara pasang | Event |
+|---|---|---|
+| harinesia.id | lewat GTM, bukan di kode situs | `PageView` (tag `Meta Pixel - Base`), `InitiateCheckout` waktu klik Beli (tag `Meta Pixel - InitiateCheckout`, trigger `klik_beli`) |
+| lynk.id | fitur bawaan Lynk: Settings → Advance Settings → Facebook Pixel | `PageView`, `ViewContent`, `InitiateCheckout` waktu tekan Buy, `Purchase` waktu pembayaran sukses |
+
+- `Purchase` dikirim Lynk dari servernya (Conversions API), jadi Lynk butuh **Pixel Access Token**, bukan cuma ID. Token dibuat di Events Manager → dataset → Settings. **Token itu rahasia: tempel di Lynk saja, jangan di chat, README, atau file lain.**
+- `lynk.id` dan `harinesia.id` harus ada di **Allow list** dataset itu.
+- `InitiateCheckout` datang dari dua tahap berbeda (klik Beli di situs, tekan Buy di Lynk). Waktu baca laporan Meta, bedakan keduanya.
+- Jumlah `Purchase` di Meta bisa lebih sedikit dari order sebenarnya. Patokannya tab Order Lynk.
+- Pixel lain (`420009169767777`) yang kelihatan di halaman Lynk bukan punya kita, biarkan.
+- `AddToCart` nggak muncul, karena tombol Beli langsung ke halaman checkout tanpa keranjang.
+- Pixel dan GTM di Lynk itu fitur akun PRO. Lynk nggak menyediakan event Purchase buat GTM, jadi Purchase tetap lewat fitur bawaannya.
+- Buat ngetes: salin Testing Code dari Events Manager → Test events, tempel di kolom test Lynk, hapus lagi sesudah selesai.
+- Yakin Pixel jalan = event-nya muncul di Events Manager, bukan cuma `fbq` ada di halaman.
 
 ### Setelah semua placeholder diisi
 
