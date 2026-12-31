@@ -17,7 +17,7 @@ function pasangTiruan({ catat = {} } = {}) {
   function sheet(url, o) {
     if (t.gangguSheet) return hasil({ error: { message: 'gangguan' } }, 503);
     if (url.includes('?fields=')) return hasil({ sheets: Object.keys(tab).map((title, sheetId) => ({ properties: { title, sheetId } })) });
-    if (url.endsWith(':batchUpdate')) { t.ubah.push(...JSON.parse(o.body).requests); return hasil({}); }
+    if (url.endsWith(':batchUpdate')) { const q = JSON.parse(o.body).requests; t.ubah.push(...q); q.forEach((r) => { if (r.addSheet) tab[r.addSheet.properties.title] = []; }); return hasil({}); }
     const [, nama, a1] = /'(.+)'!(.+?)(?::append)?$/.exec(decodeURIComponent(new URL(url).pathname)), x = tab[nama], isi = o.body && JSON.parse(o.body);
     if (!x) return hasil({ error: { message: 'Unable to parse range: ' + nama } }, 400);
     if (url.includes(':append')) { while (x.length > 1 && !x[x.length - 1].some(Boolean)) x.pop(); x.push(isi.values[0].map(String)); return hasil({ updates: { updatedRange: `${nama}!A${x.length}:Z${x.length}` } }); }

@@ -34,6 +34,25 @@
     try { sessionStorage.setItem(KUNCI, s); } catch (e) { /* mode privat */ }
     return s;
   })();
+  // UTM yang membawa pengunjung ke sini diingat 90 hari (cookie "harinesia-asal", isinya "sumber|medium|campaign|content"),
+  // jadi yang klik iklan hari ini lalu beli minggu depan tetap ketahuan dari iklan mana. Iklan nggak ditimpa kunjungan biasa.
+  var asal = (function () {
+    var lama = '', baru = '', IKLAN = /^[^|]+\|(paid|cpc|ads?)\|/;
+    var bersih = function (v) { return (v || '').toLowerCase().replace(/[^a-z0-9._-]/g, '').slice(0, 60); };
+    try {
+      var m = /(?:^|; )harinesia-asal=([^;]*)/.exec(document.cookie), p = new URLSearchParams(location.search);
+      if (m) lama = decodeURIComponent(m[1]);
+      baru = p.get('utm_source') ? ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].map(function (n) { return bersih(p.get(n)); }).join('|') : bersih(sumber) + '|||';
+      if (lama && (baru === 'langsung|||' || (IKLAN.test(lama) && !IKLAN.test(baru)))) baru = lama;
+      if (baru !== lama) document.cookie = 'harinesia-asal=' + encodeURIComponent(baru) + '; max-age=' + 90 * 86400 + '; path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
+      // server memasang ulang cookie-nya sekali per kunjungan, karena Safari cuma menyimpan cookie buatan JavaScript paling lama 7 hari
+      if (/^((www\.)?harinesia\.id|localhost|127\.0\.0\.1)$/.test(location.hostname) && (baru !== lama || !sessionStorage.getItem('harinesia-asal'))) {
+        sessionStorage.setItem('harinesia-asal', '1');
+        navigator.sendBeacon('/api/situs', '{"asal":1}');
+      }
+    } catch (e) { /* cookie diblokir atau browser lawas */ }
+    return (baru || 'langsung|||').split('|');
+  })();
   // catat('klik-beli', { tombol: 'hero' }) -> event di Umami, selalu ditempeli asal pengunjung.
   // Script Umami dimuat async, jadi event yang muncul sebelum script-nya siap diantre dulu.
   var antreStatistik = [];
@@ -109,7 +128,8 @@
   // Parameter iklan di alamat halaman (utm_* dan fbclid) dibawa ke link checkout, supaya Lynk mencatat
   // order ini datang dari iklan mana dan Pixel di checkout bisa menyambungkan klik iklannya.
   // Disimpan selama tab terbuka (yang terbaru menang), jadi masih ikut kalau pengunjung pindah halaman
-  // dulu. Tanpa parameter, link nggak berubah sama sekali. Parameter yang sudah ada di link nggak ditimpa.
+  // dulu. utm_* diambil dari `asal` (yang diingat 90 hari), jadi di Lynk nggak pernah kosong.
+  // Parameter yang sudah ada di link nggak ditimpa.
   var LACAK_NAMA = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'];
   var KUNCI_LACAK = 'harinesia-lacak';
   var lacak = (function () {
@@ -131,6 +151,7 @@
     } catch (e) { /* mode privat / isi rusak */ }
     return {};
   })();
+  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (n, i) { lacak[n] = asal[i] || ''; });   // dibaca alat/gtm-lynk.html di halaman bayar Lynk
   var LINK_CHECKOUT = /^https:\/\/lynk\.id\/.+\/checkout(?:[?#]|$)/;
   var linkLacak = function (href) {
     if (!LINK_CHECKOUT.test(href || '')) return href;

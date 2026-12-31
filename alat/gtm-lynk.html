@@ -1,0 +1,21 @@
+<!-- Salinan isi tag GTM "Lynk - Kirim UTM waktu bayar" (GTM-TR2NCHL3). Kalau diubah, ubah juga di GTM. Cara kerja: README "Asal order".
+     Kode dari email harus sama dengan kodeEmail() di server/asal.js. Emailnya sendiri tidak dikirim. -->
+<script>
+(function () {
+  if (window.harinesiaLynk || !/\/checkout\/?$/.test(location.pathname)) return;
+  window.harinesiaLynk = 1;
+  var terkirim = '', p = new URLSearchParams(location.search);
+  var isi = function (n) { return (p.get(n) || '').slice(0, 60); };
+  var kirim = function () {
+    var kotak = document.querySelector('[name="payer_email"]'), email = ((kotak && kotak.value) || '').trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email === terkirim || !window.crypto || !crypto.subtle) return;
+    terkirim = email;
+    var dari = ''; try { dari = new URL(document.referrer).hostname; } catch (e) {}
+    crypto.subtle.digest('SHA-256', new TextEncoder().encode('harinesia|' + email)).then(function (b) {
+      var kode = Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('').slice(0, 32);
+      navigator.sendBeacon('https://www.harinesia.id/api/situs', JSON.stringify({ bayar: { kode: kode, utm: [isi('utm_source'), isi('utm_medium'), isi('utm_campaign'), isi('utm_content')], dari: dari } }));
+    });
+  };
+  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('#btn-dku')) kirim(); }, true);
+})();
+</script>

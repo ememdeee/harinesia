@@ -222,6 +222,26 @@ Asalnya dicatat sekali pas pertama masuk dan dibawa ke halaman berikutnya selama
 
 **Survei "kenapa belum beli"** (`data/panduan.json` → `survei`): kartu kecil di pojok bawah dengan satu pertanyaan, "Apa yang bikin kamu belum beli?". Muncul sekali di salah satu momen: 30 detik setelah bagian Harga kelihatan tanpa klik Beli (`setelah-harga`), 8 detik setelah sampai bagian penutup (`penutup`), atau pas pengunjung balik lagi setelah klik Beli tapi nggak jadi bayar (`balik-dari-checkout`). Jawabannya anonim dan masuk ke tab **Survei** di Google Sheet (lewat fungsi yang sama) plus event `survei-jawab` di Umami. Cek tampilannya di `/panduan/?survei` (nggak dicatat di statistik).
 
+### Asal order: dari iklan mana
+
+Lynk nerima UTM di link checkout tapi nggak ngirimnya balik (di webhook dan export selalu "Direct"), jadi dicatat sendiri:
+
+1. Pengunjung datang lewat link ber-UTM. Situs mengingatnya 90 hari di cookie `harinesia-asal`. Iklan (`utm_medium=paid`) nggak ditimpa kunjungan biasa.
+2. Link beli selalu membawa UTM itu ke Lynk.
+3. Tombol bayar di Lynk ditekan: tag GTM `Lynk - Kirim UTM waktu bayar` mengirim UTM dan kode acak dari email pembeli ke tab **Asal Bayar**.
+4. Order sukses masuk dengan email yang sama: asalnya ditulis di tab **Order Lynk** kolom U dan di notif Telegram (📍).
+
+`Langsung di Lynk` = checkout dibuka tanpa lewat harinesia.id. `Tidak terbaca` = skripnya nggak jalan, mis. diblokir browser. Orang yang lihat iklan di satu perangkat lalu beli di perangkat lain nggak ketahuan iklannya.
+
+**Di GTM (sekali saja).** Pakai container yang sama, `GTM-TR2NCHL3`, dengan syarat domain:
+
+- Tag `Lynk - Kirim UTM waktu bayar` (**Custom HTML**, isinya salinan `alat/gtm-lynk.html`), cuma jalan kalau Page Hostname = `lynk.id`.
+- `GA4 - Tag Google` dan `Meta Pixel - Base` dikasih pengecualian: nggak jalan kalau Page Hostname = `lynk.id`. Pixel yang sama sudah dipasang langsung di Lynk, jadi tanpa ini kunjungannya kehitung dobel. Tag baru yang jalan di semua halaman juga perlu pengecualian ini.
+
+Container ID-nya diisi di Lynk → Settings → Advance Settings → Google Tag Manager (kalau produknya punya GTM sendiri di tab Integrations, yang itu yang dipakai).
+
+Kodenya di `server/asal.js`, tesnya `node alat/uji-asal.js`.
+
 ### Setelah semua placeholder diisi
 
 Output `node build.js` menampilkan jumlah placeholder yang tersisa per halaman. Setelah nol, set `"sorotPlaceholder": false` di `situs.json`.
@@ -274,7 +294,7 @@ Pengganti Apps Script. Jalan di Vercel, datanya tetap di Google Sheet yang sama,
 - Sapaan di tombol "Chat WA" = baris ber-ID `order` di tab **Admin Template**.
 - Tab tersembunyi **Bot Data** dibuat otomatis: catatan video terkirim, order yang sudah dinotif, dan hitungan PIN salah. Jangan dihapus.
 - Kolom link di tab **Afiliasi** (L:N) sekarang rumus, jadi terisi sendiri begitu UID diisi.
-- Tes: `node alat/uji-api.js`, `node alat/uji-link.js`, `node alat/uji-akun.js`, `node alat/uji-order.js`, `node alat/uji-unggah.js`, dan `node alat/uji-sandi.js` (offline, tidak menyentuh data asli). Pasang: `alat/siapkan-env.js`, lalu `alat/pasang-bot.js`.
+- Tes: `node alat/uji-api.js`, `node alat/uji-link.js`, `node alat/uji-akun.js`, `node alat/uji-order.js`, `node alat/uji-asal.js`, `node alat/uji-unggah.js`, dan `node alat/uji-sandi.js` (offline, tidak menyentuh data asli). Pasang: `alat/siapkan-env.js`, lalu `alat/pasang-bot.js`.
 
 **Satu bot dengan mesin produksi (29 Des 2026):** situs dan mesin (`D:\Work-or-ticket\kantor-agent`) memakai `@harinesia_agents_bot`. Bot itu **tidak boleh punya webhook**: mesin yang membaca pesannya, lalu meneruskan perintah dan tombol situs ke `/api/telegram`. Jadi `/ide`, `/sisa`, `/template`, dan tombol Published baru dijawab saat PC menyala (Telegram menahannya maksimal 24 jam); notif Lynk, pengingat, dan formulir tetap 24 jam. Berlaku sesudah `node alat/pasang-bot.js satu`; kembali ke dua bot: `pisah`.
 

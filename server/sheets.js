@@ -58,6 +58,13 @@ async function simpanData(kunci, nilai) {
   else await tambah(DATA, [kunci, String(nilai)], true);
 }
 
+// Membuat tab beserta judul kolomnya kalau belum ada
+async function pastikanTab(tab, kepala) {
+  try { await panggil('POST', ':batchUpdate', { requests: [{ addSheet: { properties: { title: tab, gridProperties: { rowCount: 200, columnCount: 26, frozenRowCount: 1 } } } }] }); }
+  catch (e) { if (!/already exists/i.test(e.message)) throw e; return; }   // baru saja dibuat permintaan lain
+  await tulis(tab, 'A1', [kepala], true);
+}
+
 // Mengosongkan catatan yang sudah tidak dipakai. Barisnya tidak dihapus, supaya nomor baris catatan lain tidak bergeser.
 async function bersihkanData(sudahLewat) {
   const r = await semuaData(); let n = 0;
@@ -73,4 +80,4 @@ async function salinPilihan(tab, kolom, dari, ke) {
   await panggil('POST', ':batchUpdate', { requests: [{ copyPaste: { source: sel(dari), destination: sel(ke), pasteType: 'PASTE_DATA_VALIDATION' } }] });
 }
 
-module.exports = { salinPilihan, ambil, tulis, tambah, data, simpanData, bersihkanData, aturToken };
+module.exports = { pastikanTab, salinPilihan, ambil, tulis, tambah, data, simpanData, bersihkanData, aturToken };

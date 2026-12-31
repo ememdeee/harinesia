@@ -3,6 +3,7 @@
 const { ambil, tulis, data, salinPilihan } = require('./sheets');
 const { waktu, aman } = require('./umum');
 const { berhak } = require('./pembeli');
+const asal = require('./asal');
 const sandi = require('./sandi'), email = require('./email'), berkas = require('./berkas');
 
 const TAB = 'Order Lynk', SUKSES = '🆕 Perlu minta review', TINDAK = '🆕 Perlu follow-up', JADI = '✅ Jadi beli', REF_CONTOH = '13f8d23beeb2aacbbc01c94060cc88d7';
@@ -104,6 +105,7 @@ async function cekHarian() {
   const [d, semua] = [await data(), await semuaOrder()], ref = new Set(semua.map((o) => o.ref)), laporan = [];
   const hilang = Object.keys(d).filter((k) => k.startsWith('lynk:')).map((k) => k.slice(5)).filter((r) => r !== REF_CONTOH && !ref.has(r));
   if (hilang.length) laporan.push('⚠️ <b>' + hilang.length + ' order belum ada di sheet.</b> Import export Lynk terbaru, ya.\nRef: ' + hilang.slice(0, 5).map((r) => r.replace(/[^\w-]/g, '').slice(0, 40)).join(', '));
+  await asal.lengkapi().catch((e) => { console.error('Asal order: ' + e.message); laporan.push('⚠️ Asal order belum bisa dilengkapi malam ini.'); });
   if (mode() === 'nyala') {
     let gagal = 0;
     for (const o of semua.filter((x) => x.sukses && rapi(x.welcome) === 'gagal').slice(0, 10)) if ((await welcome(o)) === 'gagal') gagal++;

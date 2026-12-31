@@ -3,7 +3,7 @@ const crypto = require('crypto');
 const { sama, esc, batas } = require('./umum');
 const { ambil, data, simpanData } = require('./sheets');
 const { tg, kirim, OWNER } = require('./telegram-api');
-const order = require('./order');
+const order = require('./order'), asal = require('./asal');
 
 const SAPAAN = 'Halo Kak, makasih banyak sudah order di Harinesia!';   // cadangan kalau template "order" tidak ada
 
@@ -34,6 +34,8 @@ async function orderMasuk(b) {
   if (m.refId) try { simpan = await order.catat(m, nomor); } catch (e) { console.error('Order belum tersimpan: ' + e.message); }
   if (simpan) {
     catatan.push('✅ Tersimpan di sheet, baris ' + simpan.no);
+    try { const a = await asal.tandaiOrder(simpan.no, m.refId); if (a) catatan.unshift('📍 Asal: <b>' + esc(a) + '</b>', ''); }
+    catch (e) { console.error('Asal order: ' + e.message); catatan.push('⚠️ Asal order belum tercatat, dicoba lagi nanti malam'); }
     const c = m.customer || {}, h = await order.welcome({ ...simpan, ref: m.refId, nama: c.name, email: c.email, produk: (m.items || []).map((i) => i.title).join(' + ') });
     if (h === 'terkirim') catatan.push('✉️ Email welcome terkirim');
     if (h === 'uji') catatan.push('✉️ Email welcome terkirim ke alamat uji, belum ke pembeli');
