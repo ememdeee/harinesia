@@ -4,6 +4,7 @@
     { "kode": "ig", "kelompok": "Sosmed", "nama": "Bio Instagram", "pasang": "Kolom link di profil @harinesia.id", "tujuan": "/panduan/", "source": "instagram", "medium": "bio", "dibuat": "2026-12-31" },
     { "kode": "igs", "kelompok": "Sosmed", "nama": "Story Instagram", "pasang": "Stiker link di Story", "tujuan": "/panduan/", "source": "instagram", "medium": "story", "dibuat": "2026-12-31" },
     { "kode": "tt", "kelompok": "Sosmed", "nama": "Bio TikTok", "pasang": "Kolom link di profil @harinesia", "tujuan": "/panduan/", "source": "tiktok", "medium": "bio", "dibuat": "2026-12-31" },
+    { "kode": "tts", "kelompok": "Sosmed", "nama": "Story TikTok", "pasang": "Link di Story TikTok", "tujuan": "/panduan/", "source": "tiktok", "medium": "story", "dibuat": "2026-12-31" },
     { "kode": "yt", "kelompok": "Sosmed", "nama": "Bio YouTube", "pasang": "Link dan deskripsi di profil channel", "tujuan": "/panduan/", "source": "youtube", "medium": "bio", "dibuat": "2026-12-31" },
     { "kode": "ytd", "kelompok": "Sosmed", "nama": "Deskripsi YouTube", "pasang": "Deskripsi video dan komentar pin", "tujuan": "/panduan/", "source": "youtube", "medium": "deskripsi", "dibuat": "2026-12-31" },
     { "kode": "th", "kelompok": "Sosmed", "nama": "Bio Threads", "pasang": "Kolom link di profil Threads", "tujuan": "/panduan/", "source": "threads", "medium": "bio", "dibuat": "2026-12-31" },
