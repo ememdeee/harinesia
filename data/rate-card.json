@@ -1,0 +1,149 @@
+{
+  "_cara_edit": "Isi halaman Rate card (/rate-card/). Format teks sama seperti panduan.json. Setelah edit: node build.js. Kalau angka diperbarui, ganti juga 'tanggal'. Lihat README bagian 'Rate card'.",
+  "meta": {
+    "judul": "Rate card Harinesia · 1 video, 4 platform, garansi 100.000 views",
+    "deskripsi": "Satu video animasi buat brand kamu, tayang di Instagram, TikTok, YouTube, dan Threads Harinesia. Rp789.000 dengan garansi 100.000 views.",
+    "judulShare": "Rate card Harinesia · Rp789.000, garansi 100.000 views",
+    "deskripsiShare": "1 video animasi buat brand kamu, tayang di Instagram, TikTok, YouTube, dan Threads.",
+    "gambarShare": "og-rate-card.jpg"
+  },
+  "tanggal": "31 Desember 2026",
+  "harga": "Rp789.000",
+  "wa": {
+    "nomor": "6285155334644",
+    "label": "Chat WhatsApp",
+    "pesan": "Halo Harinesia, aku mau kerja sama paket Rp789.000.\n\nNama brand: \nProduk: \nMau tayang sekitar tanggal: ",
+    "pesanCustom": "Halo Harinesia, aku mau tanya paket custom.\n\nNama brand: \nProduk: \nYang dibutuhkan: "
+  },
+  "menu": [
+    { "label": "Angka", "href": "#angka" },
+    { "label": "Paket", "href": "#paket" },
+    { "label": "Garansi", "href": "#garansi" },
+    { "label": "FAQ", "href": "#faq" }
+  ],
+  "hero": {
+    "tag": "Rate card kerja sama",
+    "judul": "Produkmu, dijelasin sampai orang bilang ==oh iya ya.==",
+    "lead": "Satu video animasi buat brand kamu, tayang di Instagram, TikTok, YouTube, dan Threads.",
+    "satuan": "per video, 4 platform",
+    "garansi": "Garansi 100.000 views",
+    "tombolKedua": "Lihat isi paket",
+    "_klip": "Klip yang gantian diputar di HP. file = assets/video/<klip>.mp4 (dibuat alat/klip-video.py). gelembung = total views video itu.",
+    "klip": [
+      { "klip": "klip-persen", "gelembung": "26,4 jt views" },
+      { "klip": "klip-huruf-l", "gelembung": "6,9 jt views" },
+      { "klip": "klip-betis", "gelembung": "5 jt views" }
+    ]
+  },
+  "angka": {
+    "tag": "Data per {data.tanggal}",
+    "judul": "272 ribu followers.\nYang nonton jauh lebih banyak.",
+    "akun": [
+      { "id": "instagram", "nama": "Instagram", "handle": "@harinesia.id", "url": "https://www.instagram.com/harinesia.id/", "angka": "141", "followers": "followers", "views": "**33,1 jt** views dalam 30 hari" },
+      { "id": "tiktok", "nama": "TikTok", "handle": "@harinesia", "url": "https://www.tiktok.com/@harinesia", "angka": "90,8", "followers": "followers", "views": "**13 jt** views dalam 7 hari" },
+      { "id": "youtube", "nama": "YouTube", "handle": "@harinesia_id", "url": "https://www.youtube.com/@harinesia_id", "angka": "37,8", "followers": "subscriber", "views": "**2,4 jt** views dalam 7 hari" },
+      { "id": "threads", "nama": "Threads", "handle": "@harinesia.id", "url": "https://www.threads.com/@harinesia.id", "angka": "2,6", "followers": "followers", "views": "Videomu ikut tayang di sini" }
+    ],
+    "tigapuluh": {
+      "judul": "Ini 30 video terakhir kami, termasuk yang sepi.",
+      "lead": "Tiap kotak satu video. Angkanya gabungan Instagram, TikTok, dan YouTube.",
+      "views": ["26,4 jt", "6,9 jt", "5 jt", "1,9 jt", "1,7 jt", "786 rb", "759 rb", "418 rb", "313 rb", "266 rb", "207 rb", "176 rb", "167 rb", "162 rb", "160 rb", "129 rb", "117 rb"],
+      "jumlah": 30,
+      "sejuta": 5,
+      "kecil": "<100 rb",
+      "legenda": [
+        { "angka": "5", "teks": "tembus 1 juta" },
+        { "angka": "12", "teks": "tembus 100 ribu" },
+        { "angka": "13", "teks": "belum 100 ribu. Kalau videomu yang kena, [kami bikinin lagi](#garansi)" }
+      ],
+      "catatan": "Dicek {data.tanggal} dari profil dan dashboard tiap platform. Video tayang 29 November sampai 28 Desember 2026, di luar promo produk kami sendiri. Views Threads tidak ikut dihitung."
+    }
+  },
+  "video": {
+    "tag": "Yang pernah meledak",
+    "judul": "Topiknya biasa. Penontonnya jutaan.",
+    "lead": "Total views Instagram, TikTok, dan YouTube. Ketuk buat nonton.",
+    "_video": "ATURAN WAJIB: hanya animasi baru (tayang mulai 5 Nov 2026), sama seperti beranda.json.",
+    "video": [
+      { "url": "https://www.tiktok.com/@harinesia/video/7722766694770330900", "gambar": "persen", "views": "26,4 jt", "judul": "Tanda % ternyata artinya coret dua nol" },
+      { "url": "https://www.tiktok.com/@harinesia/video/7708656644409969926", "gambar": "siput", "views": "10,2 jt", "judul": "Dikejar siput abadi, bisa kabur?" },
+      { "url": "https://www.tiktok.com/@harinesia/video/7718572045642026248", "gambar": "huruf-l", "views": "6,9 jt", "judul": "Huruf L di tuas matic itu buat apa?" },
+      { "url": "https://www.tiktok.com/@harinesia/video/7707495402085387527", "gambar": "ayam", "views": "5,5 jt", "judul": "Semua dapat satu ayam, kok ada yang jadi kaya?" },
+      { "url": "https://www.tiktok.com/@harinesia/video/7718362368165596436", "gambar": "betis", "views": "5 jt", "judul": "Betis kram tengah malam, gimana lepasnya?" }
+    ]
+  },
+  "contoh": {
+    "tag": "Cara produkmu masuk",
+    "judul": "Penonton datang karena penasaran.\nProdukmu jadi jawabannya.",
+    "lead": "Misalnya kamu jualan payung lipat.",
+    "langkah": [
+      { "judul": "Pertanyaan", "teks": "Kehujanan, mending lari atau jalan? Orang berhenti scroll buat cari tahu." },
+      { "judul": "Fakta", "teks": "Yang lari hampir setengah lebih kering. Penonton sudah dapat sesuatu." },
+      { "judul": "Produkmu", "teks": "Mau nggak basah sama sekali? Di sini payungmu muncul, pas dibutuhkan." },
+      { "judul": "Ajakan", "teks": "Nama brand dan akunmu tampil jelas, plus ajakan yang kamu mau." }
+    ],
+    "catatan": "Dua gambar pertama dari video Harinesia. Dua berikutnya ilustrasi, bukan kerja sama yang pernah tayang."
+  },
+  "paket": {
+    "tag": "Paket utama",
+    "judul": "Satu harga, semua platform.",
+    "nama": "1 video animasi, tayang di 4 platform",
+    "isi": [
+      "**Dibuatkan dari nol:** ide, naskah, gambar, dan suara, durasi sekitar 1 menit",
+      "**Tayang di 4 platform:** Instagram Reels, TikTok, YouTube Shorts, Threads",
+      "**Garansi 100.000 views** gabungan",
+      "**Tetap tayang** minimal 3 bulan",
+      "**Revisi minor:** 2x naskah, 2x video"
+    ],
+    "bonusJudul": "Sudah termasuk juga",
+    "bonus": ["Tag collab Instagram", "Story Instagram dan TikTok, 1x", "Izin repost di akunmu 3 bulan", "Laporan views hari ke-14 dan ke-30"],
+    "luar": "Belum termasuk boost code, keranjang kuning, dan hak pakai video buat iklan.",
+    "tombol": "Ambil paket ini",
+    "custom": {
+      "judul": "Butuh yang beda?",
+      "teks": "Ceritain kebutuhanmu, nanti kami susun paket dan harganya.",
+      "isi": ["Lebih dari 1 video", "Boost code atau keranjang kuning", "Video dipakai buat iklan", "Video buat akun kamu sendiri", "Video panjang YouTube"],
+      "tombol": "Susun paket custom"
+    }
+  },
+  "garansi": {
+    "tag": "Garansi + success fee",
+    "judul": "Kalau sepi, kami yang nambah.\nKalau meledak, kamu yang nambah.",
+    "lead": "Geser buat lihat apa yang terjadi di tiap jumlah views.",
+    "labelGeser": "Total views gabungan videomu",
+    "zona": [
+      { "rentang": "Belum 100 ribu", "judul": "Kami bikinin video baru, gratis", "teks": "Dicek hari ke-14, maksimal 2 video tambahan. Views-nya digabung.", "gelembung": "Tenang, kami tambah!" },
+      { "rentang": "100 ribu sampai 1 juta", "judul": "Target kena, nggak ada biaya lagi", "teks": "Kamu cukup bayar Rp789.000.", "gelembung": "Aman, target kena!" },
+      { "rentang": "Tembus 1 juta", "judul": "Success fee Rp500.000, sekali saja", "teks": "Berlaku 30 hari sejak tayang. Dibayar maksimal 7 hari sesudah tagihan.", "gelembung": "Wah, meledak!" }
+    ],
+    "catatan": "**Garansi dan success fee satu paket.** Nggak mau success fee? Boleh, harganya tetap Rp789.000, tapi tanpa garansi."
+  },
+  "alur": {
+    "tag": "Alur kerja",
+    "judul": "Dari chat sampai tayang.",
+    "langkah": [
+      { "judul": "Kirim brief", "teks": "Produk, pesan utama, logo, dan foto." },
+      { "judul": "DP 50%", "teks": "Sesudah masuk, kita bahas ide videonya." },
+      { "judul": "Cek naskah", "teks": "Kamu setujui dulu sebelum digambar." },
+      { "judul": "Cek video", "teks": "Jadi sekitar 1 hari sesudah naskah disetujui." },
+      { "judul": "Lunas, tayang", "teks": "Naik di semua platform." }
+    ]
+  },
+  "faq": {
+    "judul": "Yang biasanya ditanyakan",
+    "daftar": [
+      { "t": "Views-nya dihitung dari mana?", "j": "Dari angka yang tampil di Instagram, TikTok, YouTube, dan Threads, dijumlah, termasuk video tambahannya. Views dari iklan berbayar tidak dihitung." },
+      { "t": "Kalau sudah ditambah 2 video tapi belum 100.000?", "j": "Garansinya selesai di 2 video tambahan itu, dan uangnya tidak kembali. Yang dijamin jumlah views lewat video tambahan, bukan jumlah penjualan." },
+      { "t": "Success fee dibayar kapan?", "j": "Begitu total views tembus 1 juta, kami kirim bukti angkanya dan tagihannya. Bayarnya maksimal 7 hari. Kalau lewat, videonya bisa kami arsipkan dulu dan tayang lagi begitu lunas." },
+      { "t": "Boleh minta naskah yang full jualan?", "j": "Bisa lewat paket custom, tapi tanpa garansi views. Penonton Harinesia datang karena penasaran, jadi produkmu paling enak masuk lewat fakta." },
+      { "t": "Ada label iklannya?", "j": "Ada. Kami pasang label kerja sama berbayar sesuai aturan tiap platform." },
+      { "t": "Produk apa yang tidak diterima?", "j": "Judi, rokok, pinjol ilegal, investasi bodong, dan produk kesehatan tanpa izin BPOM." },
+      { "t": "DP bisa dikembalikan?", "j": "Tidak, karena ide dan naskah langsung dikerjakan begitu DP masuk." },
+      { "t": "Sesudah 3 bulan videonya dihapus?", "j": "Belum tentu. Minimal 3 bulan kami jaga tetap tayang. Sesudah itu bisa tetap ada, bisa kami arsipkan." }
+    ]
+  },
+  "penutup": {
+    "judul": "Produkmu punya cerita ==“kok bisa”== apa?",
+    "lead": "Kirim nama brand, produk, dan kira-kira mau tayang kapan. Kami cek jadwalnya."
+  }
+}

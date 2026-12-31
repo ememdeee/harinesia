@@ -11,6 +11,8 @@
     { "kode": "fb", "kelompok": "Sosmed", "nama": "Halaman Facebook", "pasang": "Postingan dan kolom situs web di halaman Facebook", "tujuan": "/panduan/", "source": "facebook", "medium": "halaman", "dibuat": "2026-12-31" },
     { "kode": "wa", "kelompok": "Chat", "nama": "Chat WhatsApp", "pasang": "Balasan ke orang yang tanya lewat WA", "tujuan": "/panduan/", "source": "whatsapp", "medium": "chat", "dibuat": "2026-12-31" },
     { "kode": "dm", "kelompok": "Chat", "nama": "DM Instagram", "pasang": "Balasan ke orang yang tanya lewat DM", "tujuan": "/panduan/", "source": "instagram", "medium": "dm", "dibuat": "2026-12-31" },
+    { "kode": "rc", "kelompok": "Chat", "nama": "Rate card di WhatsApp", "pasang": "Balasan ke brand yang tanya kerja sama lewat WA", "tujuan": "/rate-card/", "source": "whatsapp", "medium": "chat", "campaign": "rate-card", "dibuat": "2026-12-31" },
+    { "kode": "rcd", "kelompok": "Chat", "nama": "Rate card di DM Instagram", "pasang": "Balasan ke brand yang tanya kerja sama lewat DM", "tujuan": "/rate-card/", "source": "instagram", "medium": "dm", "campaign": "rate-card", "dibuat": "2026-12-31" },
     { "kode": "tes-iklan", "kelompok": "Iklan", "nama": "Tes pelacakan iklan", "pasang": "Cuma buat pemilik mengetes asal order, jangan disebar", "tujuan": "/panduan/", "source": "meta", "medium": "paid", "campaign": "tes-pelacakan", "content": "video-tes", "dibuat": "2026-12-31" }
   ]
 }

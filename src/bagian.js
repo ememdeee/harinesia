@@ -169,7 +169,8 @@ function head(ctx, meta) {
   const s = ctx.situs;
   const b = ctx.base;
   const domain = String(s.domain || "").replace(/\/+$/, "");
-  const og = domain ? `${domain}/assets/img/og.jpg` : `${b}assets/img/og.jpg`;
+  const fileOg = meta.gambarShare || "og.jpg"; // gambar preview link (WhatsApp, dll.), 1200x630 di assets/img/
+  const og = `${domain ? `${domain}/` : b}assets/img/${fileOg}`;
   const canonical = domain
     ? `\n<link rel="canonical" href="${domain}/${ctx.jalur}">`
     : "";

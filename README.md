@@ -16,6 +16,7 @@ Website statik untuk Harinesia. Konten ada di file JSON, lalu `build.js` menguba
    - `situs.json`: **link beli**, akun sosial, email kontak, angka statistik, dan pengaturan (sorotan placeholder, index Google, domain).
    - `produk.json`: nama produk, harga, isi paket, bonus, dan pembayaran. Dipakai di dua halaman sekaligus.
    - `panduan.json` dan `beranda.json`: semua teks per halaman, daftar video, modul, FAQ, dll.
+   - `rate-card.json`: harga, angka akun, garansi, dan FAQ kerja sama brand (lihat **Rate card**).
 2. Jalankan build:
 
    ```bash
@@ -25,7 +26,7 @@ Website statik untuk Harinesia. Konten ada di file JSON, lalu `build.js` menguba
 
 **Kalau perubahan JSON nggak muncul di halaman, berarti build-nya belum jalan.** Paling praktis, buka terminal VS Code (Ctrl+`) lalu biarkan `node build.js --watch` menyala selama kamu mengedit. Setiap JSON disimpan, HTML dibuat ulang dan Live Server ikut refresh.
 
-`index.html`, `panduan/index.html`, dan `404.html` adalah **hasil build**. Jangan edit langsung, karena bakal tertimpa build berikutnya.
+`index.html`, `panduan/index.html`, `rate-card/index.html`, dan `404.html` adalah **hasil build**. Jangan edit langsung, karena bakal tertimpa build berikutnya.
 
 ### Format teks di JSON
 
@@ -97,6 +98,15 @@ Lalu potong dari ID Shorts (atau file `.mp4` dari tim video, hasilnya lebih bers
 ```
 
 Hasilnya langsung masuk `assets/video/`. Tambahkan namanya di `topik`, lalu `node build.js`.
+
+### Rate card (`/rate-card/`)
+
+Halaman harga kerja sama buat brand. Isinya `data/rate-card.json`, tampilannya `assets/css/rate-card.css` dan `assets/js/rate-card.js`.
+
+- **Memperbarui angka:** ganti `tanggal`, `angka.akun`, `angka.tigapuluh`, dan `video.video`. `tigapuluh.views` diurutkan dari yang terbesar dan cuma berisi video 100 rb ke atas; `sejuta` = berapa yang tembus 1 juta. Kalau jumlahnya nggak cocok dengan `legenda`, build berhenti dan bilang.
+- **Mengganti harga:** cari `789.000` di `data/rate-card.json` (harga, meta, pesan WA, garansi), lalu samakan tab **Admin Info** di Google Sheet.
+- Tombol WhatsApp memakai `wa.nomor`; isi pesannya `wa.pesan` dan `wa.pesanCustom`. Tiap klik tercatat sebagai event `klik-wa`.
+- Preview link di WhatsApp memakai `assets/img/og-rate-card.jpg` (1200x630, `meta.gambarShare`). Kalau harganya berubah, gambar ini harus dibuat ulang karena harganya tertulis di situ.
 
 ### Popup pengumpul data (Panduan): saklar newsletter / kupon / mati
 
@@ -217,6 +227,7 @@ Asalnya dicatat sekali pas pertama masuk dan dibawa ke halaman berikutnya selama
 |---|---|---|
 | `sampai-bagian` | `bagian` (tebak, contoh, resep, isi, kurikulum, buat-siapa, tentang, harga, faq) | sampai mana orang baca |
 | `klik-beli` | `tombol` (header, hero, harga, penutup, bar-bawah, popup-kupon) | klik "Beli sekarang"; bandingkan jumlahnya dengan pesanan di Lynk.id |
+| `klik-wa` | `tombol` (header, hero, paket, custom, penutup, bar-bawah) | klik tombol WhatsApp di `/rate-card/` |
 | `buka-faq` | `tanya` | pertanyaan FAQ yang dibuka, biasanya itu keraguan pengunjung |
 | `kupon-muncul`, `kupon-tutup`, `kupon-daftar` | | popup kupon |
 | `kupon-ditolak` | `alasan` (nama-kosong, format-email, temp-mail, domain-mati, gagal-kirim) | kenapa daftar kupon gagal |

@@ -192,6 +192,11 @@
     setTimeout(pergi, 400);
   });
 
+  // klik tombol WhatsApp di /rate-card/, plus dari tombol yang mana (dibuka di tab baru, jadi nggak perlu ditunggu)
+  each(document.querySelectorAll('[data-wa]'), function (a) {
+    a.addEventListener('click', function () { catat('klik-wa', { tombol: a.getAttribute('data-wa') }); });
+  });
+
   // sampai di bagian mana (sekali per bagian): bagian dianggap dibaca kalau sudah naik ke setengah atas layar
   if (hasIO) {
     var bagianDibaca = new IntersectionObserver(function (entries) {
