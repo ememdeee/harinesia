@@ -229,9 +229,9 @@ Lynk nerima UTM di link checkout tapi nggak ngirimnya balik (di webhook dan expo
 1. Pengunjung datang lewat link ber-UTM. Situs mengingatnya 90 hari di cookie `harinesia-asal`. Iklan (`utm_medium=paid`) nggak ditimpa kunjungan biasa.
 2. Link beli selalu membawa UTM itu ke Lynk.
 3. Tombol bayar di Lynk ditekan: tag GTM `Lynk - Kirim UTM waktu bayar` mengirim UTM dan kode acak dari email pembeli ke tab **Asal Bayar**.
-4. Order sukses masuk dengan email yang sama: asalnya ditulis di tab **Order Lynk** kolom U dan di notif Telegram (📍).
+4. Order sukses masuk dengan email yang sama: UTM-nya ditulis lengkap di tab **Order Lynk** kolom U dan di notif Telegram (📍), mis. `utm_source=meta&utm_medium=paid&utm_campaign=promo-v3&utm_content=video-a`.
 
-`Langsung di Lynk` = checkout dibuka tanpa lewat harinesia.id. `Tidak terbaca` = skripnya nggak jalan, mis. diblokir browser. Orang yang lihat iklan di satu perangkat lalu beli di perangkat lain nggak ketahuan iklannya.
+`utm_source=langsung` = buka harinesia.id langsung, tanpa link ber-UTM. `Tanpa UTM` = checkout dibuka tanpa lewat harinesia.id. `Tidak terbaca` = skripnya nggak jalan, mis. diblokir browser. Orang yang lihat iklan di satu perangkat lalu beli di perangkat lain nggak ketahuan iklannya.
 
 **Di GTM (sekali saja).** Pakai container yang sama, `GTM-TR2NCHL3`, dengan syarat domain:
 

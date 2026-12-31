@@ -21,22 +21,22 @@ const IKLAN_A = ['meta', 'paid', 'promo-v3', 'video-a'], IKLAN_B = ['meta', 'pai
   // hanya dari halaman Lynk, dan emailnya tidak tersimpan di catatan
   assert.equal((await bayar('a@contoh.com', IKLAN_A, '', {})).s, 403); assert.equal((await bayar('a@contoh.com', IKLAN_A, '', { Origin: 'https://jahat.com' })).s, 403);
   assert.equal((await (await kirim('situs', { bayar: { kode: 'xx', utm: [] } }, { Origin: 'https://lynk.id' })).json()).ok, false);
-  assert.equal((await bayar(' Iklan-A@contoh.com ', IKLAN_A)).ok, true); assert.deepEqual(T.tab['Asal Bayar'][0], ['Waktu', 'Asal', 'Kode email']); assert(!/@/.test(JSON.stringify(T.tab['Asal Bayar'])));
+  assert.equal((await bayar(' Iklan-A@contoh.com ', IKLAN_A)).ok, true); assert.deepEqual(T.tab['Asal Bayar'][0], ['Waktu', 'UTM', 'Kode email']); assert(!/@/.test(JSON.stringify(T.tab['Asal Bayar'])));
 
   // dua pembeli di menit yang sama dari iklan berbeda tidak tertukar
   await bayar('iklan-b@contoh.com', IKLAN_B);
-  assert.equal(await lynk('iklan-a'), 'Iklan meta / promo-v3 / video-a'); assert(tele().includes('📍 Asal: <b>Iklan meta / promo-v3 / video-a</b>')); assert.equal(tab[0][20], 'Asal order');
-  assert.equal(await lynk('iklan-b'), 'Iklan meta / promo-v3 / video-b');
+  assert.equal(await lynk('iklan-a'), 'utm_source=meta&utm_medium=paid&utm_campaign=promo-v3&utm_content=video-a'); assert(tele().includes('📍 UTM: <b>utm_source=meta&amp;utm_medium=paid&amp;utm_campaign=promo-v3&amp;utm_content=video-a</b>')); assert.equal(tab[0][20], 'UTM');
+  assert.equal(await lynk('iklan-b'), 'utm_source=meta&utm_medium=paid&utm_campaign=promo-v3&utm_content=video-b');
   const n = T.tele.length; await lynk('iklan-a'); assert.equal(T.tele.length, n);   // kiriman ulang
 
   // bukan iklan, langsung, langsung di Lynk, dan skrip diblokir
-  await bayar('bio@contoh.com', ['instagram', 'bio', '', '']); assert.equal(await lynk('bio'), 'instagram');
-  await bayar('langsung@contoh.com', ['langsung', '', '', '']); assert.equal(await lynk('langsung'), 'Langsung buka harinesia.id');
-  await bayar('dilynk@contoh.com', ['', '', '', ''], 'l.instagram.com'); assert.equal(await lynk('dilynk'), 'Langsung di Lynk (dari l.instagram.com)');
+  await bayar('bio@contoh.com', ['instagram', 'bio', '', '']); assert.equal(await lynk('bio'), 'utm_source=instagram&utm_medium=bio');
+  await bayar('langsung@contoh.com', ['langsung', '', '', '']); assert.equal(await lynk('langsung'), 'utm_source=langsung');
+  await bayar('dilynk@contoh.com', ['', '', '', ''], 'l.instagram.com'); assert.equal(await lynk('dilynk'), 'Tanpa UTM (dari l.instagram.com)');
   assert.equal(await lynk('diblokir'), 'Tidak terbaca');
   // gagal bayar dulu lewat iklan A, coba lagi lewat iklan B: yang terakhir dipakai. Isi berbahaya dibersihkan.
   await bayar('ulang@contoh.com', IKLAN_A); await bayar('ulang@contoh.com', IKLAN_B); assert.match(await lynk('ulang'), /video-b$/);
-  await bayar('rumus@contoh.com', ['=IMPORTXML("x")', 'paid', '<b>', '']); assert.equal(await lynk('rumus'), 'Iklan importxmlx / b');
+  await bayar('rumus@contoh.com', ['=IMPORTXML("x")', 'paid', '<b>', '']); assert.equal(await lynk('rumus'), 'utm_source=importxmlx&utm_medium=paid&utm_campaign=b');
 
   // sheet gangguan: order dan notif tetap jalan, dilengkapi malamnya
   await bayar('malam@contoh.com', IKLAN_A); const asli = A.tandaiOrder; A.tandaiOrder = async () => { throw new Error('gangguan'); };

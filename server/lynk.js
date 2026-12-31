@@ -34,7 +34,7 @@ async function orderMasuk(b) {
   if (m.refId) try { simpan = await order.catat(m, nomor); } catch (e) { console.error('Order belum tersimpan: ' + e.message); }
   if (simpan) {
     catatan.push('✅ Tersimpan di sheet, baris ' + simpan.no);
-    try { const a = await asal.tandaiOrder(simpan.no, m.refId); if (a) catatan.unshift('📍 Asal: <b>' + esc(a) + '</b>', ''); }
+    try { const a = await asal.tandaiOrder(simpan.no, m.refId); if (a) catatan.unshift('📍 UTM: <b>' + esc(a) + '</b>', ''); }
     catch (e) { console.error('Asal order: ' + e.message); catatan.push('⚠️ Asal order belum tercatat, dicoba lagi nanti malam'); }
     const c = m.customer || {}, h = await order.welcome({ ...simpan, ref: m.refId, nama: c.name, email: c.email, produk: (m.items || []).map((i) => i.title).join(' + ') });
     if (h === 'terkirim') catatan.push('✉️ Email welcome terkirim');
