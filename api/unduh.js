@@ -9,7 +9,7 @@ module.exports = async (req, res) => {
     const h = await unduh(req, { f: q.get('f'), t });
     if (h.url) return pindah(h.url);
     if (h.error === 'tidak-ada') return jawab(res, 404, 'File tidak ada.');
-    if (h.error === 'link') return jawab(res, 403, 'Link ini sudah tidak berlaku. Buka harinesia.id/masuk, lalu salin prompt update yang baru.');
+    if (h.error === 'link') return jawab(res, 403, 'Link ini sudah tidak berlaku. Buka harinesia.id/masuk, lalu salin prompt yang baru.');
     if (h.error === 'blokir') return jawab(res, 403, 'Akun ini lagi ditutup. Chat WhatsApp 0851 5533 4644.');
     // Pemutar video dan gambar butuh kode gagal, sedangkan orang yang membuka tab butuh halaman masuk
     return /^(video|image)$/.test(req.headers['sec-fetch-dest'] || '') ? jawab(res, 401, 'masuk lagi') : pindah('/masuk/?sesi=habis');

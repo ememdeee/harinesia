@@ -81,7 +81,7 @@ async function tandai(o, isi) {   // kolom T, hanya kalau barisnya masih milik o
   catch (e) { console.warn('Kolom T belum terisi: ' + e.message); }
 }
 async function semuaOrder() {
-  return (await ambil(TAB, 'A1:T')).slice(1).map((r, i) => ({ no: i + 2, ref: String(r[0] || ''), nama: String(r[2] || ''), email: rapi(r[3]), produk: String(r[5] || ''), sukses: rapi(r[9]) === 'success', hash: String(r[15] || ''), blokir: rapi(r[18]) === 'blokir', welcome: String(r[19] || '') })).filter((o) => o.ref);
+  return (await ambil(TAB, 'A1:V')).slice(1).map((r, i) => ({ no: i + 2, ref: String(r[0] || ''), nama: String(r[2] || ''), email: rapi(r[3]), produk: String(r[5] || ''), sukses: rapi(r[9]) === 'success', hash: String(r[15] || ''), blokir: rapi(r[18]) === 'blokir', welcome: String(r[19] || ''), berhenti: !!r[21] })).filter((o) => o.ref);
 }
 
 // Order yang tidak jadi dibayar -> baris EXPIRED, tanpa akses. Belum ada di dokumentasi Lynk, jadi hanya dipakai kalau notifnya memang datang.

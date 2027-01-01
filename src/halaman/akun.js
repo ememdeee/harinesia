@@ -1,4 +1,4 @@
-// Halaman pembeli (gaya situs): masuk, lupa, buat-password, dashboard (Beranda), panduan, baca (langkah 0), video, beres, unduhan, bantuan, profil. Teksnya di data/akun.json.
+// Halaman pembeli (gaya situs): masuk, lupa, buat-password, berhenti-email, dashboard (Beranda), panduan, baca (langkah 0), video, beres, unduhan, bantuan, profil. Teksnya di data/akun.json.
 // HTML ini publik, jadi isi paket TIDAK boleh ditulis di sini: assets/js/akun.js mengambilnya dari /api/akun sesudah login.
 // Tanpa Umami dan GTM, dan tidak diindeks Google.
 const { esc, html, polos } = require("../teks");
@@ -41,7 +41,7 @@ const GAMBAR_UPDATE = [
 ].map((x) => `<svg class="update-gambar" viewBox="0 0 180 108" aria-hidden="true"><g fill="none" stroke="#0f1a30" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round">${x}</g></svg>`);
 
 module.exports = function akun(ctx) {
-  const d = ctx.data, h = (s) => html(s, ctx), hal = ctx.halaman, t = d[hal === "buat-password" ? "buat" : hal];
+  const d = ctx.data, h = (s) => html(s, ctx), hal = ctx.halaman, t = d[{ "buat-password": "buat", "berhenti-email": "berhenti" }[hal] || hal];
   const wa = (isi, kelas = "akun-bantu") => `<a class="${kelas}" href="${esc(d.waLink)}" target="_blank" rel="noopener">${ik("wa")}${isi}</a>`;
   const medan = (nama, label, o = {}) => `<div class="medan">
             <label for="${nama}">${label}</label>
@@ -133,6 +133,13 @@ ${isi}
         ${taut("/masuk/", "Udah punya password? Masuk")}`, bawah: bantuan })}
     ${pintu({ id: "gagal", sembunyi: 1, sedih: 1, kata: "Hmm.", judul: "Belum bisa dicek", sub: h(d.pesan.putus), isi: `<button class="btn btn--buy btn--lg btn--block" type="button" data-ulang>Coba lagi</button>`, bawah: bantuan })}
     ${blokir}`),
+    "berhenti-email": () => luar(`${pintu({ id: "form", kata: t.kata, judul: t.judul, sub: h(t.sub), isi: `<form data-form="berhenti" novalidate>
+          ${PESAN}
+          ${kirim(t.tombol)}
+        </form>` })}
+    ${pintu({ id: "beres", sembunyi: 1, kata: t.kataBeres, judul: t.judulBeres, sub: h(t.subBeres).replace("(email)", "<b data-email></b>"), isi: `<p class="akun-info">${ik("cek")}<span>${h(t.tetap)}</span></p>
+        ${taut("/dashboard/", "Ke dashboard")}`, bawah: wa("Berubah pikiran? Chat WhatsApp") })}
+    ${pintu({ id: "habis", sembunyi: 1, sedih: 1, kata: t.kataHabis, judul: t.judulHabis, sub: h(t.subHabis), isi: wa("Chat WhatsApp", "btn btn--lg btn--block") })}`),
     dashboard: () => dalam(`    <section class="sapa">${B.maskot("sapa-muka")}<div><h1 data-sapa></h1><p class="redup">${h(t.sub)}</p></div></section>
     <section class="blok">${kepala(t.punya)}
       <article class="kartu produk">
@@ -194,7 +201,17 @@ ${isi}
           <p class="hp-saja kecil dengan-ikon">${ik("laptop")}<span>${h(t.laptop)}</span></p>
           <div class="putus"><p>${h(t.update)}</p>${promptUpdate("Salin prompt update")}<a class="taut-panah" href="/dashboard/bantuan/#update-skill">${h(t.caraUpdate)}${ik("kanan")}</a></div>
         </div>
-        <div class="kartu"><ul class="berkas" data-dokumen></ul></div>
+        <div class="tumpuk">
+          <div class="kartu"><ul class="berkas" data-dokumen></ul></div>
+          <div class="kartu" data-beta hidden>
+            <p class="tag">Versi <span data-beta-isi="versi"></span></p>
+            <h3>${h(t.beta.judul)}</h3>
+            <p class="kecil">${h(t.beta.sub)}</p>
+            <p class="kecil redup">${h(t.beta.laptop)}</p>
+            <div class="beta-aksi"><button class="btn btn--kecil" type="button" data-prompt-beta>${ik("salin")}<span>${h(t.beta.tombol)}</span></button><a class="btn btn--kecil" href="/api/unduh?f=beta">${ik("unduh")}<span>Unduh zip · <span data-beta-isi="ukuranZip"></span></span></a></div>
+            <p class="kecil redup">${h(t.beta.cara)}</p>
+          </div>
+        </div>
       </div>
     </section>`),
     bantuan: () => dalam(`    <div class="kepala-langkah"><h1>${h(t.judul)}</h1><p class="redup">${h(t.sub)}</p><a class="taut-panah" href="#update-skill">${h(t.update.pintas)}${ik("turun")}</a></div>

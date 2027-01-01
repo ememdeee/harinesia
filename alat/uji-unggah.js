@@ -44,6 +44,12 @@ const log = [], asli = console.log; console.log = (...a) => log.push(a.join(' ')
   assert.deepEqual(U.cekTerbaru(D()), []); fs.utimesSync(path.join(dir, 'v/a.mp4'), new Date(1e9), new Date(1e9)); fs.utimesSync(path.join(dir, 'ebook/pdf/E.pdf'), new Date(1e9), new Date(1e9));
   const kata = U.cekTerbaru(D()); assert.equal(kata.length, 2); assert(kata[0].includes('b.mp4') && kata[1].includes('E.md'));
 
+  // zip beta punya nomor versinya sendiri, dan tidak boleh tertukar dengan versi utama
+  const denganBeta = { ...isi, beta: { versi: '1.6.0-beta' }, berkas: { ...isi.berkas, beta: { kunci: 'skill/b.zip', jenis: 'application/zip' } } }, hmZip = (v) => zip({ 'hm/hm_config.py': `SKILL_VERSION = "${v}"` });
+  tulis('isi.json', JSON.stringify(denganBeta)); tulis('skill/b.zip', hmZip('1.6.0-beta')); urut.length = 0; await U.jalan(c, U.siapkan(dir), true); assert(urut.includes('skill/b.zip') && urut.at(-1) === 'isi.json');
+  tulis('skill/b.zip', hmZip('1.5.0')); assert.throws(() => U.siapkan(dir), /1\.6\.0-beta/); tulis('skill/b.zip', hmZip('1.6.0-beta')); tulis('skill/x.zip', hmZip('1.6.0-beta')); assert.throws(() => U.siapkan(dir), /menyebut 1\.5\.0/);
+  tulis('isi.json', JSON.stringify({ ...denganBeta, beta: undefined })); tulis('skill/x.zip', hmZip('1.5.0')); assert.throws(() => U.siapkan(dir), /Versi di dalam zip/); tulis('isi.json', JSON.stringify(isi));
+
   // diperiksa sebelum mengunggah: versi zip, file rahasia, dan file yang hilang
   tulis('skill/x.zip', zip({ 'hm/hm_config.py': 'SKILL_VERSION = "1.4.0"' })); assert.throws(() => U.siapkan(dir), /1\.4\.0/);
   tulis('skill/x.zip', zip({ 'hm/hm_config.py': 'SKILL_VERSION = "1.5.0"', 'hm/.env': 'KUNCI=1' })); assert.throws(() => U.siapkan(dir), /rahasia/);

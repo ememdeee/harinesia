@@ -30,6 +30,8 @@ const HALAMAN = [
   { nama: 'masuk', template: 'akun', data: 'akun.json', keluar: 'masuk/index.html', base: '/', beranda: '/', jalur: 'masuk/', noindex: true },
   { nama: 'lupa', template: 'akun', data: 'akun.json', keluar: 'lupa/index.html', base: '/', beranda: '/', jalur: 'lupa/', noindex: true },
   { nama: 'buat-password', template: 'akun', data: 'akun.json', keluar: 'buat-password/index.html', base: '/', beranda: '/', jalur: 'buat-password/', noindex: true },
+  // berhenti dapat email pengumuman, dibuka dari link di bawah emailnya
+  { nama: 'berhenti-email', template: 'akun', data: 'akun.json', keluar: 'berhenti-email/index.html', base: '/', beranda: '/', jalur: 'berhenti-email/', noindex: true },
   { nama: 'dashboard', template: 'akun', data: 'akun.json', keluar: 'dashboard/index.html', base: '/', beranda: '/', jalur: 'dashboard/', noindex: true },
   { nama: 'panduan', template: 'akun', data: 'akun.json', keluar: 'dashboard/panduan/index.html', base: '/', beranda: '/', jalur: 'dashboard/panduan/', noindex: true },
   { nama: 'baca', template: 'akun', data: 'akun.json', keluar: 'dashboard/baca/index.html', base: '/', beranda: '/', jalur: 'dashboard/baca/', noindex: true },

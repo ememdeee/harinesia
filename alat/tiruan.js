@@ -1,6 +1,6 @@
 // Google Sheets, Telegram, dan Resend tiruan di memori, dengan data palsu. Dipakai alat/uji-akun.js dan server-lokal.js mode contoh.
 const kol = (s) => [...s].reduce((n, c) => n * 26 + c.charCodeAt(0) - 64, 0) - 1;
-const KEPALA = ['Ref', 'Tanggal', 'Nama', 'Email', 'WA', 'Produk', 'Harga', 'Total', 'Voucher', 'Status Lynk', 'Status follow-up', 'Chat WA', 'Email Gmail', 'Tgl kontak', 'Catatan', 'Password (hash, jangan diubah)', 'Password dibuat', 'Login terakhir', 'Akses', 'Email welcome'];
+const KEPALA = ['Ref', 'Tanggal', 'Nama', 'Email', 'WA', 'Produk', 'Harga', 'Total', 'Voucher', 'Status Lynk', 'Status follow-up', 'Chat WA', 'Email Gmail', 'Tgl kontak', 'Catatan', 'Password (hash, jangan diubah)', 'Password dibuat', 'Login terakhir', 'Akses', 'Email welcome', 'UTM', 'Berhenti email'];
 const order = (ref, nama, email, produk, status, akses = '') => { const r = Array(20).fill(''); Object.assign(r, { 0: ref, 1: '2026-12-30 14:05', 2: nama, 3: email, 5: produk, 9: status, 18: akses }); return r; };
 
 function pasangTiruan({ catat = {} } = {}) {

@@ -42,8 +42,8 @@
     $$("input", form).forEach((i) => i.removeAttribute("aria-invalid"));
     nama.forEach((n, i) => { const x = form.elements[n]; x.setAttribute("aria-invalid", "true"); if (!i) x.focus(); });
   }
-  // ?ke=... di /masuk/ dan /buat-password/: sesudah masuk langsung ke cara update skill, atau ke daftar link (admin). Hanya alamat di daftar ini yang dikenal.
-  const TUJUAN = { update: "/dashboard/bantuan/#update-skill", link: "/daftar-link/" }, ke = new URLSearchParams(location.search).get("ke");
+  // ?ke=... di /masuk/ dan /buat-password/: sesudah masuk langsung ke cara update skill, ke Unduhan, atau ke daftar link (admin). Hanya alamat di daftar ini yang dikenal.
+  const TUJUAN = { update: "/dashboard/bantuan/#update-skill", unduhan: "/dashboard/unduhan/", link: "/daftar-link/" }, ke = new URLSearchParams(location.search).get("ke");
   const tujuan = Object.hasOwn(TUJUAN, ke || "") ? TUJUAN[ke] : "/dashboard/";
   const masukLagi = (sebab) => {
     const q = new URLSearchParams(); if (sebab) q.set("sesi", sebab);
@@ -149,6 +149,19 @@
     ulangi(cek); addEventListener("hashchange", () => location.reload()); cek();
   }
 
+  // ---------- /berhenti-email/ ----------
+  function berhenti() {
+    const tanda = location.hash.slice(1);
+    pasangForm("berhenti", async (f, form) => {
+      const h = await api("berhenti", { tanda });
+      if (h.ok) { $("[data-email]").textContent = h.email; return layar("beres"); }
+      if (h.error === "link") return layar("habis");
+      pesan(form, kalimatSalah(h), h.error === "sibuk" ? "info" : "");
+    });
+    addEventListener("hashchange", () => location.reload());
+    if (!tanda) layar("habis");
+  }
+
   // ---------- tanda selesai (disimpan di browser ini saja) ----------
   const KUNCI = "hm-selesai";
   const selesai = () => { try { return JSON.parse(localStorage.getItem(KUNCI)) || []; } catch { return []; } };
@@ -187,6 +200,10 @@
     $$("[data-versi]").forEach((x) => { x.textContent = isi.versi; }); $$("[data-ukuran]").forEach((x) => { x.textContent = isi.ukuranZip; });
     $$("[data-baru]").forEach((x) => { x.textContent = isi.baru.charAt(0).toUpperCase() + isi.baru.slice(1); });
     $$("[data-prompt]").forEach((x) => x.addEventListener("click", () => salin(isi.promptUpdate, $("span", x))));
+    if (isi.beta) {   // kartu versi beta cuma muncul kalau isi.json punya "beta"
+      $$("[data-beta]").forEach((x) => { x.hidden = false; }); $$("[data-beta-isi]").forEach((x) => { x.textContent = isi.beta[x.dataset.betaIsi]; });
+      $$("[data-prompt-beta]").forEach((x) => x.addEventListener("click", () => salin(isi.beta.prompt, $("span", x))));
+    }
   }
 
   // ---------- /dashboard/ ----------
@@ -301,5 +318,5 @@
   if (DALAM) {
     ulangi(buka); buka();
     addEventListener("pageshow", (e) => { if (e.persisted) location.reload(); });   // tombol kembali sesudah keluar tidak menampilkan isi lama
-  } else { lupakan(); ({ masuk, lupa, "buat-password": buat })[hal](); }
+  } else { lupakan(); ({ masuk, lupa, "buat-password": buat, "berhenti-email": berhenti })[hal](); }
 })();

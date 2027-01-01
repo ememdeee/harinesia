@@ -1,5 +1,5 @@
 // Pembeli = email yang punya order SUCCESS untuk produk yang berhak di tab Order Lynk.
-// Kolom P password (hash) · Q password dibuat · R login terakhir · S akses · T email welcome.
+// Kolom P password (hash) · Q password dibuat · R login terakhir · S akses · T email welcome · V berhenti email (tanggalnya).
 const { ambil, tulis } = require('./sheets');
 const { waktu } = require('./umum');
 
@@ -39,6 +39,18 @@ async function simpanHash(p, hash) {
   return true;
 }
 const catatLogin = (p) => tulis(TAB, 'R' + p.no, [[waktu()]], true);
+// Tidak mau dapat email pengumuman: tanggalnya ditulis di kolom V, di semua order dengan email itu. Yang sudah terisi tidak diubah.
+// Email akses dan password tetap dikirim. false kalau emailnya tidak ada di sheet.
+async function berhentiEmail(email) {
+  const e = rapi(email), [kepala = [], ...baris] = await ambil(TAB, 'A1:V');
+  if (!/^berhenti email/i.test(String(kepala[21] || ''))) throw new Error('Kolom V di tab ' + TAB + ' belum berjudul Berhenti email');
+  const milik = baris.map((r, i) => ({ no: i + 2, ref: r[REF], email: rapi(r[EMAIL]), isi: r[21] })).filter((x) => e && x.email === e);
+  for (const x of milik) if (!x.isi) {
+    if (((await ambil(TAB, 'A' + x.no))[0] || [])[0] !== x.ref) throw new Error('Baris order berubah, berhenti email belum tercatat');
+    await tulis(TAB, 'V' + x.no, [[waktu()]], true);
+  }
+  return milik.length > 0;
+}
 const lupakan = () => { simpanan = null; };   // untuk tes
 
-module.exports = { cari, simpanHash, catatLogin, berhak, lupakan };
+module.exports = { cari, simpanHash, catatLogin, berhentiEmail, berhak, lupakan };

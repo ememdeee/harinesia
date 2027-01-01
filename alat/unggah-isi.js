@@ -31,10 +31,10 @@ function periksaZip(b, versi) {
 // Semua file dibaca dan diperiksa dulu, sebelum satu pun diunggah. isi.json paling akhir, supaya situs tidak pernah menunjuk file yang belum ada.
 function siapkan(folder = FOLDER) {
   const mentah = fs.readFileSync(path.join(folder, 'isi.json')), isi = JSON.parse(mentah), sumber = JSON.parse(fs.readFileSync(path.join(folder, 'sumber.json'), 'utf8'));
-  const daftar = Object.values(isi.berkas).map((b) => ({ kunci: b.kunci, jenis: b.jenis || 'application/octet-stream', file: sumber[b.kunci] || path.join(folder, b.kunci) }));
+  const daftar = Object.entries(isi.berkas).map(([id, b]) => ({ versi: (id === 'zip' ? isi : isi[id] || {}).versi, kunci: b.kunci, jenis: b.jenis || 'application/octet-stream', file: sumber[b.kunci] || path.join(folder, b.kunci) }));
   const hilang = daftar.filter((f) => !fs.existsSync(f.file)); if (hilang.length) throw new Error('File tidak ada di PC:\n' + hilang.map((f) => '  ' + f.file).join('\n'));
   daftar.push({ kunci: 'isi.json', jenis: 'application/json', data: mentah });
-  for (const f of daftar) { const d = f.data || fs.readFileSync(f.file); f.besar = d.length; f.md5 = crypto.createHash('md5').update(d).digest('hex'); if (/\.zip$/.test(f.kunci)) periksaZip(d, isi.versi); }
+  for (const f of daftar) { const d = f.data || fs.readFileSync(f.file); f.besar = d.length; f.md5 = crypto.createHash('md5').update(d).digest('hex'); if (/\.zip$/.test(f.kunci)) periksaZip(d, f.versi); }
   return daftar;
 }
 // Peringatan kalau yang dipakai kemungkinan bukan versi terbaru: ada video lebih baru di folder yang sama, atau naskah .md lebih baru dari PDF-nya

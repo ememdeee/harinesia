@@ -169,6 +169,8 @@ label.siap { cursor: pointer; }
 .kartu--kuning p { font-size: 0.9375rem; }
 .kartu--kuning .tag { font-size: 0.75rem; }
 .kartu--kuning .kecil { font-size: 0.875rem; }
+.tumpuk { display: grid; gap: 24px; min-width: 0; }
+.beta-aksi { display: flex; flex-wrap: wrap; gap: 10px; }
 .putus { display: flex; flex-direction: column; gap: 10px; padding-top: 14px; border-top: 2px dashed var(--ink); }
 .berkas li { display: flex; align-items: center; gap: 12px; padding: 12px 0; }
 .berkas li + li { border-top: 2px solid var(--bg); }

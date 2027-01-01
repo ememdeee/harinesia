@@ -1,7 +1,8 @@
 // Menjalankan situs di PC: node alat/server-lokal.js [port]. Hanya bisa dibuka dari PC ini, dan file rahasia (.env, .git) ditolak.
 // API ikut jalan kalau ada .env.lokal yang berisi sheet PERCOBAAN. Tanpa file itu, /api/ dimatikan.
 // Mode contoh: node alat/server-lokal.js contoh. Halaman pembeli jalan penuh dengan pembeli palsu di memori, tanpa internet.
-// Emailnya tidak dikirim, tapi tampil di /email-uji/. Buka /masuk-contoh/ untuk langsung masuk sebagai Rina (pembeli palsu), tanpa password.
+// Tambah kata beta (contoh beta) untuk melihat versi yang belum dirilis, dari laporan/isi-paket/beta-draf.json.
+// Emailnya tidak dikirim, tapi tampil di /email-uji/. Email pengumuman beta ada di /email-beta/. Buka /masuk-contoh/ untuk langsung masuk sebagai Rina (pembeli palsu), tanpa password.
 const http = require('http'), fs = require('fs'), path = require('path');
 const AKAR = fs.realpathSync.native(path.join(__dirname, '..')), CONTOH = process.argv.includes('contoh');
 const PORT = Number(process.argv.slice(2).find((a) => /^\d+$/.test(a)) || process.env.PORT || 8080);
@@ -10,12 +11,21 @@ const TUTUP = new Set(['api', 'server', 'alat', 'node_modules']);
 
 const bacaEnv = (f) => { try { return Object.fromEntries(fs.readFileSync(path.join(AKAR, f), 'utf8').split(/\r?\n/).map((b) => /^\s*([A-Z0-9_]+)\s*=\s*(.*?)\s*$/.exec(b)).filter(Boolean).map((m) => [m[1], m[2].replace(/^(["'])(.*)\1$/, '$2')])); } catch { return null; } };
 const uji = bacaEnv('.env.lokal'), asli = bacaEnv('.env') || {};
+// Salinan isi.json + draf beta di folder sementara. isi.json yang asli tidak diubah, jadi beta tidak bisa ikut terunggah.
+function denganBeta(asal) {
+  const baca = (n) => JSON.parse(fs.readFileSync(path.join(asal, n), 'utf8')), isi = baca('isi.json'), sumber = baca('sumber.json'), draf = baca('beta-draf.json');
+  const letak = Object.fromEntries(Object.values(isi.berkas).map((b) => [b.kunci, sumber[b.kunci] || path.join(asal, b.kunci)])), tujuan = path.join(require('os').tmpdir(), 'harinesia-contoh-beta');
+  fs.mkdirSync(tujuan, { recursive: true });
+  fs.writeFileSync(path.join(tujuan, 'isi.json'), JSON.stringify({ ...isi, ...draf.isi, berkas: { ...isi.berkas, ...draf.isi.berkas } }));
+  fs.writeFileSync(path.join(tujuan, 'sumber.json'), JSON.stringify({ ...letak, ...draf.sumber }));
+  return tujuan;
+}
 let apiMati = '';
 if (CONTOH) {
   for (const k of Object.keys(asli)) delete process.env[k];
   const acak = () => require('crypto').randomBytes(32).toString('base64url');
   Object.assign(process.env, { SHEET_ID: 'contoh', TELEGRAM_BOT_TOKEN: 'contoh', TELEGRAM_CHAT_ID: '0', PASSWORD_KUNCI: acak(), SESI_KUNCI: acak(), SITUS_LOKAL: 'http://localhost:' + PORT,
-    EMAIL_LOKAL: path.join(AKAR, 'laporan', 'email-uji'), BERKAS_LOKAL: path.join(AKAR, 'laporan', 'isi-paket') });
+    EMAIL_LOKAL: path.join(AKAR, 'laporan', 'email-uji'), BERKAS_LOKAL: process.argv.includes('beta') ? denganBeta(path.join(AKAR, 'laporan', 'isi-paket')) : path.join(AKAR, 'laporan', 'isi-paket') });
   const contoh = require('./tiruan').pasangTiruan().tab['Order Lynk'], pemilik = [...contoh[3]]; Object.assign(pemilik, { 0: 'akun-pemilik', 2: 'Harinesia', 3: 'hello@harinesia.id' }); contoh.push(pemilik);   // supaya pemilik bisa mencoba akunnya sendiri
 } else if (!uji) apiMati = 'API dimatikan: .env.lokal belum ada.';
 else if (!uji.SHEET_ID) apiMati = 'API dimatikan: SHEET_ID di .env.lokal masih kosong.';
@@ -83,6 +93,11 @@ const srv = http.createServer(async (req, res) => {
   if (CONTOH && jalur.startsWith('/email-uji/')) {   // email terakhir yang "dikirim"
     const dir = process.env.EMAIL_LOKAL, x = fs.existsSync(dir) ? fs.readdirSync(dir).filter((n) => n.endsWith('.html')).map((n) => path.join(dir, n)).sort((p, q) => fs.statSync(q).mtimeMs - fs.statSync(p).mtimeMs) : [];
     return x[0] ? kirim(req, res, x[0]) : teks(404, 'Belum ada email.');
+  }
+  if (CONTOH && /^\/email-beta\/?$/.test(jalur)) {   // email pengumuman beta untuk Rina, link berhentinya bisa dicoba
+    const e = 'rina@contoh.com', isi = await require('../server/berkas').bacaIsi();
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+    return res.end(require('../server/email').susun('beta', { nama: 'Rina', email: e, versi: isi.versi, berhenti: require('../server/sandi').linkBerhenti(e) }).html);
   }
   if (req.method !== 'GET' && req.method !== 'HEAD') return teks(405, 'Tidak didukung.');
   const f = cariFile(jalur);

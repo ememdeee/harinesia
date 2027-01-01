@@ -1,5 +1,5 @@
 {
-  "_cara_edit": "Teks halaman pembeli: /masuk/, /lupa/, /buat-password/, /dashboard/ (Beranda), /dashboard/panduan/, /dashboard/baca/ (langkah 0), /dashboard/video/, /dashboard/beres/, /dashboard/unduhan/, /dashboard/bantuan/, /profil/. Setelah edit, jalankan: node build.js. Isi paketnya (video, kalimat siap salin, kalau macet) TIDAK di sini karena file ini publik; isinya di laporan/isi-paket/isi.json.",
+  "_cara_edit": "Teks halaman pembeli: /masuk/, /lupa/, /buat-password/, /berhenti-email/, /dashboard/ (Beranda), /dashboard/panduan/, /dashboard/baca/ (langkah 0), /dashboard/video/, /dashboard/beres/, /dashboard/unduhan/, /dashboard/bantuan/, /profil/. Setelah edit, jalankan: node build.js. Isi paketnya (video, kalimat siap salin, kalau macet) TIDAK di sini karena file ini publik; isinya di laporan/isi-paket/isi.json.",
   "waNomor": "0851 5533 4644",
   "waLink": "https://wa.me/6285155334644",
   "masuk": { "judulTab": "Masuk", "kata": "Halo lagi!", "judul": "Masuk ke Harinesia Motion", "tombol": "Masuk", "lupa": "Lupa atau belum punya password?" },
@@ -13,6 +13,13 @@
   "buat": {
     "judulTab": "Bikin password", "kata": "Tinggal ini!", "judul": "Bikin password kamu", "sub": "Habis ini kamu langsung masuk, nggak perlu login lagi.", "tombol": "Simpan dan masuk",
     "kataHabis": "Yah, lewat.", "judulHabis": "Link ini udah nggak berlaku", "subHabis": "Mungkin udah lewat waktunya, atau udah pernah kamu pakai. Minta yang baru aja, cepat kok."
+  },
+  "berhenti": {
+    "judulTab": "Berhenti dapat email info", "kata": "Yakin, nih?", "judul": "Berhenti dapat email info?",
+    "sub": "Kamu nggak akan dapat email soal versi baru dan info lain dari Harinesia Motion.", "tombol": "Ya, berhenti",
+    "kataBeres": "Oke, beres!", "judulBeres": "Udah, kamu berhenti", "subBeres": "Kami nggak akan kirim email info lagi ke (email).",
+    "tetap": "Akun dan unduhanmu tetap bisa dipakai. Email buat password juga tetap jalan.",
+    "kataHabis": "Hmm.", "judulHabis": "Link ini nggak bisa dipakai", "subHabis": "Mungkin link-nya kepotong. Coba klik lagi dari emailnya, atau chat kami, nanti kami yang berhentikan."
   },
   "blokir": { "kata": "Hmm.", "judul": "Akun ini lagi ditutup", "sub": "Kalau menurutmu ini keliru, chat kami. Sebutkan email yang kamu pakai waktu beli." },
   "gagal": { "judul": "Isinya belum kebuka", "sub": "Cek internetmu, terus coba lagi. Akunmu aman, kamu nggak perlu login ulang." },
@@ -61,7 +68,14 @@
     "skill": "Skill Harinesia Motion", "subSkill": "Buat yang baru mau pasang. Unduhnya di laptop, dan jangan diekstrak.",
     "laptop": "Skill dipasang di laptop. Buka **harinesia.id/masuk** di laptop buat ngunduhnya.",
     "update": "**Udah pernah pasang?** Tempel prompt ini di sesi baru Claude, nanti Claude yang update. Link di dalamnya khusus kamu dan berlaku 24 jam.",
-    "caraUpdate": "Lihat cara update bergambar"
+    "caraUpdate": "Lihat cara update bergambar",
+    "beta": {
+      "judul": "Coba versi 3D (Beta)",
+      "sub": "Versi percobaan buat bikin video 3D. Dipasang di samping versi utama, jadi yang lama nggak berubah dan kamu nggak perlu setup ulang.",
+      "laptop": "Bikin video 3D lebih lama dan butuh laptop kuat. Saran kami: RAM 16 GB dengan kartu grafis terpisah, atau Mac chip Apple dengan RAM 16 GB.",
+      "tombol": "Salin prompt pasang",
+      "cara": "Tempel prompt-nya di sesi baru Claude di laptop. Sesudah terpasang, buka sesi baru lagi, terus tulis **bikin video 3D tentang** topikmu. Link-nya khusus kamu, berlaku 24 jam."
+    }
   },
   "bantuan": {
     "judulTab": "Bantuan", "judul": "Bantuan", "sub": "Cari yang mirip dengan layarmu. Kalau nggak ketemu, chat kami.",

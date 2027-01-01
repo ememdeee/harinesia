@@ -293,6 +293,7 @@ Output `node build.js` menampilkan jumlah placeholder yang tersisa per halaman. 
 node build.js --watch
 node alat/server-lokal.js       # http://localhost:8080, cuma bisa dibuka dari PC ini dan menolak .env
 node alat/server-lokal.js contoh  # halaman pembeli jalan penuh dengan data palsu; emailnya tampil di /email-uji/
+node alat/server-lokal.js contoh beta  # sama, ditambah versi beta yang belum dirilis (laporan/isi-paket/beta-draf.json); email pengumumannya di /email-beta/
 # buka http://localhost:8080/panduan/
 ```
 
@@ -328,6 +329,8 @@ Pengganti Apps Script. Jalan di Vercel, datanya tetap di Google Sheet yang sama,
 | `/api/lynk` | order Lynk yang sudah dibayar → tab `Order Lynk`, email welcome (`EMAIL_WELCOME`: mati, uji, nyala), notif Telegram + tombol "Chat WA" | tanda tangan Lynk (`LYNK_MERCHANT_KEY`) |
 | `/api/link` | redirect link pendek dari `data/link.json` | tujuannya cuma dari daftar |
 | `/api/pengingat` | pengingat video Drafted, tiap hari antara 19:00 dan 19:59 WIB (Vercel Cron) | `CRON_SECRET` |
+
+**Berhenti dapat email pengumuman.** Email pengumuman (sekarang: `beta` di `server/email.js`) wajib punya link berhenti dari `sandi.linkBerhenti(email)`. Link-nya membuka `/berhenti-email/`, dan sesudah tombolnya diklik tanggalnya ditulis di tab Order Lynk **kolom V, judulnya harus "Berhenti email"** (tanpa judul itu, tidak ada yang ditulis). Alat kirim pengumuman wajib melewati email yang `berhenti` di `order.semuaOrder()`. Email akses dan password tetap dikirim.
 
 **Environment variable:** `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `TELEGRAM_WEBHOOK_SECRET`, `KUPON_PIN` (min. 8 karakter), `CRON_SECRET`, `SHEET_ID`, `GOOGLE_SERVICE_ACCOUNT_JSON`, `LYNK_MERCHANT_KEY` (muncul di Lynk setelah URL webhook disimpan). Setelah mengubah salah satunya, deploy ulang. Salinannya ada di `.env` folder ini (tidak ikut ke Git); yang dipakai situs tetap yang di Vercel.
 

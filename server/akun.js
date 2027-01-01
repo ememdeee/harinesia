@@ -85,6 +85,12 @@ const AKSI = {
     if (pesan) return gagal('sandi', { pesan });
     return pasang(p, b.sandi);
   },
+  // Link kecil di bawah email pengumuman. Dicatat baru sesudah tombolnya diklik, karena sebagian aplikasi email membuka link sendiri.
+  async berhenti(b, req, ip) {
+    if (!batas('akun-ip:' + ip, 20)) return gagal('sibuk');
+    const t = sandi.bacaTanda(b.tanda, ['berhenti']);
+    return t && await pembeli.berhentiEmail(t.email) ? beres({ email: t.email }) : gagal('link');
+  },
   async ganti(b, req, ip) {
     const p = await siapa(req);
     if (!p || p.blokir) return gagal(p ? 'blokir' : 'masuk-lagi');
@@ -100,8 +106,9 @@ const AKSI = {
     const p = await siapa(req);
     if (!p || p.blokir) return gagal(p ? 'blokir' : 'masuk-lagi');
     const { berkas: daftar, ...isi } = await berkas.bacaIsi();
-    const link = situs() + '/api/unduh?t=' + sandi.buatTanda('unduh', p.email, p.hash);
-    isi.promptUpdate = String(isi.promptUpdate || '').replace('{link}', link);
+    const link = (jenis) => situs() + '/api/unduh?t=' + sandi.buatTanda(jenis, p.email, p.hash);
+    isi.promptUpdate = String(isi.promptUpdate || '').replace('{link}', link('unduh'));
+    if (isi.beta) isi.beta = { ...isi.beta, prompt: String(isi.beta.prompt || '').replace('{link}', link('unduh-beta')) };
     return beres({ akun: { nama: p.nama, email: p.email, produk: p.produk, tanggal: p.tanggal }, isi });
   },
 };
@@ -131,13 +138,14 @@ async function jalankan(req, b, ip) {
 }
 
 // ---------- file paket ----------
-// f = nama di isi.json, dibuka dengan sesi login. t = link pribadi 24 jam dari prompt update, hanya untuk zip.
+// f = nama di isi.json, dibuka dengan sesi login. t = link pribadi 24 jam dari prompt, hanya untuk zip di daftar ini.
+const ZIP_PROMPT = { unduh: 'zip', 'unduh-beta': 'beta' };
 async function unduh(req, { f, t }) {
-  const tanda = t ? sandi.bacaTanda(t, ['unduh']) : null;
+  const tanda = t ? sandi.bacaTanda(t, Object.keys(ZIP_PROMPT)) : null;
   if (t && !tanda) return { error: 'link' };
   const p = await siapa(req, tanda);
   if (!p || p.blokir) return { error: t ? 'link' : p ? 'blokir' : 'masuk-lagi' };
-  const daftar = (await berkas.bacaIsi()).berkas || {}, id = t ? 'zip' : String(f || '');
+  const daftar = (await berkas.bacaIsi()).berkas || {}, id = t ? ZIP_PROMPT[tanda.jenis] : String(f || '');
   if (!Object.hasOwn(daftar, id)) return { error: 'tidak-ada' };
   return { url: berkas.link(daftar[id], /^video-/.test(id) ? 3 * 3600 : 600) };
 }

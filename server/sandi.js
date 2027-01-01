@@ -4,7 +4,7 @@ const crypto = require('crypto');
 const { env, sama, situs } = require('./umum');
 
 const N = 2 ** 15, R = 8, P = 3, PANJANG = 32;
-const HARI = 86400, UMUR = { welcome: 7 * HARI, reset: 3600, sesi: 30 * HARI, unduh: HARI };
+const HARI = 86400, UMUR = { welcome: 7 * HARI, reset: 3600, sesi: 30 * HARI, unduh: HARI, 'unduh-beta': HARI, berhenti: 730 * HARI };
 const COOKIE = '__Host-hm';
 
 const rapiEmail = (e) => String(e || '').trim().toLowerCase();
@@ -59,6 +59,8 @@ function bacaTanda(tanda, jenisBoleh, kini = Date.now()) {
 const masihBerlaku = (data, hashSekarang) => !!data && sama(data.sidik, sidik(data.email, hashSekarang));
 
 const buatLink = (jenis, email, hash, kini) => situs() + '/buat-password/#' + buatTanda(jenis, email, hash, kini);
+// Link berhenti dapat email pengumuman. Hanya bisa dipakai untuk itu: tidak membuka akun, dan tetap jalan walau password diganti.
+const linkBerhenti = (email) => situs() + '/berhenti-email/#' + buatTanda('berhenti', email, '');
 const cookieMasuk = (email, hash, kini) => `${COOKIE}=${buatTanda('sesi', email, hash, kini)}; Path=/; Max-Age=${UMUR.sesi}; HttpOnly; Secure; SameSite=Lax`;
 const cookieKeluar = () => `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax`;
 function bacaSesi(req, kini) {
@@ -66,4 +68,4 @@ function bacaSesi(req, kini) {
   return c ? bacaTanda(c.slice(COOKIE.length + 1), ['sesi'], kini) : null;
 }
 
-module.exports = { periksaBaru, buatHash, cocok, buatTanda, bacaTanda, masihBerlaku, buatLink, cookieMasuk, cookieKeluar, bacaSesi, UMUR };
+module.exports = { periksaBaru, buatHash, cocok, buatTanda, bacaTanda, masihBerlaku, buatLink, linkBerhenti, cookieMasuk, cookieKeluar, bacaSesi, UMUR };
